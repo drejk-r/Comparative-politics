@@ -234,4 +234,16 @@ select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0
 .padd input:focus{outline:2px solid #777;outline-offset:-1px}
 /* phones: stats rows stack as label, figures, bar (kept last so it overrides the .srow rules above) */
 @media(max-width:600px){.srow,.srow.wide{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.srow>span:first-child{font-weight:600}.srow .rb{order:3}.srow>span:last-child,.srow.wide>span:last-child{white-space:normal;text-align:left}}
-@media(max-width:760px){.bar .sync{display:none}.who{margin-left:auto;max-width:96px;padding:4px 8px}}
+.syncb{display:flex;align-items:center;gap:6px;margin-left:12px;flex:none;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--mute);cursor:pointer}
+.syncb:hover{background:var(--hov);color:var(--ink)}
+.syncb:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.syncb svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.syncb .sync{margin:0}
+.syncb[data-s=ok] svg{stroke:var(--okc)}
+.syncb[data-s=busy] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.syncb[data-s=busy] svg{animation:none}}
+.orow{padding:4px 0 8px;border-bottom:1px solid var(--hov)}
+.orow:last-of-type{border-bottom:0}
+.orow .muted{font-size:12px}
+@media(max-width:760px){.bar .sync{display:none}.bar .dot{display:none}.syncb{margin-left:auto;padding:4px 8px}.who{margin-left:8px;max-width:96px;padding:4px 8px}}

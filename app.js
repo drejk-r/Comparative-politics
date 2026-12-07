@@ -5,14 +5,15 @@
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // profiles: each person studying gets their own progress. "main" keeps the original keys.
-const cleanProfiles=l=>{l=(Array.isArray(l)?l:[]).filter(p=>p&&/^[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==="string").map(p=>p.log?{id:p.id,name:p.name.slice(0,30),log:1}:{id:p.id,name:p.name.slice(0,30)});if(!l.length)l=[{id:"main",name:"Me"}];
+const cleanProfiles=l=>{l=(Array.isArray(l)?l:[]).filter(p=>p&&/^[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==="string").map(p=>p.log?{id:p.id,name:p.name.slice(0,30),log:1}:{id:p.id,name:p.name.slice(0,30)});if(!l.length)l=[{id:"main",name:"Drejk"}];
   // the concept log in data/log.js is one student's own mistakes: only the profile marked log:1 sees it (the original "main" profile, by default)
-  if(!l.some(p=>p.log)){const o=l.find(p=>p.id==="main")||l[0];o.log=1}return l};
+  if(!l.some(p=>p.log)){const o=l.find(p=>p.id==="main")||l[0];o.log=1}
+  l.forEach(p=>{if(p.log&&p.name==="Me")p.name="Drejk"});return l};
 let profiles=cleanProfiles(ld("cp-profiles",null)),profAt=ld("cp-profiles-at",0);
 let pid=ld("cp-profile","main");if(!profiles.some(p=>p.id===pid))pid=profiles[0].id;
 const KP=(id,k)=>id==="main"?k:"cp-"+id+k.slice(2);
 const K=k=>KP(pid,k);   // "cp-missed" → "cp-p1a2b-missed"
-const pname=()=>(profiles.find(p=>p.id===pid)||{name:"Me"}).name;
+const pname=()=>(profiles.find(p=>p.id===pid)||{name:"Drejk"}).name;
 const L=()=>(profiles.find(p=>p.id===pid)||{}).log?LOG:[];   // this profile's concept log (indices match LOG)
 const isLocked=id=>!!(profiles.find(p=>p.id===id)||{}).log;   // the owner profile needs a password
 let unlocked=ld("cp-unlocked",false);                          // this device entered it since last leaving the owner profile
@@ -211,6 +212,14 @@ function mastery(){
   });
 }
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+// owner only: how everyone else is doing
+function othersBox(){
+  const E=sync.everyone();
+  const rows=E.map(x=>{const acc=x.n?pct(x.ok,x.n):null,T=x.lastT&&tinfo(x.lastT.id);
+    return`<div class="orow"><div class="srow ${acc!==null&&acc<60?"lo":""}"><span>${esc(x.name)}</span><div class="rb"><i style="width:${acc||0}%"></i></div><span>${acc===null?"no answers yet":acc+"% right · "+x.n+" answers"}</span></div>
+    <p class="muted">${x.tests} test${x.tests===1?"":"s"} finished${T?` · last: ${esc(T.title)} ${+x.lastT.s||0}/${+x.lastT.n||0}`:""} · ${x.missed} open mistake${x.missed===1?"":"s"}${x.known?` · ${x.known} concepts known`:""}${x.lastDay?` · active ${esc(x.lastDay)}`:""}</p></div>`}).join("");
+  return`<section class="box"><h3>Everyone's progress</h3><div class="in">${rows||`<p class="muted">No other profiles yet. Friends add theirs with the profile button at the top.</p>`}<p class="muted" style="margin-top:10px">${sync.on()?"Live from the shared database.":"From this browser only. Friends' progress on their own devices shows up once sync works."} Only you see this.</p></div></section>`;
+}
 function drawS(){
   sumLine();
   const n=alog.length,ok=alog.filter(a=>a.ok).length,nk=L().filter(e=>known.includes(e[1])).length;
@@ -239,6 +248,7 @@ function drawS(){
   const topc=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,6);
   $("sapp").innerHTML=`<div class="sw"><div class="tiles">${tiles}</div>
   ${n?"":`<p class="muted">No answers recorded in this app yet. Per-answer stats start counting from now: every answer in a test, the drill, a retry or an “I know this” quiz is saved in this browser.</p>`}
+  ${isLocked(pid)?othersBox():""}
   <section class="box"><h3>Overall learning by lecture</h3><div class="in">${M.map(x=>`<div class="srow wide" title="Lecture ${x.w}: ${x.ck}/${x.ct} concepts known, ${x.qm}/${x.qt} test questions mastered"><span>L${x.w} ${WEEKS[x.w]}</span><div class="rb"><i style="width:${x.tot?x.got/x.tot*100:0}%;background:${x.tot&&x.got/x.tot>=.8?"#2ea043":"#9a9a9a"}"></i></div><span>${pct(x.got,x.tot)}% · ${x.ck}/${x.ct} concepts · ${x.qm}/${x.qt} questions</span></div>`).join("")}<p class="muted" style="margin-top:10px">Mastery = concepts you've marked as known (passed the 3-question quiz) plus test questions whose last answer was right and that aren't in your missed list. Green = 80% or more.</p></div></section>
   <div class="two"><section class="box"><h3>Accuracy by lecture</h3><div class="in">${byL}${weak.length?`<p class="muted" style="margin-top:10px">Weakest: ${weak.map(x=>`L${x.w} ${WEEKS[x.w]} (${pct(x.k,x.n)}%)`).join(", ")}. Red = under 60%.</p>`:`<p class="muted" style="margin-top:10px">Red bars = under 60% right.</p>`}</div></section>
   <section class="box"><h3>Answers in the last 14 days</h3><div class="in">${cols}<p class="muted" style="margin-top:10px">${dd.reduce((a,x)=>a+x.n,0)} answers in 14 days · today ${dd[13].n}</p></div></section></div>
@@ -257,6 +267,7 @@ document.addEventListener("click",ev=>{
   const tb=ev.target.closest(".tabs button");if(tb){setTab(tb.dataset.tab);return}
   // profiles
   if(ev.target.closest("#who")){openProf();return}
+  if(ev.target.closest("#syncb")){sync.syncNow();return}
   if(pm){
     if(ev.target.id==="ov"){closeProf();return}
     const pb=ev.target.closest("[data-pid]");if(pb){pickProfile(pb.dataset.pid);return}
@@ -330,9 +341,9 @@ document.addEventListener("keydown",ev=>{
 const FIREBASE={apiKey:"AIzaSyA6BCkspkg3gKepsUzsifaQcrOImLDd830",authDomain:"comparative-politics-cc069.firebaseapp.com",projectId:"comparative-politics-cc069",storageBucket:"comparative-politics-cc069.firebasestorage.app",messagingSenderId:"563821743881",appId:"1:563821743881:web:10cb0bf70e56437256cdd8"};
 const sync=(()=>{
   let central=false;
-  let col=null,busy=false,again=false,pend=false,ppend=false,timer=null,live=false,othersKey="",last=null;
+  let col=null,busy=false,again=false,pend=false,ppend=false,timer=null,live=false,othersKey="",last=null,eKey="";
   const days=new Set();
-  const st=t=>{$("sync").textContent=t;$("who").title=t?"Switch profile · "+t:"Switch profile"};
+  const st=t=>{$("sync").textContent=t;const b=$("syncb");b.title=(t||"Sync")+" · click to save and load everything now";b.dataset.s=t.startsWith("✓")?"ok":t.endsWith("…")?"busy":"off"};
   const own=a=>(a.v||dev)===dev;
   const fresh=a=>(a.t||0)>=resetAt;
   const pdoc=()=>pid==="main"?"progress":"progress-"+pid;
@@ -398,6 +409,7 @@ const sync=(()=>{
     const k=JSON.stringify(others);
     if(k!==othersKey){othersKey=k;alog=[...alog.filter(own),...others];sortA();sv(K("cp-answers"),alog);if(!mq&&tab==="stats")drawS()}
     if(!s.metadata.fromCache&&!live){live=true;if(!busy&&!pend&&!days.size)st("✓ Synced")}
+    if(tab==="stats"&&!mq&&isLocked(pid)){const k2=JSON.stringify(everyone());if(k2!==eKey){eKey=k2;drawS()}}
   }
   async function backend(){
     if(window.firebase&&firebase.firestore){
@@ -410,22 +422,51 @@ const sync=(()=>{
     }
     return null;
   }
+  let unsub=null,starting=null;
   async function start(){
+    if(col)return;
     try{
-      const c=await backend();if(!c)return;st("Syncing…");
+      const c=await backend();if(!c){st("Saved on this device only");return}st("Syncing…");
       const ps=await c.doc("profiles").get();
       if(ps.exists)takeProfiles(ps.data());else if(profAt)ppend=true;
       const snap=await c.doc(pdoc()).get();
       reconcile(snap.exists?snap.data()||{}:null);
       col=c;flush();
       const t=setTimeout(()=>{if(!live)st("Offline, saved on this device")},10000);
-      c.onSnapshot(s=>{onSnap(s);if(live)clearTimeout(t)},()=>{clearTimeout(t);st("Sync stopped, saved on this device")});
+      if(!unsub)unsub=c.onSnapshot(s=>{onSnap(s);if(live)clearTimeout(t)},()=>{clearTimeout(t);unsub=null;st("Sync stopped, saved on this device")});
     }catch(e){st("Saved on this device only")}
+  }
+  // the Sync button: (re)connect, then compare with the cloud and save everything of this profile
+  async function syncNow(){
+    if(!col){if(!starting)starting=start().finally(()=>{starting=null});await starting;if(!col)return}
+    try{
+      st("Syncing…");
+      const ps=await col.doc("profiles").get(),rp=ps.exists?ps.data()||{}:null;
+      if(rp&&(+rp.at||0)>profAt)takeProfiles(rp);else if(profAt&&(!rp||profAt>(+rp.at||0)))ppend=true;
+      const s=await col.doc(pdoc()).get(),p=s.exists?s.data()||{}:null;
+      if(p&&(+p.at||0)>at)adopt(p);else pend=true;
+      alog.forEach(a=>{if(own(a)&&fresh(a))days.add(a.d)});
+      await settle();
+    }catch(e){st("Not synced, try again")}
+  }
+  // every other profile's numbers, for the owner's Stats: from the cloud snapshot, or this browser when offline
+  function everyone(){
+    const docs={};if(col&&last)last.docs.forEach(d=>{docs[d.id]=d.data()||{}});
+    return profiles.filter(p=>p.id!==pid).map(p=>{
+      const pd=docs[p.id==="main"?"progress":"progress-"+p.id];let prog,ans;
+      if(pd){const rs=+pd.resetAt||0;prog=pd;ans=[];
+        for(const id in docs){if(p.id==="main"?/^a-\d{4}-/.test(id):id.startsWith(`a-${p.id}-`)){const a=docs[id].a;if(Array.isArray(a))ans.push(...a.filter(x=>x&&typeof x==="object"&&(x.t||0)>=rs))}}}
+      else{prog={known:ld(KP(p.id,"cp-mistakes-known"),[]),missed:ld(KP(p.id,"cp-missed"),[]),scores:ld(KP(p.id,"cp-scores"),{})};ans=ld(KP(p.id,"cp-answers"),[])}
+      const sc=prog.scores&&typeof prog.scores==="object"?prog.scores:{};let tests=0,lastT=null;
+      for(const id in sc){const h=Array.isArray(sc[id])?sc[id]:[];tests+=h.length;h.forEach(x=>{if(x&&(!lastT||String(x.d)>=String(lastT.d)))lastT={...x,id}})}
+      const ok=ans.filter(a=>a.ok).length,daysA=ans.map(a=>String(a.d||"")).sort();
+      return{name:p.name,n:ans.length,ok,known:(prog.known||[]).length,missed:(prog.missed||[]).filter(r=>getQ(r)).length,tests,lastT,lastDay:daysA[daysA.length-1]||""};
+    });
   }
   start();
   // forget a deleted profile's saved progress in the cloud (its answer docs are left; nothing reads them)
   async function wipe(id){if(!col)return;try{await col.doc(id==="main"?"progress":"progress-"+id).delete()}catch(e){}}
-  return{push(){pend=true;later()},ans(d){days.add(d);later()},profiles(){ppend=true;later()},switchTo,wipe,on:()=>!!col,central:()=>central};
+  return{push(){pend=true;later()},ans(d){days.add(d);later()},profiles(){ppend=true;later()},switchTo,wipe,syncNow,everyone,on:()=>!!col,central:()=>central};
 })();
 
 /* ---------- profiles: who is studying ---------- */
