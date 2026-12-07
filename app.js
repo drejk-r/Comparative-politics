@@ -321,11 +321,15 @@ document.addEventListener("keydown",ev=>{
     if(k>=0&&!it.chk&&k<it.ord.length){const el=document.querySelectorAll("#tdetail .opt")[k];el&&el.click()}
     if(ev.key==="Enter"&&!ev.target.closest("button")){const b=$("tcheck")||$("tnext")||$("tfin");b&&!b.disabled&&b.click()}}
 });
-/* ---------- sync across devices (claude.ai db; falls back to this browser only) ----------
-   data/users/<id>/progress      {known, missed, scores, run, resetAt, at}  newest "at" wins
-   data/users/<id>/a-<day>-<dev> {a:[answers]}  one doc per day per device, so devices never overwrite each other
+/* ---------- sync (falls back to this browser only) ----------
+   Backend: on GitHub Pages / locally, the shared Firebase Firestore collection "cp" (everyone with the link shares the
+   profile list); on claude.ai, the artifact's own db under data/users/<id> (the CSP blocks Firebase there).
+   progress            {known, missed, scores, run (JSON string), resetAt, at}  newest "at" wins
+   a-<day>-<dev>       {a:[answers]}  one doc per day per device, so devices never overwrite each other
    Other profiles: progress-<pid> and a-<pid>-<day>-<dev>. The profile list: profiles {list, at}. */
+const FIREBASE={apiKey:"AIzaSyA6BCkspkg3gKepsUzsifaQcrOImLDd830",authDomain:"comparative-politics-cc069.firebaseapp.com",projectId:"comparative-politics-cc069",storageBucket:"comparative-politics-cc069.firebasestorage.app",messagingSenderId:"563821743881",appId:"1:563821743881:web:10cb0bf70e56437256cdd8"};
 const sync=(()=>{
+  let central=false;
   let col=null,busy=false,again=false,pend=false,ppend=false,timer=null,live=false,othersKey="",last=null;
   const days=new Set();
   const st=t=>{$("sync").textContent=t;$("who").title=t?"Switch profile · "+t:"Switch profile"};
@@ -338,10 +342,10 @@ const sync=(()=>{
     if(!col)return;if(busy){again=true;return}busy=true;
     try{
       if(ppend){ppend=false;await col.doc("profiles").set({list:profiles,at:profAt})}
-      if(pend){pend=false;await col.doc(pdoc()).set({known,missed,scores,run,resetAt,at})}
+      if(pend){pend=false;await col.doc(pdoc()).set({known,missed,scores,run:run?JSON.stringify(run):null,resetAt,at})}
       for(const d of[...days]){await col.doc(adoc(d)).set({a:alog.filter(a=>a.d===d&&own(a)&&fresh(a))});days.delete(d)}
       st("✓ Synced");
-    }catch(e){col=e&&e.code==="invalid_argument"?null:col;st(col?"Not synced, will retry":"Saved on this device only");if(col)setTimeout(()=>{pend=true;later()},5000)}
+    }catch(e){col=e&&(e.code==="invalid_argument"||e.code==="permission-denied")?null:col;st(col?"Not synced, will retry":"Saved on this device only");if(col)setTimeout(()=>{pend=true;later()},5000)}
     busy=false;if(again){again=false;await flush()}
   }
   async function settle(){clearTimeout(timer);await flush();while(busy)await new Promise(r=>setTimeout(r,100))}
@@ -367,18 +371,20 @@ const sync=(()=>{
     try{st("Syncing…");const s=await col.doc(pdoc()).get();reconcile(s.exists?s.data()||{}:null);if(last)onSnap(last);await flush()}catch(e){st("Not synced, will retry")}
   }
   function later(){if(!col)return;st("Syncing…");clearTimeout(timer);timer=setTimeout(flush,700)}
+  // run is stored as a JSON string (Firestore rejects arrays inside arrays, which true/false questions contain)
+  const runOf=v=>{if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}return v&&typeof v==="object"&&Array.isArray(v.its)?v:null};
   const sortA=()=>{alog=alog.filter(fresh).map((a,i)=>[a,i]).sort((x,y)=>(x[0].t||0)-(y[0].t||0)||x[1]-y[1]).map(x=>x[0])};
   function redraw(){if(tab==="log")draw();else if(tab==="tests"){if(!run||run.id!==tsel)tview="intro";drawT()}else drawS()}
   function adopt(p){
     known=Array.isArray(p.known)?p.known:[];missed=(Array.isArray(p.missed)?p.missed:[]).filter(r=>getQ(r));
-    scores=p.scores&&typeof p.scores==="object"?p.scores:{};run=p.run||null;resetAt=+p.resetAt||0;at=+p.at||0;
+    scores=p.scores&&typeof p.scores==="object"?p.scores:{};run=runOf(p.run);resetAt=+p.resetAt||0;at=+p.at||0;
     sortA();persist();if(!mq)redraw();
   }
   function merge(p){ // first sync on this device: combine both sides
     const u=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
     known=u(p.known,known);missed=u(p.missed,missed).filter(r=>getQ(r));
     const s=p.scores||{};for(const id of Object.keys(s)){const seen=new Set((scores[id]||[]).map(x=>JSON.stringify(x)));scores[id]=[...(scores[id]||[]),...s[id].filter(x=>!seen.has(JSON.stringify(x)))]}
-    if(!run&&p.run)run=p.run;resetAt=Math.max(resetAt,+p.resetAt||0);at=Date.now();
+    if(!run&&p.run)run=runOf(p.run);resetAt=Math.max(resetAt,+p.resetAt||0);at=Date.now();
     sortA();persist();redraw();
   }
   function onSnap(s){
@@ -393,12 +399,20 @@ const sync=(()=>{
     if(k!==othersKey){othersKey=k;alog=[...alog.filter(own),...others];sortA();sv(K("cp-answers"),alog);if(!mq&&tab==="stats")drawS()}
     if(!s.metadata.fromCache&&!live){live=true;if(!busy&&!pend&&!days.size)st("✓ Synced")}
   }
+  async function backend(){
+    if(window.firebase&&firebase.firestore){
+      if(!firebase.apps.length){firebase.initializeApp(FIREBASE);firebase.firestore().settings({ignoreUndefinedProperties:true,merge:true})}
+      central=true;return firebase.firestore().collection("cp");
+    }
+    if(window.claude&&claude.use){
+      const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+      const uid=db&&user?await user.id():null;return uid?db.collection("data/users/"+uid):null;
+    }
+    return null;
+  }
   async function start(){
     try{
-      if(!window.claude||!claude.use)return;
-      const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
-      const uid=db&&user?await user.id():null;if(!uid)return;
-      const c=db.collection("data/users/"+uid);st("Syncing…");
+      const c=await backend();if(!c)return;st("Syncing…");
       const ps=await c.doc("profiles").get();
       if(ps.exists)takeProfiles(ps.data());else if(profAt)ppend=true;
       const snap=await c.doc(pdoc()).get();
@@ -411,7 +425,7 @@ const sync=(()=>{
   start();
   // forget a deleted profile's saved progress in the cloud (its answer docs are left; nothing reads them)
   async function wipe(id){if(!col)return;try{await col.doc(id==="main"?"progress":"progress-"+id).delete()}catch(e){}}
-  return{push(){pend=true;later()},ans(d){days.add(d);later()},profiles(){ppend=true;later()},switchTo,wipe,on:()=>!!col};
+  return{push(){pend=true;later()},ans(d){days.add(d);later()},profiles(){ppend=true;later()},switchTo,wipe,on:()=>!!col,central:()=>central};
 })();
 
 /* ---------- profiles: who is studying ---------- */
@@ -433,7 +447,7 @@ function drawP(){
   $("modal").innerHTML=`<div class="mt"><span>Profiles</span></div><p class="qt" id="mq">Who's studying?</p>
   <div class="opts">${profiles.map(p=>`<button class="opt${p.id===pid&&!mustPick?" right":""}" data-pid="${p.id}"><span class="t">${esc(p.name)}</span>${tag(p)}</button>`).join("")}</div>
   ${pw}
-  <p class="msg" id="pmsg" aria-live="polite">${pwFor?"This profile is locked. Enter its password to open it.":mustPick?"Pick your profile. The locked one needs its password.":"Each profile has its own known concepts, missed questions, test scores and stats."+(sync.on()?" Profiles sync across your devices.":"")}</p>
+  <p class="msg" id="pmsg" aria-live="polite">${pwFor?"This profile is locked. Enter its password to open it.":mustPick?"Pick your profile. The locked one needs its password.":"Each profile has its own known concepts, missed questions, test scores and stats."+(sync.on()?sync.central()?" Saved online: open the same link on any device and pick your profile.":" Profiles sync across your devices.":"")}</p>
   <div class="mf">${canDel?`<button class="mb" id="pdel">Delete “${esc(pname())}”</button>`:"<span></span>"}${mustPick?"":'<button class="mb" id="pclose">Done</button>'}</div>`;
   if(pwFor)$("ppass").focus();
 }

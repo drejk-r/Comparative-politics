@@ -106,7 +106,7 @@ select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0
 .mb:disabled{opacity:.4;cursor:default}
 .res{font-size:44px;font-weight:700;font-family:var(--sans);color:var(--title);margin:0}
 .msg{color:var(--mute);margin:6px 0 0}
-@media(max-width:600px){.srow,.srow.wide{grid-template-columns:minmax(0,1fr) auto}.srow .rb{grid-column:1/-1;order:3}.cx span:nth-child(even){visibility:hidden}}
+@media(max-width:600px){.cx span:nth-child(even){visibility:hidden}}
 @media(max-width:760px){
 .app{grid-template-columns:minmax(0,1fr)}
 .app.open .list{display:none}
@@ -232,4 +232,6 @@ select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0
 .padd{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .padd input{flex:1 1 160px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px var(--sans)}
 .padd input:focus{outline:2px solid #777;outline-offset:-1px}
+/* phones: stats rows stack as label, figures, bar (kept last so it overrides the .srow rules above) */
+@media(max-width:600px){.srow,.srow.wide{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.srow>span:first-child{font-weight:600}.srow .rb{order:3}.srow>span:last-child,.srow.wide>span:last-child{white-space:normal;text-align:left}}
 @media(max-width:760px){.bar .sync{display:none}.who{margin-left:auto;max-width:96px;padding:4px 8px}}
