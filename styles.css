@@ -231,6 +231,7 @@ select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0
 .tf.lockt{background:transparent;color:var(--mute);border-color:var(--line)}
 .padd{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .padd input{flex:1 1 160px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px var(--sans)}
+.pset input{flex-basis:100%}
 .padd input:focus{outline:2px solid #777;outline-offset:-1px}
 /* phones: stats rows stack as label, figures, bar (kept last so it overrides the .srow rules above) */
 @media(max-width:600px){.srow,.srow.wide{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}.srow>span:first-child{font-weight:600}.srow .rb{order:3}.srow>span:last-child,.srow.wide>span:last-child{white-space:normal;text-align:left}}

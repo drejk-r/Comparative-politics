@@ -5,7 +5,7 @@
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // profiles: each person studying gets their own progress. "main" keeps the original keys.
-const cleanProfiles=l=>{l=(Array.isArray(l)?l:[]).filter(p=>p&&/^[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==="string").map(p=>p.log?{id:p.id,name:p.name.slice(0,30),log:1}:{id:p.id,name:p.name.slice(0,30)});if(!l.length)l=[{id:"main",name:"Drejk"}];
+const cleanProfiles=l=>{l=(Array.isArray(l)?l:[]).filter(p=>p&&/^[a-z0-9]{1,16}$/.test(p.id)&&typeof p.name==="string").map(p=>{const o={id:p.id,name:p.name.slice(0,30)};if(p.log)o.log=1;if(typeof p.pw==="string"&&/^[0-9a-f]{64}$/.test(p.pw))o.pw=p.pw;return o});if(!l.length)l=[{id:"main",name:"Drejk"}];
   // the concept log in data/log.js is one student's own mistakes: only the profile marked log:1 sees it (the original "main" profile, by default)
   if(!l.some(p=>p.log)){const o=l.find(p=>p.id==="main")||l[0];o.log=1}
   l.forEach(p=>{if(p.log&&p.name==="Me")p.name="Drejk"});return l};
@@ -15,8 +15,11 @@ const KP=(id,k)=>id==="main"?k:"cp-"+id+k.slice(2);
 const K=k=>KP(pid,k);   // "cp-missed" → "cp-p1a2b-missed"
 const pname=()=>(profiles.find(p=>p.id===pid)||{name:"Drejk"}).name;
 const L=()=>(profiles.find(p=>p.id===pid)||{}).log?LOG:[];   // this profile's concept log (indices match LOG)
-const isLocked=id=>!!(profiles.find(p=>p.id===id)||{}).log;   // the owner profile needs a password
-let unlocked=ld("cp-unlocked",false);                          // this device entered it since last leaving the owner profile
+const isOwner=id=>!!(profiles.find(p=>p.id===id)||{}).log;    // the owner profile: sees the concept log and everyone's stats
+const isLocked=id=>{const p=profiles.find(x=>x.id===id)||{};return!!(p.pw||p.log)};   // needs a password to open
+let unlocked=ld("cp-unlocked",null);                           // id of the locked profile this device opened (until it leaves it)
+if(unlocked===true)unlocked=(profiles.find(p=>p.log)||{}).id||null;if(typeof unlocked!=="string")unlocked=null;
+const isOpen=id=>!isLocked(id)||unlocked===id;
 let known,missed,scores,run,alog,at,resetAt;    // known titles · missed refs "testId:index" · testId→[{d,s,n}] · test in progress · every answer · last change · last stats reset
 function loadState(){known=ld(K("cp-mistakes-known"),[]);missed=ld(K("cp-missed"),[]).filter(r=>getQ(r));scores=ld(K("cp-scores"),{});run=ld(K("cp-run"),null);alog=ld(K("cp-answers"),[]);at=ld(K("cp-at"),0);resetAt=ld(K("cp-reset"),0)}
 let dev=ld("cp-dev",null);if(!dev){dev=Math.random().toString(36).slice(2,10);sv("cp-dev",dev)}
@@ -248,7 +251,7 @@ function drawS(){
   const topc=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,6);
   $("sapp").innerHTML=`<div class="sw"><div class="tiles">${tiles}</div>
   ${n?"":`<p class="muted">No answers recorded in this app yet. Per-answer stats start counting from now: every answer in a test, the drill, a retry or an “I know this” quiz is saved in this browser.</p>`}
-  ${isLocked(pid)?othersBox():""}
+  ${isOwner(pid)?othersBox():""}
   <section class="box"><h3>Overall learning by lecture</h3><div class="in">${M.map(x=>`<div class="srow wide" title="Lecture ${x.w}: ${x.ck}/${x.ct} concepts known, ${x.qm}/${x.qt} test questions mastered"><span>L${x.w} ${WEEKS[x.w]}</span><div class="rb"><i style="width:${x.tot?x.got/x.tot*100:0}%;background:${x.tot&&x.got/x.tot>=.8?"#2ea043":"#9a9a9a"}"></i></div><span>${pct(x.got,x.tot)}% · ${x.ck}/${x.ct} concepts · ${x.qm}/${x.qt} questions</span></div>`).join("")}<p class="muted" style="margin-top:10px">Mastery = concepts you've marked as known (passed the 3-question quiz) plus test questions whose last answer was right and that aren't in your missed list. Green = 80% or more.</p></div></section>
   <div class="two"><section class="box"><h3>Accuracy by lecture</h3><div class="in">${byL}${weak.length?`<p class="muted" style="margin-top:10px">Weakest: ${weak.map(x=>`L${x.w} ${WEEKS[x.w]} (${pct(x.k,x.n)}%)`).join(", ")}. Red = under 60%.</p>`:`<p class="muted" style="margin-top:10px">Red bars = under 60% right.</p>`}</div></section>
   <section class="box"><h3>Answers in the last 14 days</h3><div class="in">${cols}<p class="muted" style="margin-top:10px">${dd.reduce((a,x)=>a+x.n,0)} answers in 14 days · today ${dd[13].n}</p></div></section></div>
@@ -274,6 +277,9 @@ document.addEventListener("click",ev=>{
     const b=ev.target.closest("button");if(!b)return;
     if(b.id==="pclose")closeProf();
     if(b.id==="pwcancel"){pwFor=null;drawP()}
+    if(b.id==="pchg"){pwMode=true;drawP()}
+    if(b.id==="pwback"){pwMode=false;drawP()}
+    if(b.id==="pwrm")savePassword(true);
     if(b.id==="pren")renameProfile();
     if(b.id==="pdel")deleteProfile(b);
     return;
@@ -371,13 +377,13 @@ const sync=(()=>{
     if(!p||(+p.at||0)<=profAt)return;
     profiles=cleanProfiles(p.list);profAt=+p.at;sv("cp-profiles",profiles);sv("cp-profiles-at",profAt);
     if(!profiles.some(x=>x.id===pid))switchTo(profiles[0].id);else sumLine();
-    if(pm)drawP();else if(!mq&&((isLocked(pid)&&!unlocked)||(ld("cp-profile",null)===null&&profiles.length>1)))openProf();
+    if(pm)drawP();else if(!mq&&(!isOpen(pid)||(ld("cp-profile",null)===null&&profiles.length>1)))openProf();
   }
   async function switchTo(id){
     await settle();
     pid=id;sv("cp-profile",pid);loadState();othersKey="";view="learn";cur=null;tview=run&&run.id===tsel&&!run.done?"run":"intro";
     $("app").classList.remove("open");$("tapp").classList.remove("open");redraw();
-    if(isLocked(pid)&&!unlocked)openProf();
+    if(!isOpen(pid))openProf();
     if(!col)return;
     try{st("Syncing…");const s=await col.doc(pdoc()).get();reconcile(s.exists?s.data()||{}:null);if(last)onSnap(last);await flush()}catch(e){st("Not synced, will retry")}
   }
@@ -409,7 +415,7 @@ const sync=(()=>{
     const k=JSON.stringify(others);
     if(k!==othersKey){othersKey=k;alog=[...alog.filter(own),...others];sortA();sv(K("cp-answers"),alog);if(!mq&&tab==="stats")drawS()}
     if(!s.metadata.fromCache&&!live){live=true;if(!busy&&!pend&&!days.size)st("✓ Synced")}
-    if(tab==="stats"&&!mq&&isLocked(pid)){const k2=JSON.stringify(everyone());if(k2!==eKey){eKey=k2;drawS()}}
+    if(tab==="stats"&&!mq&&isOwner(pid)){const k2=JSON.stringify(everyone());if(k2!==eKey){eKey=k2;drawS()}}
   }
   async function backend(){
     if(window.firebase&&firebase.firestore){
@@ -470,40 +476,70 @@ const sync=(()=>{
 })();
 
 /* ---------- profiles: who is studying ---------- */
-// The owner profile (log:1) can't be deleted and opens only with a password. This is a lock against
-// casual switching on a shared device, not real security: the password is readable in the page source.
+// Any profile can have a password (stored as a SHA-256 hash in the shared profile list). The owner profile (log:1)
+// can't be deleted and, until its owner sets their own, opens with OWNER_PASS. This keeps friends out of each
+// other's profiles on a shared link; it is not real security (the list and the default are readable by anyone).
 const OWNER_PASS="heslo";
-let pm=false,mustPick=false,pwFor=null;
+const hashPw=async(id,s)=>{if(!(window.crypto&&crypto.subtle))throw new Error("nocrypto");const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cp:"+id+":"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+async function passOk(id,s){const p=profiles.find(x=>x.id===id)||{};if(p.pw)return(await hashPw(id,s))===p.pw;if(p.log)return s===OWNER_PASS;return true}
+let pm=false,mustPick=false,pwFor=null,pwMode=false;
 function openProf(){
-  if(mq)return;pm=true;pwFor=null;mustPick=isLocked(pid)&&!unlocked;
+  if(mq)return;pm=true;pwFor=null;pwMode=false;mustPick=!isOpen(pid);
   $("ov").hidden=false;$("ov").classList.toggle("lock",mustPick);drawP();
   const f=$("modal").querySelector(".opt.right:not(:disabled)")||$("modal").querySelector(".opt");f&&f.focus();
 }
-function closeProf(){if(mustPick)return;pm=false;pwFor=null;$("ov").hidden=true;$("ov").classList.remove("lock");sv("cp-profile",pid);$("who").focus()}
+function closeProf(){if(mustPick)return;pm=false;pwFor=null;pwMode=false;$("ov").hidden=true;$("ov").classList.remove("lock");sv("cp-profile",pid);$("who").focus()}
 function drawP(){
+  const cp=profiles.find(p=>p.id===pid)||{};
   const tag=p=>p.id===pid&&!mustPick?'<span class="tf ist">Current</span>':isLocked(p.id)?'<span class="tf lockt">Password</span>':"";
-  const pw=pwFor?`<form class="padd" id="ppw"><input id="ppass" type="password" placeholder="Password for ${esc((profiles.find(p=>p.id===pwFor)||{}).name||"")}" aria-label="Password" autocomplete="current-password"><button class="mb pri" type="submit">Open</button><button class="mb" type="button" id="pwcancel">Cancel</button></form>`
-    :`<form class="padd" id="padd"><input id="pname" maxlength="30" placeholder="Name" aria-label="Profile name" autocomplete="off"><button class="mb pri" type="submit">Add profile</button>${mustPick?"":'<button class="mb" type="button" id="pren">Rename current</button>'}</form>`;
-  const canDel=!mustPick&&profiles.length>1&&!isLocked(pid);
+  let form,msg;
+  if(pwFor){
+    form=`<form class="padd" id="ppw"><input id="ppass" type="password" placeholder="Password for ${esc((profiles.find(p=>p.id===pwFor)||{}).name||"")}" aria-label="Password" autocomplete="current-password"><button class="mb pri" type="submit">Open</button><button class="mb" type="button" id="pwcancel">Cancel</button></form>`;
+    msg="This profile is locked. Enter its password to open it.";
+  }else if(pwMode){
+    const has=isLocked(pid);
+    form=`<form class="padd pset" id="pset">${has?`<input id="pold" type="password" placeholder="Current password" aria-label="Current password" autocomplete="current-password">`:""}<input id="pnew" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password"><input id="pnew2" type="password" placeholder="New password again" aria-label="Repeat new password" autocomplete="new-password"><button class="mb pri" type="submit">Save password</button>${has&&!cp.log?'<button class="mb" type="button" id="pwrm">Remove password</button>':""}<button class="mb" type="button" id="pwback">Cancel</button></form>`;
+    msg=`${has?"Change":"Set"} the password for “${esc(cp.name||"")}”. Everyone opening this profile will need it.`;
+  }else{
+    form=`<form class="padd" id="padd"><input id="pname" maxlength="30" placeholder="Name" aria-label="Profile name" autocomplete="off"><button class="mb pri" type="submit">Add profile</button>${mustPick?"":`<button class="mb" type="button" id="pren">Rename current</button><button class="mb" type="button" id="pchg">${isLocked(pid)?"Change password":"Set password"}</button>`}</form>`;
+    msg=mustPick?"Pick your profile. Locked ones need their password.":"Each profile has its own known concepts, missed questions, test scores and stats."+(sync.on()?sync.central()?" Saved online: open the same link on any device and pick your profile.":" Profiles sync across your devices.":"");
+  }
+  const canDel=!mustPick&&!pwFor&&!pwMode&&profiles.length>1&&!isOwner(pid);
   $("modal").innerHTML=`<div class="mt"><span>Profiles</span></div><p class="qt" id="mq">Who's studying?</p>
   <div class="opts">${profiles.map(p=>`<button class="opt${p.id===pid&&!mustPick?" right":""}" data-pid="${p.id}"><span class="t">${esc(p.name)}</span>${tag(p)}</button>`).join("")}</div>
-  ${pw}
-  <p class="msg" id="pmsg" aria-live="polite">${pwFor?"This profile is locked. Enter its password to open it.":mustPick?"Pick your profile. The locked one needs its password.":"Each profile has its own known concepts, missed questions, test scores and stats."+(sync.on()?sync.central()?" Saved online: open the same link on any device and pick your profile.":" Profiles sync across your devices.":"")}</p>
+  ${form}
+  <p class="msg" id="pmsg" aria-live="polite">${msg}</p>
   <div class="mf">${canDel?`<button class="mb" id="pdel">Delete “${esc(pname())}”</button>`:"<span></span>"}${mustPick?"":'<button class="mb" id="pclose">Done</button>'}</div>`;
-  if(pwFor)$("ppass").focus();
+  const f=$("ppass")||$("pold")||$("pnew");f&&f.focus();
 }
 function pickProfile(id){
-  if(isLocked(id)&&!(id===pid&&unlocked)){pwFor=id;drawP();return}
-  const leaving=id!==pid;mustPick=false;closeProf();
-  if(leaving){if(!isLocked(id)){unlocked=false;sv("cp-unlocked",false)}sync.switchTo(id)}
+  if(id===pid&&isOpen(id)){mustPick=false;closeProf();return}
+  if(!isOpen(id)){pwFor=id;pwMode=false;drawP();return}
+  mustPick=false;closeProf();unlocked=null;sv("cp-unlocked",null);sync.switchTo(id);
 }
-function checkPass(){
-  if($("ppass").value!==OWNER_PASS){$("pmsg").textContent="Wrong password.";$("ppass").value="";$("ppass").focus();return}
-  const id=pwFor;unlocked=true;sv("cp-unlocked",true);mustPick=false;closeProf();if(id!==pid)sync.switchTo(id);else sumLine();
+async function checkPass(){
+  const id=pwFor;let ok=false;
+  try{ok=await passOk(id,$("ppass").value)}catch(e){$("pmsg").textContent="Passwords need the https site.";return}
+  if(!ok){$("pmsg").textContent="Wrong password.";$("ppass").value="";$("ppass").focus();return}
+  unlocked=id;sv("cp-unlocked",id);mustPick=false;closeProf();if(id!==pid)sync.switchTo(id);else sumLine();
+}
+async function savePassword(remove){
+  const p=profiles.find(x=>x.id===pid),m=$("pmsg");if(!p)return;
+  try{
+    if(isLocked(pid)&&!(await passOk(pid,$("pold").value))){m.textContent="The current password is wrong.";$("pold").value="";$("pold").focus();return}
+    if(remove){if(p.log)return;profiles=profiles.map(x=>x.id===pid?{id:x.id,name:x.name}:x)}
+    else{
+      const a=$("pnew").value,b=$("pnew2").value;
+      if(a.length<4){m.textContent="Use at least 4 characters.";$("pnew").focus();return}
+      if(a!==b){m.textContent="The two new passwords don't match.";$("pnew2").value="";$("pnew2").focus();return}
+      const h=await hashPw(pid,a);profiles=profiles.map(x=>x.id===pid?{...x,pw:h}:x);
+    }
+    unlocked=pid;sv("cp-unlocked",pid);saveProfiles();pwMode=false;drawP();$("pmsg").textContent=remove?"Password removed.":"Password saved.";
+  }catch(e){m.textContent="Passwords need the https site."}
 }
 function addProfile(){
   const n=$("pname").value.trim().slice(0,30);if(!n){$("pmsg").textContent="Type a name first.";$("pname").focus();return}
-  const id="p"+Math.random().toString(36).slice(2,8);profiles.push({id,name:n});saveProfiles();mustPick=false;closeProf();unlocked=false;sv("cp-unlocked",false);sync.switchTo(id);
+  const id="p"+Math.random().toString(36).slice(2,8);profiles.push({id,name:n});saveProfiles();mustPick=false;closeProf();unlocked=null;sv("cp-unlocked",null);sync.switchTo(id);
 }
 function renameProfile(){
   const n=$("pname").value.trim().slice(0,30);if(!n){$("pmsg").textContent="Type the new name in the field, then press Rename.";$("pname").focus();return}
@@ -511,13 +547,13 @@ function renameProfile(){
 }
 function deleteProfile(b){
   if(!b.dataset.c){b.dataset.c=1;b.textContent=`Click again to delete “${pname()}” and its progress`;return}
-  if(profiles.length<2||isLocked(pid))return;
+  if(profiles.length<2||isOwner(pid))return;
   const gone=pid;["cp-mistakes-known","cp-missed","cp-scores","cp-run","cp-answers","cp-at","cp-reset","cp-synced"].forEach(k=>{try{localStorage.removeItem(KP(gone,k))}catch(e){}});
-  profiles=profiles.filter(p=>p.id!==gone);saveProfiles();closeProf();sync.switchTo(profiles[0].id).then(()=>sync.wipe(gone));
+  profiles=profiles.filter(p=>p.id!==gone);saveProfiles();unlocked=null;sv("cp-unlocked",null);closeProf();sync.switchTo(profiles[0].id).then(()=>sync.wipe(gone));
 }
-document.addEventListener("submit",ev=>{if(ev.target.id==="padd"){ev.preventDefault();addProfile()}if(ev.target.id==="ppw"){ev.preventDefault();checkPass()}});
+document.addEventListener("submit",ev=>{const id=ev.target.id;if(id==="padd"||id==="ppw"||id==="pset")ev.preventDefault();if(id==="padd")addProfile();if(id==="ppw")checkPass();if(id==="pset")savePassword(false)});
 
 if(run&&run.id===tsel&&!run.done)tview="run";
 setTab(tab);
-if((isLocked(pid)&&!unlocked)||(ld("cp-profile",null)===null&&profiles.length>1))openProf();
+if(!isOpen(pid)||(ld("cp-profile",null)===null&&profiles.length>1))openProf();
 }
