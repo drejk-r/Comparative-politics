@@ -8,6 +8,7 @@ Study app for a comparative politics course (Lectures 2–11). It's plain HTML/C
 - `app.js`: all logic. It's wrapped in `{ }` and reads globals from the data files.
 - `data/log.js`: `WEEKS`, `LOG` (concepts), `QZ` (3 quiz questions per concept)
 - `data/tests.js`: `TESTS` (practice tests)
+- `SUBJECTS.md`: how extra subjects work (a JSON file uploaded in the app, made by Claude from the course materials with `SUBJECT_PROMPT` in `app.js`)
 - `build.py`: inlines everything into `dist/study-app.html` (one file, for sharing/hosting as a single page)
 
 ## Data formats
@@ -17,6 +18,9 @@ Study app for a comparative politics course (Lectures 2–11). It's plain HTML/C
   - mc: `[week, question, [correct, wrong, wrong, wrong], explanation]`
   - tf: `[week, lead-in, [[statement, 1|0 isTrue, correction if false], ×5]]` (1–3 false per question)
 - Question refs are `"<testId>:<index>"`. **Never reorder or delete existing questions or rename test ids.** Saved progress points at them. Append new questions at the end.
+
+## Subjects
+Comparative Politics is the built-in subject (id `cp`), and its data files stay as they are. Uploaded subjects are stored in `cp-subjects` (`{id: {id, name, json, by, at, del?}}`), and `cp-subject` holds the current one. `useSubject()` swaps that subject's `WEEKS`/`LOG`/`QZ`/`TESTS` in. Progress in an uploaded subject uses `cp-<profileId>~<subjectId>-…` keys (also for "main"); the cloud docs are `subj-<id>`, `progress-<pid>~<sid>` and `a-<pid>~<sid>-<day>-<dev>`. An uploaded subject's concepts show for every profile. To make a subject file here, follow `SUBJECT_PROMPT` and `SUBJECTS.md`.
 
 ## Saved data (localStorage, per browser): keep these keys
 `cp-mistakes-known` (known concept titles), `cp-missed` (missed question refs), `cp-scores` (test history), `cp-run` (test in progress), `cp-answers` (every answer, for Stats), `cp-tab`, `cp-tsel`.

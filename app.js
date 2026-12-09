@@ -1,5 +1,8 @@
-// App logic. Data comes from data/log.js (WEEKS, LOG, QZ) and data/tests.js (TESTS).
+// App logic. Data comes from data/log.js (WEEKS, LOG, QZ) and data/tests.js (TESTS): the built-in subject.
+// Subjects uploaded in the app (a JSON file, see SUBJECTS.md) swap their own WEEKS/LOG/QZ/TESTS in.
+const CP_BASE={weeks:WEEKS,log:LOG,qz:QZ,tests:TESTS};
 {
+let WEEKS,LOG,QZ,TESTS;   // the current subject's data (set by useSubject)
 
 /* ---------- storage ---------- */
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
@@ -12,9 +15,14 @@ const cleanProfiles=l=>{l=(Array.isArray(l)?l:[]).filter(p=>p&&/^[a-z0-9]{1,16}$
 let profiles=cleanProfiles(ld("cp-profiles",null)),profAt=ld("cp-profiles-at",0);
 let pid=ld("cp-profile","main");if(!profiles.some(p=>p.id===pid))pid=profiles[0].id;
 const KP=(id,k)=>id==="main"?k:"cp-"+id+k.slice(2);
-const K=k=>KP(pid,k);   // "cp-missed" → "cp-p1a2b-missed"
+// subjects: "cp" is the built-in one and keeps the original keys; others add "~<subject id>" after the profile
+const BASE="cp",BASE_NAME="Comparative Politics";
+let subjects=ld("cp-subjects",{});if(!subjects||typeof subjects!=="object"||Array.isArray(subjects))subjects={};
+let sub=ld("cp-subject",BASE);if(sub!==BASE&&!(subjects[sub]&&!subjects[sub].del))sub=BASE;
+const KS=(id,s,k)=>s===BASE?KP(id,k):"cp-"+id+"~"+s+k.slice(2);
+const K=k=>KS(pid,sub,k);   // "cp-missed" → "cp-p1a2b-missed" → "cp-p1a2b~macro-missed"
 const pname=()=>(profiles.find(p=>p.id===pid)||{name:"Drejk"}).name;
-const L=()=>(profiles.find(p=>p.id===pid)||{}).log?LOG:[];   // this profile's concept log (indices match LOG)
+const L=()=>sub!==BASE||(profiles.find(p=>p.id===pid)||{}).log?LOG:[];   // this profile's concept log (indices match LOG); an uploaded subject's concepts are for everyone
 const isOwner=id=>!!(profiles.find(p=>p.id===id)||{}).log;    // the owner profile: sees the concept log and everyone's stats
 const isLocked=id=>{const p=profiles.find(x=>x.id===id)||{};return!!(p.pw||p.log)};   // needs a password to open
 let unlocked=ld("cp-unlocked",null);                           // id of the locked profile this device opened (until it leaves it)
@@ -33,6 +41,65 @@ const strip=h=>String(h).replace(/<[^>]+>/g,"");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+
+/* ---------- subjects ---------- */
+// keep only plain formatting tags in uploaded text (it is shared with everyone through the database)
+const san=h=>esc(h==null?"":h).replace(/&lt;(\/?)(b|i|em|strong|u|br|sub|sup)\s*\/?&gt;/gi,"<$1$2>");
+const subjName=()=>sub===BASE?BASE_NAME:(subjects[sub]||{}).name||"Subject";
+const subjList=()=>[{id:BASE,name:BASE_NAME},...Object.values(subjects).filter(x=>x&&!x.del&&x.json).sort((a,b)=>a.name.localeCompare(b.name))];
+// check an uploaded subject file and return its clean form, or throw an Error listing what is wrong
+function readSubject(text){
+  text=String(text||"").replace(/^\uFEFF/,"").trim().replace(/^```[a-z]*\s*/i,"").replace(/```\s*$/,"").trim();
+  let d;try{d=JSON.parse(text)}catch(e){throw new Error("This isn't valid JSON ("+e.message+"). Ask Claude to send the file again, as plain JSON.")}
+  const errs=[],bad=(at,m)=>{if(errs.length<8)errs.push(at+": "+m)},str=v=>typeof v==="string"&&v.trim()!=="";
+  if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("The file should be one JSON object with name, weeks, concepts and tests.");
+  const name=str(d.name)?d.name.trim().slice(0,60):"";if(!name)bad("name","missing");
+  const weeks={};if(d.weeks&&typeof d.weeks==="object")for(const[k,v]of Object.entries(d.weeks)){const n=+k;if(Number.isInteger(n)&&n>=0&&n<1000&&str(v))weeks[n]=v.trim().slice(0,80);else bad("weeks."+k,"keys are lecture numbers, values are short topic names")}
+  const wk=(v,at)=>{const n=+v;if(!Number.isInteger(n)||n<0||n>=1000){bad(at,"\"week\" must be a lecture number");return 0}if(!(n in weeks))weeks[n]="Lecture "+n;return n};
+  const opts=(o,at)=>{if(!Array.isArray(o)||o.length<2||o.length>6||!o.every(str)){bad(at,"\"options\" needs 2–6 answers, the correct one first");return null}return o.map(x=>x.trim())};
+  const concepts=[],titles=new Set();
+  (Array.isArray(d.concepts)?d.concepts:d.concepts==null?[]:(bad("concepts","must be a list"),[])).forEach((c,i)=>{const at=`concepts[${i}]`;
+    if(!c||typeof c!=="object"){bad(at,"not an object");return}
+    if(!str(c.title)){bad(at,"missing title");return}const title=c.title.trim().slice(0,120);
+    if(titles.has(title.toLowerCase())){bad(at,`duplicate title “${title}”`);return}titles.add(title.toLowerCase());
+    if(!str(c.definition))bad(at,"missing definition");
+    const quiz=(Array.isArray(c.quiz)?c.quiz:[]).map((q,j)=>{const o=q&&opts(q.options,`${at}.quiz[${j}]`);if(!q||!str(q.q)){bad(`${at}.quiz[${j}]`,"missing \"q\"");return null}return o&&{q:q.q.trim(),options:o}}).filter(Boolean);
+    concepts.push({week:wk(c.week,at),title,definition:String(c.definition||""),example:str(c.example)?c.example:"",hook:str(c.hook)?c.hook:"",quiz});
+  });
+  const tests=[],ids=new Set(["drill"]);
+  (Array.isArray(d.tests)?d.tests:d.tests==null?[]:(bad("tests","must be a list"),[])).forEach((t,i)=>{const at=`tests[${i}]`;
+    if(!t||typeof t!=="object"){bad(at,"not an object");return}
+    let id=String(t.id||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,24)||"t"+(i+1);while(ids.has(id))id+="x";ids.add(id);
+    const type=t.type==="tf"?"tf":t.type==="mc"||t.type==null?"mc":(bad(at,"\"type\" must be \"mc\" or \"tf\""),"mc");
+    const qs=(Array.isArray(t.questions)?t.questions:[]).map((q,j)=>{const aq=`${at}.questions[${j}]`;if(!q||typeof q!=="object"){bad(aq,"not an object");return null}
+      if(type==="mc"){if(!str(q.q)){bad(aq,"missing \"q\"");return null}const o=opts(q.options,aq);return o&&{week:wk(q.week,aq),q:q.q.trim(),options:o,explain:str(q.explain)?q.explain.trim():""}}
+      const ss=(Array.isArray(q.statements)?q.statements:[]).filter(s=>s&&str(s.text)).map(s=>({text:s.text.trim(),isTrue:s.isTrue===true||s.isTrue===1,correction:str(s.correction)?s.correction.trim():""}));
+      if(ss.length<2){bad(aq,"needs \"statements\": a list of {text, isTrue, correction}");return null}
+      return{week:wk(q.week,aq),lead:str(q.lead)?q.lead.trim():"Which statements are false?",statements:ss}}).filter(Boolean);
+    if(!qs.length){bad(at,"has no usable questions");return}
+    tests.push({id,title:str(t.title)?t.title.trim().slice(0,80):"Test "+(i+1),sub:str(t.sub)?t.sub.trim().slice(0,160):"",type,questions:qs});
+  });
+  if(!concepts.length&&!tests.length)bad("file","has no concepts and no tests");
+  if(errs.length)throw new Error("The file has problems:\n• "+errs.join("\n• "));
+  return{format:"study-subject",version:1,name,weeks,concepts,tests};
+}
+// clean subject → the app's own shapes (the same as data/log.js and data/tests.js)
+function buildSubject(d,date){
+  const log=[],qz={};
+  d.concepts.forEach(c=>{const t=san(c.title);log.push([c.week,t,"asked","",san(c.definition),san(c.example),san(c.hook),date]);if(c.quiz.length)qz[t]=c.quiz.map(q=>[san(q.q),q.options.map(san)])});
+  const tests=d.tests.map(t=>({id:t.id,title:t.title,sub:t.sub,type:t.type,Q:t.questions.map(q=>t.type==="mc"?[q.week,q.q,q.options,q.explain]:[q.week,q.lead,q.statements.map(s=>[s.text,s.isTrue?1:0,s.correction])])}));
+  return{weeks:d.weeks,log,qz,tests};
+}
+const subjId=name=>{let id=String(name).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"").slice(0,16)||"s"+Date.now().toString(36);if(id===BASE)id+="2";return id};
+function useSubject(s){
+  let b=null;
+  if(s!==BASE){const r=subjects[s];try{if(r&&!r.del)b=buildSubject(readSubject(r.json),new Date(+r.at||Date.now()).toISOString().slice(0,10))}catch(e){b=null}}
+  if(!b){s=BASE;b=CP_BASE}
+  sub=s;WEEKS=b.weeks;LOG=b.log;QZ=b.qz;TESTS=b.tests;
+  const h=$("subjn");if(h)h.textContent=subjName();document.title=subjName()+" Study";
+  const tl=$("tablog");if(tl)tl.textContent=sub===BASE?"Mistakes Log":"Study log";
+}
+useSubject(sub);
 loadState();
 
 /* ---------- questions ---------- */
@@ -140,6 +207,7 @@ function finishModal(){
 
 /* ---------- Tests ---------- */
 let tsel=ld("cp-tsel","drill"),tview="intro";  // intro | run
+if(tsel!=="drill"&&!TESTS.some(t=>t.id===tsel))tsel="drill";
 function drillItems(){
   const m=shuf(missed).map(getQ).filter(Boolean);
   const c=shuf(L().filter(e=>!known.includes(e[1])&&QZ[e[1]]).map(e=>shuf(conceptQs(e[1]))[0]));
@@ -257,7 +325,7 @@ function drawS(){
   <section class="box"><h3>Answers in the last 14 days</h3><div class="in">${cols}<p class="muted" style="margin-top:10px">${dd.reduce((a,x)=>a+x.n,0)} answers in 14 days · today ${dd[13].n}</p></div></section></div>
   <div class="two"><section class="box"><h3>Test scores</h3><div class="in">${th}</div></section>
   <section class="box"><h3>Most missed</h3><div class="in">${top.length||topc.length?`<ul class="ql">${top.map(([r,c])=>`<li><span>${getQ(r).t}</span><span>${c}×</span></li>`).join("")}${topc.map(([c,k])=>`<li><span>Concept quiz: ${esc(c)}</span><span>${k}×</span></li>`).join("")}</ul>`:`<p class="muted">Nothing missed yet.</p>`}</div></section></div>
-  ${imported()||!L().length?"":`<section class="box"><h3>Earlier results</h3><div class="in"><p class="muted">Took the tests before this app existed? Add those scores to your history: Diagnostic 15/30, Weeks 2–5 test 20/24 and round 2 16/24 (6 Dec). Only adds to this browser.</p><div class="nav" style="justify-content:flex-start;margin-top:10px"><button id="simport">Add my earlier scores</button></div></div></section>`}<button class="reset" id="sreset">Reset stats</button></div>`;
+  ${sub!==BASE||imported()||!L().length?"":`<section class="box"><h3>Earlier results</h3><div class="in"><p class="muted">Took the tests before this app existed? Add those scores to your history: Diagnostic 15/30, Weeks 2–5 test 20/24 and round 2 16/24 (6 Dec). Only adds to this browser.</p><div class="nav" style="justify-content:flex-start;margin-top:10px"><button id="simport">Add my earlier scores</button></div></div></section>`}<button class="reset" id="sreset">Reset stats</button></div>`;
 }
 
 /* ---------- events ---------- */
@@ -271,6 +339,19 @@ document.addEventListener("click",ev=>{
   // profiles
   if(ev.target.closest("#who")){openProf();return}
   if(ev.target.closest("#syncb")){sync.syncNow();return}
+  // subjects
+  if(ev.target.closest("#subj")){openSub();return}
+  if(sm){
+    if(ev.target.id==="ov"){closeSub();return}
+    const sb=ev.target.closest("[data-sid]");if(sb){pickSubject(sb.dataset.sid);return}
+    const b=ev.target.closest("button");if(!b)return;
+    if(b.id==="sclose")closeSub();
+    if(b.id==="scopy")copyPrompt();
+    if(b.id==="sup")$("sfile").click();
+    if(b.id==="spaste"){smPaste=!smPaste;drawSub();if(smPaste)$("stext").focus()}
+    if(b.id==="sdel")removeSubject(b);
+    return;
+  }
   if(pm){
     if(ev.target.id==="ov"){closeProf();return}
     const pb=ev.target.closest("[data-pid]");if(pb){pickProfile(pb.dataset.pid);return}
@@ -330,6 +411,7 @@ document.addEventListener("click",ev=>{
 $("q").addEventListener("input",()=>{cur=null;draw()});
 $("sort").addEventListener("change",()=>{cur=null;draw()});
 document.addEventListener("keydown",ev=>{
+  if(sm){if(ev.key==="Escape")closeSub();return}
   if(pm){if(ev.key==="Escape")closeProf();return}
   if(mq){if(ev.key==="Escape")closeModal();return}
   if(ev.target.closest("input,select"))return;
@@ -343,25 +425,31 @@ document.addEventListener("keydown",ev=>{
    profile list); on claude.ai, the artifact's own db under data/users/<id> (the CSP blocks Firebase there).
    progress            {known, missed, scores, run (JSON string), resetAt, at}  newest "at" wins
    a-<day>-<dev>       {a:[answers]}  one doc per day per device, so devices never overwrite each other
-   Other profiles: progress-<pid> and a-<pid>-<day>-<dev>. The profile list: profiles {list, at}. */
+   Other profiles: progress-<pid> and a-<pid>-<day>-<dev>. The profile list: profiles {list, at}.
+   Uploaded subjects: subj-<sid> {id, name, json, by, at, del?}; progress in them: progress-<pid>~<sid>, a-<pid>~<sid>-<day>-<dev>. */
 const FIREBASE={apiKey:"AIzaSyA6BCkspkg3gKepsUzsifaQcrOImLDd830",authDomain:"comparative-politics-cc069.firebaseapp.com",projectId:"comparative-politics-cc069",storageBucket:"comparative-politics-cc069.firebasestorage.app",messagingSenderId:"563821743881",appId:"1:563821743881:web:10cb0bf70e56437256cdd8"};
 const sync=(()=>{
   let central=false;
-  let col=null,busy=false,again=false,pend=false,ppend=false,timer=null,live=false,othersKey="",last=null,eKey="";
-  const days=new Set();
+  let col=null,busy=false,again=false,pend=false,ppend=false,timer=null,live=false,othersKey="",last=null,eKey="",subSeen=false,subErr="";
+  const days=new Set(),spend=new Set();
   const st=t=>{$("sync").textContent=t;const b=$("syncb");b.title=(t||"Sync")+" · click to save and load everything now";b.dataset.s=t.startsWith("✓")?"ok":t.endsWith("…")?"busy":"off"};
   const own=a=>(a.v||dev)===dev;
   const fresh=a=>(a.t||0)>=resetAt;
-  const pdoc=()=>pid==="main"?"progress":"progress-"+pid;
-  const adoc=d=>pid==="main"?`a-${d}-${dev}`:`a-${pid}-${d}-${dev}`;
-  const mine=id=>pid==="main"?/^a-\d{4}-/.test(id):id.startsWith(`a-${pid}-`);
+  const scope=(id,s=sub)=>s===BASE?id:id+"~"+s;
+  const pdocOf=(id,s=sub)=>s===BASE&&id==="main"?"progress":"progress-"+scope(id,s);
+  const mineOf=(id,doc)=>sub===BASE&&id==="main"?/^a-\d{4}-/.test(doc):doc.startsWith(`a-${scope(id)}-`);
+  const pdoc=()=>pdocOf(pid);
+  const adoc=d=>sub===BASE&&pid==="main"?`a-${d}-${dev}`:`a-${scope(pid)}-${d}-${dev}`;
+  const mine=doc=>mineOf(pid,doc);
   async function flush(){
     if(!col)return;if(busy){again=true;return}busy=true;
     try{
       if(ppend){ppend=false;await col.doc("profiles").set({list:profiles,at:profAt})}
+      // a refused subject (too big, or database rules) must not stop the rest of syncing
+      for(const id of[...spend]){spend.delete(id);const r=subjects[id];if(r)try{await col.doc("subj-"+id).set(r);subErr=""}catch(e){subErr=r.name;console.warn("subject not shared",e)}}
       if(pend){pend=false;await col.doc(pdoc()).set({known,missed,scores,run:run?JSON.stringify(run):null,resetAt,at})}
       for(const d of[...days]){await col.doc(adoc(d)).set({a:alog.filter(a=>a.d===d&&own(a)&&fresh(a))});days.delete(d)}
-      st("✓ Synced");
+      st(subErr?`✓ Synced, but “${subErr}” wasn't shared`:"✓ Synced");
     }catch(e){col=e&&(e.code==="invalid_argument"||e.code==="permission-denied")?null:col;st(col?"Not synced, will retry":"Saved on this device only");if(col)setTimeout(()=>{pend=true;later()},5000)}
     busy=false;if(again){again=false;await flush()}
   }
@@ -379,9 +467,10 @@ const sync=(()=>{
     if(!profiles.some(x=>x.id===pid))switchTo(profiles[0].id);else sumLine();
     if(pm)drawP();else if(!mq&&(!isOpen(pid)||(ld("cp-profile",null)===null&&profiles.length>1)))openProf();
   }
-  async function switchTo(id){
+  async function switchTo(id,s=sub){
     await settle();
-    pid=id;sv("cp-profile",pid);loadState();othersKey="";view="learn";cur=null;tview=run&&run.id===tsel&&!run.done?"run":"intro";
+    if(s!==sub){useSubject(s);sv("cp-subject",sub);tsel="drill";sv("cp-tsel",tsel);if(mq)closeModal()}
+    pid=id;sv("cp-profile",pid);loadState();othersKey="";eKey="";view="learn";cur=null;tview=run&&run.id===tsel&&!run.done?"run":"intro";
     $("app").classList.remove("open");$("tapp").classList.remove("open");redraw();
     if(!isOpen(pid))openProf();
     if(!col)return;
@@ -404,20 +493,33 @@ const sync=(()=>{
     if(!run&&p.run)run=runOf(p.run);resetAt=Math.max(resetAt,+p.resetAt||0);at=Date.now();
     sortA();persist();redraw();
   }
+  // an uploaded subject from the cloud: newest "at" wins; del:1 marks a removed one
+  function takeSubject(r){
+    if(!r||typeof r.id!=="string"||!/^[a-z0-9]{1,20}$/.test(r.id)||r.id===BASE)return;
+    const l=subjects[r.id];if(l&&(+l.at||0)>=(+r.at||0))return;
+    subjects[r.id]={id:r.id,name:String(r.name||r.id).slice(0,60),json:r.del?"":String(r.json||""),by:String(r.by||""),at:+r.at||0,...(r.del?{del:1}:{})};
+    sv("cp-subjects",subjects);
+    if(r.id===sub){if(r.del)switchTo(pid,BASE);else{useSubject(sub);loadState();if(!mq&&!pm&&!sm)redraw()}}
+    if(sm)drawSub();
+  }
   function onSnap(s){
-    last=s;let others=[];
+    last=s;let others=[];const remote=new Set();
     for(const d of s.docs){
-      if(d.id==="profiles"){if(!d.metadata.hasPendingWrites)takeProfiles(d.data())}
+      if(d.id.startsWith("subj-")){remote.add(d.id.slice(5));if(!d.metadata.hasPendingWrites)takeSubject(d.data())}
+      else if(d.id==="profiles"){if(!d.metadata.hasPendingWrites)takeProfiles(d.data())}
       else if(d.id===pdoc()){const p=d.data()||{};if(!d.metadata.hasPendingWrites&&(+p.at||0)>at)adopt(p)}
       else if(mine(d.id)&&!d.id.endsWith("-"+dev)){const a=(d.data()||{}).a;if(Array.isArray(a))others.push(...a)}
     }
     others=others.filter(a=>a&&typeof a==="object"&&fresh(a));
     const k=JSON.stringify(others);
     if(k!==othersKey){othersKey=k;alog=[...alog.filter(own),...others];sortA();sv(K("cp-answers"),alog);if(!mq&&tab==="stats")drawS()}
+    // first answer from the server: send up subjects added on this device while offline
+    if(!s.metadata.fromCache&&!subSeen){subSeen=true;for(const id in subjects){const r=subjects[id];if(!remote.has(id)||(last.docs.find(d=>d.id==="subj-"+id)?.data()?.at||0)<(+r.at||0))spend.add(id)}if(spend.size)later()}
     if(!s.metadata.fromCache&&!live){live=true;if(!busy&&!pend&&!days.size)st("✓ Synced")}
     if(tab==="stats"&&!mq&&isOwner(pid)){const k2=JSON.stringify(everyone());if(k2!==eKey){eKey=k2;drawS()}}
   }
   async function backend(){
+    if(/[?&]offline\b/.test(location.search))return null;   // ?offline: test without touching the shared database
     if(window.firebase&&firebase.firestore){
       if(!firebase.apps.length){firebase.initializeApp(FIREBASE);firebase.firestore().settings({ignoreUndefinedProperties:true,merge:true})}
       central=true;return firebase.firestore().collection("cp");
@@ -452,6 +554,7 @@ const sync=(()=>{
       const s=await col.doc(pdoc()).get(),p=s.exists?s.data()||{}:null;
       if(p&&(+p.at||0)>at)adopt(p);else pend=true;
       alog.forEach(a=>{if(own(a)&&fresh(a))days.add(a.d)});
+      for(const id in subjects){const r=await col.doc("subj-"+id).get(),x=r.exists?r.data()||{}:null;if(x&&(+x.at||0)>(+subjects[id].at||0))takeSubject(x);else if(!x||(+x.at||0)<(+subjects[id].at||0))spend.add(id)}
       await settle();
     }catch(e){st("Not synced, try again")}
   }
@@ -459,10 +562,10 @@ const sync=(()=>{
   function everyone(){
     const docs={};if(col&&last)last.docs.forEach(d=>{docs[d.id]=d.data()||{}});
     return profiles.filter(p=>p.id!==pid).map(p=>{
-      const pd=docs[p.id==="main"?"progress":"progress-"+p.id];let prog,ans;
+      const pd=docs[pdocOf(p.id)];let prog,ans;
       if(pd){const rs=+pd.resetAt||0;prog=pd;ans=[];
-        for(const id in docs){if(p.id==="main"?/^a-\d{4}-/.test(id):id.startsWith(`a-${p.id}-`)){const a=docs[id].a;if(Array.isArray(a))ans.push(...a.filter(x=>x&&typeof x==="object"&&(x.t||0)>=rs))}}}
-      else{prog={known:ld(KP(p.id,"cp-mistakes-known"),[]),missed:ld(KP(p.id,"cp-missed"),[]),scores:ld(KP(p.id,"cp-scores"),{})};ans=ld(KP(p.id,"cp-answers"),[])}
+        for(const id in docs){if(mineOf(p.id,id)){const a=docs[id].a;if(Array.isArray(a))ans.push(...a.filter(x=>x&&typeof x==="object"&&(x.t||0)>=rs))}}}
+      else{prog={known:ld(KS(p.id,sub,"cp-mistakes-known"),[]),missed:ld(KS(p.id,sub,"cp-missed"),[]),scores:ld(KS(p.id,sub,"cp-scores"),{})};ans=ld(KS(p.id,sub,"cp-answers"),[])}
       const sc=prog.scores&&typeof prog.scores==="object"?prog.scores:{};let tests=0,lastT=null;
       for(const id in sc){const h=Array.isArray(sc[id])?sc[id]:[];tests+=h.length;h.forEach(x=>{if(x&&(!lastT||String(x.d)>=String(lastT.d)))lastT={...x,id}})}
       const ok=ans.filter(a=>a.ok).length,daysA=ans.map(a=>String(a.d||"")).sort();
@@ -471,8 +574,8 @@ const sync=(()=>{
   }
   start();
   // forget a deleted profile's saved progress in the cloud (its answer docs are left; nothing reads them)
-  async function wipe(id){if(!col)return;try{await col.doc(id==="main"?"progress":"progress-"+id).delete()}catch(e){}}
-  return{push(){pend=true;later()},ans(d){days.add(d);later()},profiles(){ppend=true;later()},switchTo,wipe,syncNow,everyone,on:()=>!!col,central:()=>central};
+  async function wipe(id){if(!col)return;for(const s of[BASE,...Object.keys(subjects)]){try{await col.doc(pdocOf(id,s)).delete()}catch(e){}}}
+  return{push(){pend=true;later()},ans(d){days.add(d);later()},profiles(){ppend=true;later()},subject(id){spend.add(id);later()},switchTo,wipe,syncNow,everyone,on:()=>!!col,central:()=>central};
 })();
 
 /* ---------- profiles: who is studying ---------- */
@@ -484,7 +587,7 @@ const hashPw=async(id,s)=>{if(!(window.crypto&&crypto.subtle))throw new Error("n
 async function passOk(id,s){const p=profiles.find(x=>x.id===id)||{};if(p.pw)return(await hashPw(id,s))===p.pw;if(p.log)return s===OWNER_PASS;return true}
 let pm=false,mustPick=false,pwFor=null,pwMode=false;
 function openProf(){
-  if(mq)return;pm=true;pwFor=null;pwMode=false;mustPick=!isOpen(pid);
+  if(mq)return;if(sm)closeSub();pm=true;pwFor=null;pwMode=false;mustPick=!isOpen(pid);
   $("ov").hidden=false;$("ov").classList.toggle("lock",mustPick);drawP();
   const f=$("modal").querySelector(".opt.right:not(:disabled)")||$("modal").querySelector(".opt");f&&f.focus();
 }
@@ -548,10 +651,108 @@ function renameProfile(){
 function deleteProfile(b){
   if(!b.dataset.c){b.dataset.c=1;b.textContent=`Click again to delete “${pname()}” and its progress`;return}
   if(profiles.length<2||isOwner(pid))return;
-  const gone=pid;["cp-mistakes-known","cp-missed","cp-scores","cp-run","cp-answers","cp-at","cp-reset","cp-synced"].forEach(k=>{try{localStorage.removeItem(KP(gone,k))}catch(e){}});
+  const gone=pid;[BASE,...Object.keys(subjects)].forEach(s=>["cp-mistakes-known","cp-missed","cp-scores","cp-run","cp-answers","cp-at","cp-reset","cp-synced"].forEach(k=>{try{localStorage.removeItem(KS(gone,s,k))}catch(e){}}));
   profiles=profiles.filter(p=>p.id!==gone);saveProfiles();unlocked=null;sv("cp-unlocked",null);closeProf();sync.switchTo(profiles[0].id).then(()=>sync.wipe(gone));
 }
-document.addEventListener("submit",ev=>{const id=ev.target.id;if(id==="padd"||id==="ppw"||id==="pset")ev.preventDefault();if(id==="padd")addProfile();if(id==="ppw")checkPass();if(id==="pset")savePassword(false)});
+
+/* ---------- subjects: pick one, add one from a file Claude made, remove one ---------- */
+const SUBJECT_PROMPT=`I'm adding a new subject to my study app. From the course materials I'm attaching (lecture slides, readings, notes), make ONE JSON file that I can upload into the app.
+
+Give it to me as a downloadable file named after the subject, e.g. macroeconomics.json (if you can't make files, one \`\`\`json code block). Plain JSON only: no comments, no trailing commas.
+
+FORMAT
+{
+  "format": "study-subject",
+  "version": 1,
+  "name": "Short subject name, e.g. Macroeconomics",
+  "weeks": { "1": "Topic of lecture 1", "2": "Topic of lecture 2" },
+  "concepts": [
+    {
+      "week": 1,
+      "title": "Concept name",
+      "definition": "2-3 sentences.",
+      "example": "One concrete example.",
+      "hook": "A short memory trick (Remember it).",
+      "quiz": [
+        { "q": "Question?", "options": ["correct answer", "wrong", "wrong", "wrong"] },
+        { "q": "...", "options": ["...", "...", "...", "..."] },
+        { "q": "...", "options": ["...", "...", "...", "..."] }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "diag", "title": "Diagnostic", "sub": "3 questions per lecture", "type": "mc",
+      "questions": [
+        { "week": 1, "q": "Question?", "options": ["correct answer", "wrong", "wrong", "wrong"], "explain": "1-2 sentences on why the answer is right." }
+      ]
+    },
+    {
+      "id": "tf1", "title": "True or false, lectures 1-4", "sub": "Pick the false statements", "type": "tf",
+      "questions": [
+        { "week": 2, "lead": "About X:", "statements": [
+          { "text": "A true statement.", "isTrue": true },
+          { "text": "A false statement.", "isTrue": false, "correction": "What is actually true." }
+        ] }
+      ]
+    }
+  ]
+}
+
+RULES
+- "weeks" keys are lecture numbers. Every "week" in concepts and questions must be one of them.
+- The correct option is ALWAYS first in "options" (the app shuffles them). 4 options per question.
+- Wrong options must match the correct one in length, detail and structure. The correct answer must never be the longest or the most qualified one. Spread out "NOT" questions. Avoid giveaway extremes ("always", "never", "only").
+- True/false questions: exactly 5 statements, 1-3 of them false, and every false one has a "correction".
+- Concepts: the key terms a student must know for the exam, about 3-6 per lecture, each with exactly 3 quiz questions.
+- Tests: a Diagnostic with about 3 multiple-choice questions per lecture, then 2-4 more tests (a mix of "mc" and "tf") of 15-30 questions that together cover every lecture. Test ids: short, lowercase, unique.
+- Questions and options are plain text. In definition, example and hook you may use <b> and <i>, nothing else.
+- Write everything in the language of the materials. Stick to the materials, and keep explanations short and accurate.
+- If I later ask you to update this file: keep the same "name", keep every existing test id and question in its place, and add new questions only at the END of a test (saved progress points at question positions).`;
+let sm=false,smPaste=false;
+function openSub(){if(mq||pm)return;sm=true;smPaste=false;$("ov").hidden=false;drawSub();const f=$("modal").querySelector(".opt.right")||$("modal").querySelector(".opt");f&&f.focus()}
+function closeSub(){sm=false;$("ov").hidden=true;$("subj").focus()}
+function subInfo(id){
+  if(id===BASE)return`${CP_BASE.tests.length} tests · built in`;
+  try{const d=JSON.parse(subjects[id].json),n=d.tests.reduce((a,t)=>a+t.questions.length,0);return`${d.tests.length} test${d.tests.length===1?"":"s"} · ${n} questions · ${d.concepts.length} concepts`}catch(e){return""}
+}
+function drawSub(msg,err){
+  const r=subjects[sub],canDel=sub!==BASE&&r&&(isOwner(pid)||r.by===pid);
+  $("modal").innerHTML=`<div class="mt"><span>Subjects</span></div><p class="qt" id="mq">What are you studying?</p>
+  <div class="opts">${subjList().map(x=>`<button class="opt${x.id===sub?" right":""}" data-sid="${x.id}"><span class="t">${esc(x.name)}<small>${subInfo(x.id)}</small></span>${x.id===sub?'<span class="tf ist">Current</span>':""}</button>`).join("")}</div>
+  <div class="sadd"><h3>Add a subject</h3><ol><li>Copy the prompt below and send it to Claude with all the materials for the subject: slides, readings, notes.</li><li>Claude makes a <b>.json</b> file with concepts and practice tests.</li><li>Upload that file here. Everyone using the app gets the subject, and each profile keeps its own progress in it.</li></ol>
+  <div class="sbtns"><button class="mb" id="scopy">Copy prompt for Claude</button><button class="mb pri" id="sup">Upload subject file</button><button class="mb" id="spaste" aria-expanded="${smPaste}">Paste JSON instead</button></div>
+  <input type="file" id="sfile" accept=".json,.txt,application/json,text/plain" hidden>
+  ${smPaste?`<form class="padd" id="spf"><textarea id="stext" placeholder="Paste Claude's JSON here" aria-label="Subject JSON" spellcheck="false"></textarea><button class="mb pri" type="submit">Load subject</button></form>`:""}</div>
+  <p class="msg${err?" err":""}" id="smsg" aria-live="polite">${msg?esc(msg):""}</p>
+  <div class="mf">${canDel?`<button class="mb" id="sdel">Remove “${esc(subjName())}”</button>`:"<span></span>"}<button class="mb" id="sclose">Done</button></div>`;
+}
+function pickSubject(id){closeSub();if(id!==sub)sync.switchTo(pid,id)}
+async function addSubject(text){
+  let d;try{d=readSubject(text)}catch(e){drawSub(e.message,true);if(smPaste){$("stext").value=text}return}
+  const json=JSON.stringify(d);if(json.length>900000){drawSub("This file is over 900 KB. Ask Claude for fewer or shorter questions, or split the subject in two.",true);return}
+  const id=subjId(d.name),old=subjects[id]&&!subjects[id].del;
+  subjects[id]={id,name:d.name,json,by:old&&subjects[id].by||pid,at:Date.now()};sv("cp-subjects",subjects);sync.subject(id);
+  if(id===sub){useSubject(sub);loadState();setTab(tab)}else await sync.switchTo(pid,id);
+  smPaste=false;const n=d.tests.reduce((a,t)=>a+t.questions.length,0);
+  if(sm)drawSub(`${old?"Updated":"Added"} “${d.name}”: ${d.tests.length} test${d.tests.length===1?"":"s"}, ${n} questions, ${d.concepts.length} concepts. You're studying it now.${old?" Progress on questions that stayed in place is kept.":""}`);
+}
+function removeSubject(b){
+  const r=subjects[sub];if(!r||sub===BASE)return;
+  if(!b.dataset.c){b.dataset.c=1;b.textContent=`Click again to remove “${r.name}” for everyone`;return}
+  subjects[sub]={id:r.id,name:r.name,json:"",by:r.by||"",at:Date.now(),del:1};sv("cp-subjects",subjects);sync.subject(r.id);
+  sync.switchTo(pid,BASE).then(()=>{if(sm)drawSub(`Removed “${r.name}”.`)});
+}
+function copyPrompt(){
+  navigator.clipboard.writeText(SUBJECT_PROMPT).then(()=>drawSub("Prompt copied. Paste it into a chat with Claude and attach your materials."),()=>{
+    drawSub("Copy was blocked. Select and copy the prompt here:");const t=document.createElement("textarea");t.readOnly=true;t.value=SUBJECT_PROMPT;t.style.cssText="width:100%;min-height:160px;margin-top:8px";$("smsg").after(t);t.select()});
+}
+document.addEventListener("change",ev=>{
+  if(ev.target.id!=="sfile")return;const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  if(f.size>3e6){drawSub("That file is too big for a subject file.",true);return}
+  const rd=new FileReader();rd.onload=()=>addSubject(rd.result);rd.onerror=()=>drawSub("Couldn't read that file.",true);rd.readAsText(f);
+});
+document.addEventListener("submit",ev=>{const id=ev.target.id;if(id==="spf"){ev.preventDefault();addSubject($("stext").value);return}if(id==="padd"||id==="ppw"||id==="pset")ev.preventDefault();if(id==="padd")addProfile();if(id==="ppw")checkPass();if(id==="pset")savePassword(false)});
 
 if(run&&run.id===tsel&&!run.done)tview="run";
 setTab(tab);
