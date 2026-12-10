@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // everything the app stores lives in the collection "cp" (see the sync comment in app.js)
+    match /cp/{id} {
+      allow read: if true;
+      // profiles · progress (built-in subject) · progress in an uploaded subject (~<subject id>) · answers · uploaded subjects
+      allow create, update: if id.matches('profiles|progress(-p[a-z0-9]+)?|progress-(main|p[a-z0-9]+)~[a-z0-9]+|a-.+|subj-[a-z0-9]+');
+      // a deleted profile's progress; the owner ("main") and the profile list can't be deleted
+      allow delete: if id.matches('progress-p[a-z0-9]+(~[a-z0-9]+)?');
+    }
+  }
+}
