@@ -266,3 +266,89 @@ select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0
 #smsg{white-space:pre-line}
 #smsg.err{color:var(--red)}
 @media(max-width:760px){.bar h1.subjh{display:block;flex:none}.subj{margin-left:-4px;padding:6px}.subj span,.subj .chev{display:none}.subj svg{width:18px;height:18px}}
+
+/* ===== IQRM answer-sheet skin (overrides the dark skin above) =====
+   VOICE everyday study tool, calm and quick on a phone
+   IDEA a university exam answer sheet: red header band, white paper, a red marking pen
+   COLOUR white paper, ink #16181d, exam red #b3261e, correct green #1f7a4d, pale sheet #f4f1ec; same idea at night
+   TYPE Schibsted Grotesk throughout */
+:root{color-scheme:light dark;--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+--bg:light-dark(#ffffff,#121316);--soft:light-dark(#f4f1ec,#0d0e10);--card:light-dark(#f4f1ec,#1b1d21);--sel:light-dark(#fbe9e7,#3a1d1b);--hov:light-dark(#efeae3,#24262b);
+--ink:light-dark(#16181d,#eceae6);--title:light-dark(#16181d,#f5f3ef);--mute:light-dark(#5b5f68,#a3a6ad);--line:light-dark(#dcd7cf,#30333a);
+--teal:light-dark(#b3261e,#ff7a6e);--navy:light-dark(#b3261e,#8f1f18);--red:light-dark(#b3261e,#ff7a6e);--badbg:light-dark(#fbe9e7,#3a1d1b);
+--green:light-dark(#b3261e,#c8372d);--okc:light-dark(#1f7a4d,#5fd49a);--okbg:light-dark(#e4f3ea,#16301f);--gold:light-dark(#a15c00,#e0a43a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{font:15px/1.55 var(--sans);background:var(--soft)}
+.bar{background:var(--navy);border-bottom:0;height:64px;color:#fff}
+.bar h1{font:800 20px/1 var(--sans);letter-spacing:-.01em;color:#fff}
+.bar .dot{display:none}
+.tabs button{color:rgba(255,255,255,.8);font-size:15px;font-weight:600;border-radius:0;border-bottom:3px solid transparent}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:#fff}
+.tabs button:focus-visible,.subj:focus-visible,.who:focus-visible,.syncb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar small,.bar .sync{color:rgba(255,255,255,.85);font-family:var(--sans)}
+.subj svg,.who svg{stroke:#fff}
+.subj:hover{background:rgba(255,255,255,.14);border-color:transparent}
+.who,.syncb{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px}
+.who:hover,.syncb:hover{background:rgba(255,255,255,.22);color:#fff}
+.syncb[data-s=ok] svg{stroke:#fff}
+.tools{background:var(--bg);border-bottom:1px solid var(--line)}
+.seg{border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.seg button{border-right:1.5px solid var(--line);min-height:40px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--red)}
+.search input,select{border:1.5px solid var(--line);border-radius:10px;min-height:44px;font-size:16px;background:var(--bg);color:var(--ink)}
+.search input:focus,.padd input:focus,.sadd textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+.list{background:var(--bg)}
+.lh{font-family:var(--sans);font-weight:700;color:var(--red)}
+.item{border-bottom:1px solid var(--line)}
+.item:hover{background:var(--card)}
+.item[aria-current=true]{background:var(--sel);box-shadow:inset 4px 0 0 var(--red)}
+.paper{background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.paper .meta{background:var(--card);border-bottom:1px solid var(--line)}
+.paper h2{font-weight:800;letter-spacing:-.02em;color:var(--title)}
+.sec h3{font-family:var(--sans);font-weight:700;font-size:13px;color:var(--red)}
+.sec.hook h3{color:var(--gold)}
+.act{background:var(--red);border:1.5px solid var(--red);color:#fff;border-radius:999px;min-height:40px;font-weight:700}
+.act:hover{background:var(--red);filter:brightness(1.08)}
+.act.on{background:var(--bg);color:var(--red);border-color:var(--red)}
+.nav button,.mb{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;color:var(--ink);font-weight:600}
+.nav button:hover:not(:disabled),.mb:hover:not(:disabled){background:var(--card);border-color:var(--red)}
+.nav button.pri,.mb.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.nav button.pri:hover,.mb.pri:hover{background:var(--red);filter:brightness(1.08)}
+.qt{font-weight:700;font-size:19px;line-height:1.35;color:var(--title)}
+.opt{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:48px;font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--red);background:var(--bg)}
+.opt[aria-pressed=true]{border-color:var(--red);background:var(--sel)}
+.opt.right{border-color:var(--okc);background:var(--okbg)}
+.opt.wrong{border-color:var(--red);background:var(--badbg)}
+.opt.miss{border-color:var(--red)}
+.tf.ist{color:var(--okc);border-color:var(--okc)}
+.tf.isf{color:var(--red);border-color:var(--red)}
+.fb{background:var(--card);border:0;border-left:3px solid var(--okc);border-radius:0 10px 10px 0}
+.fb.no{border-left-color:var(--red)}
+.pd{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
+.pd.ok{background:var(--okc);border-color:var(--okc)}
+.pd.bad{background:var(--red);border-color:var(--red)}
+.pd.cur{outline:2px solid var(--ink);outline-offset:1px}
+.big,.res{font-weight:800;color:var(--title)}
+.ml li{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ml em{color:var(--okc)}
+.modal{background:var(--bg);border:2px solid var(--red);border-radius:14px}
+.ov{background:rgba(20,10,10,.55)}
+.ov.lock{background:var(--soft)}
+.pips i{border-radius:3px;background:var(--line)}
+.pips i.ok{background:var(--okc)}
+.pips i.bad{background:var(--red)}
+.pips i.cur{background:var(--mute)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tile b{font-weight:800;color:var(--title)}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.box h3{background:var(--card);color:var(--title);font-weight:700}
+.rb,.srow .rb{background:var(--card)}
+.srow .rb i,.cols i,.th i{background:var(--mute)}
+.th i:last-child,.cols div:hover i{background:var(--red)}
+.srow.lo .rb i{background:var(--red)}
+.back{color:var(--red);font-weight:700}
+.padd input,.sadd textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+@media(max-width:760px){.tabs{gap:0;margin-left:4px}.tabs button{flex:none;font-size:14px;padding:0 7px}.bar{gap:8px}.who{max-width:84px}}
+@media(max-width:400px){.tabs{flex:1 1 0;overflow-x:auto;scrollbar-width:none}.tabs button{font-size:13px;padding:0 5px}.syncb{margin-left:0;padding:4px 6px}.who{margin-left:0;padding:4px 8px}.who span{display:none}}

@@ -4,7 +4,7 @@ Study app for a comparative politics course (Lectures 2–11). It's plain HTML/C
 
 ## Files
 - `index.html`: markup and the three tabs (Mistakes Log, Tests, Stats)
-- `styles.css`: the dark, neutral-grey, GitHub-like look. Keep it grey: no blue accents. Green = primary buttons/right answers, red = wrong, gold = "Remember it" hooks.
+- `styles.css`: the IQRM “exam answer sheet” look (the skin block at the end overrides the older dark skin): red header band (#b3261e), white paper, pale sheet #f4f1ec, Schibsted Grotesk (Google Fonts link in `index.html`), light and dark mode via `light-dark()`. Red = accent/primary buttons and wrong answers, green #1f7a4d = right answers, gold = “Remember it” hooks.
 - `app.js`: all logic. It's wrapped in `{ }` and reads globals from the data files.
 - `data/log.js`: `WEEKS`, `LOG` (concepts), `QZ` (3 quiz questions per concept)
 - `data/tests.js`: `TESTS` (practice tests)
