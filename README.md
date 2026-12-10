@@ -1,6 +1,6 @@
 # Study App
 
-**Open the app: https://drejk-r.github.io/Comparative-politics/**
+**Open the app: drejk-r.github.io/Study-app/**
 
 A study app for university courses. It works in any browser, on a computer or a phone. It started with Comparative Politics, and you can add any other subject with Claude's help.
 
