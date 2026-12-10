@@ -1,6 +1,7 @@
 # Study App
 
 **Open the app: [drejk-r.github.io/Study-app](https://drejk-r.github.io/Study-app/)**
+
 A study app for university courses. It works in any browser, on a computer or a phone. It started with Comparative Politics, and you can add any other subject with Claude's help.
 
 ## What it does
@@ -20,7 +21,7 @@ Everyone using the app gets the new subject, and each profile keeps its own prog
 
 ## Run it yourself
 - Open `index.html` in a browser. No install or build step.
-- `python build.py` makes `dist/study-app.html`, the whole app in one file. Every [release](https://github.com/drejk-r/Comparative-politics/releases) includes this file.
+- `python build.py` makes `dist/study-app.html`, the whole app in one file. Every [release](https://github.com/drejk-r/Study-app/releases) includes this file.
 - Add `?offline` to the address to try things without touching the shared database.
 
 ## How it's built

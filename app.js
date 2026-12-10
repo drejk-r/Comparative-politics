@@ -451,7 +451,7 @@ const sync=(()=>{
       if(pend){pend=false;await col.doc(pdoc()).set({known,missed,scores,run:run?JSON.stringify(run):null,resetAt,at})}
       for(const d of[...days]){await col.doc(adoc(d)).set({a:alog.filter(a=>a.d===d&&own(a)&&fresh(a))});days.delete(d)}
       st(subErr?`✓ Synced, but “${subErr}” wasn't shared`:"✓ Synced");
-    }catch(e){col=e&&(e.code==="invalid_argument"||e.code==="permission-denied")?null:col;st(col?"Not synced, will retry":"Saved on this device only");if(col)setTimeout(()=>{pend=true;later()},5000)}
+    }catch(e){console.warn("sync save failed",e);col=e&&(e.code==="invalid_argument"||e.code==="permission-denied")?null:col;st(col?"Not synced, will retry":`Database refused the save (${e.code}), saved on this device`);if(col)setTimeout(()=>{pend=true;later()},5000)}
     busy=false;if(again){again=false;await flush()}
   }
   async function settle(){clearTimeout(timer);await flush();while(busy)await new Promise(r=>setTimeout(r,100))}
@@ -535,7 +535,8 @@ const sync=(()=>{
   async function start(){
     if(col)return;
     try{
-      const c=await backend();if(!c){st("Saved on this device only");return}st("Syncing…");
+      // say why there is no sync: test mode, the database script blocked (ad blocker, school network), or no backend here
+      const c=await backend();if(!c){st(/[?&]offline\b/.test(location.search)?"Offline test mode, saved on this device":!window.firebase&&!(window.claude&&claude.use)?"Sync blocked (ad blocker?), saved on this device":"Saved on this device only");return}st("Syncing…");
       const ps=await c.doc("profiles").get();
       if(ps.exists)takeProfiles(ps.data());else if(profAt)ppend=true;
       const snap=await c.doc(pdoc()).get();
@@ -543,7 +544,7 @@ const sync=(()=>{
       col=c;flush();
       const t=setTimeout(()=>{if(!live)st("Offline, saved on this device")},10000);
       if(!unsub)unsub=c.onSnapshot(s=>{onSnap(s);if(live)clearTimeout(t)},()=>{clearTimeout(t);unsub=null;st("Sync stopped, saved on this device")});
-    }catch(e){st("Saved on this device only")}
+    }catch(e){console.warn("sync start failed",e);st(e&&e.code==="permission-denied"?"Database refused access, saved on this device":"Can't reach the database, saved on this device")}
   }
   // the Sync button: (re)connect, then compare with the cloud and save everything of this profile
   async function syncNow(){
