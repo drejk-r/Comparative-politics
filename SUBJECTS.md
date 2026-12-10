@@ -3,8 +3,8 @@
 The built-in subject is Comparative Politics (`data/log.js`, `data/tests.js`). Any other subject is a JSON file uploaded in the app. It is shared with everyone through the database, and each profile keeps its own progress in it.
 
 ## Steps
-1. In the app, click the subject name at the top left (the book icon on phones) and choose **Copy prompt for Claude**.
-2. Send the prompt to Claude together with all the materials for the subject: slides, readings, notes.
+1. In the app, click the subject name at the top left (the book icon on phones) and choose **Download instructions for Claude**. This saves `Instructions for Claude - study subject.md`.
+2. In a new chat with Claude, attach that file together with all the materials for the subject (slides, readings, notes) and send it without typing anything. The file is the whole request: Claude starts right away without asking questions. **Copy them as text instead** gives the same instructions for pasting.
 3. Claude returns a `.json` file. Choose **Upload subject file**, or **Paste JSON instead** if Claude replied with a code block.
 4. The app checks the file. If something is wrong, it lists what to fix, and you can send that list back to Claude.
 

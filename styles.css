@@ -259,6 +259,8 @@ select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0
 .sadd ol{margin:0 0 10px;padding-left:20px;color:var(--mute);font-size:14px}
 .sadd ol li{margin:3px 0}
 .sbtns{display:flex;flex-wrap:wrap;gap:8px}
+.sbtns.smore{margin-top:8px}
+.sbtns.smore .mb{font-size:13px;min-height:30px;padding:4px 10px;color:var(--mute)}
 .sadd textarea{flex:1 1 100%;min-height:120px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:13px/1.4 var(--mono);resize:vertical}
 .sadd textarea:focus{outline:2px solid #777;outline-offset:-1px}
 #smsg{white-space:pre-line}

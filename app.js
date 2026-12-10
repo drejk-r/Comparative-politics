@@ -347,6 +347,7 @@ document.addEventListener("click",ev=>{
     const b=ev.target.closest("button");if(!b)return;
     if(b.id==="sclose")closeSub();
     if(b.id==="scopy")copyPrompt();
+    if(b.id==="sdl")downloadPrompt();
     if(b.id==="sup")$("sfile").click();
     if(b.id==="spaste"){smPaste=!smPaste;drawSub();if(smPaste)$("stext").focus()}
     if(b.id==="sdel")removeSubject(b);
@@ -656,9 +657,20 @@ function deleteProfile(b){
 }
 
 /* ---------- subjects: pick one, add one from a file Claude made, remove one ---------- */
-const SUBJECT_PROMPT=`I'm adding a new subject to my study app. From the course materials I'm attaching (lecture slides, readings, notes), make ONE JSON file that I can upload into the app.
+// also downloadable as a file: attached with the course materials, it is the whole request, so nobody has to type anything
+const SUBJECT_PROMPT=`# Instructions for Claude: turn my course materials into a study-app subject
 
-Give it to me as a downloadable file named after the subject, e.g. macroeconomics.json (if you can't make files, one \`\`\`json code block). Plain JSON only: no comments, no trailing commas.
+I attached this file together with my course materials. This file is my whole request, so I'm not writing anything else.
+
+WHAT TO DO (start right away, don't ask me questions first)
+1. Read all the attached materials: every file and every page (lecture slides, readings, notes).
+2. From them, work out the subject's name and its lectures or topics, in course order.
+3. Make ONE JSON file in the FORMAT below, following every RULE.
+4. Give it to me as a downloadable file named after the subject, e.g. macroeconomics.json. If you can't create files, reply with one \`\`\`json code block. Plain JSON only: no comments, no trailing commas.
+5. After the file, write at most two short sentences saying how many lectures, concepts and questions it has. If something is unclear, make a sensible choice yourself instead of asking.
+- If it doesn't all fit in one reply, make fewer questions rather than stopping halfway. The JSON must be complete and valid.
+- If I also attached an earlier JSON file of this subject, update that file instead of starting over (see the last rule).
+- If no course materials are attached, tell me in one sentence to attach them together with this file.
 
 FORMAT
 {
@@ -708,7 +720,7 @@ RULES
 - Tests: a Diagnostic with about 3 multiple-choice questions per lecture, then 2-4 more tests (a mix of "mc" and "tf") of 15-30 questions that together cover every lecture. Test ids: short, lowercase, unique.
 - Questions and options are plain text. In definition, example and hook you may use <b> and <i>, nothing else.
 - Write everything in the language of the materials. Stick to the materials, and keep explanations short and accurate.
-- If I later ask you to update this file: keep the same "name", keep every existing test id and question in its place, and add new questions only at the END of a test (saved progress points at question positions).`;
+- Updating an earlier file: keep the same "name", keep every existing test id and question in its place, and add new questions only at the END of a test (saved progress points at question positions).`;
 let sm=false,smPaste=false;
 function openSub(){if(mq||pm)return;sm=true;smPaste=false;$("ov").hidden=false;drawSub();const f=$("modal").querySelector(".opt.right")||$("modal").querySelector(".opt");f&&f.focus()}
 function closeSub(){sm=false;$("ov").hidden=true;$("subj").focus()}
@@ -720,8 +732,9 @@ function drawSub(msg,err){
   const r=subjects[sub],canDel=sub!==BASE&&r&&(isOwner(pid)||r.by===pid);
   $("modal").innerHTML=`<div class="mt"><span>Subjects</span></div><p class="qt" id="mq">What are you studying?</p>
   <div class="opts">${subjList().map(x=>`<button class="opt${x.id===sub?" right":""}" data-sid="${x.id}"><span class="t">${esc(x.name)}<small>${subInfo(x.id)}</small></span>${x.id===sub?'<span class="tf ist">Current</span>':""}</button>`).join("")}</div>
-  <div class="sadd"><h3>Add a subject</h3><ol><li>Copy the prompt below and send it to Claude with all the materials for the subject: slides, readings, notes.</li><li>Claude makes a <b>.json</b> file with concepts and practice tests.</li><li>Upload that file here. Everyone using the app gets the subject, and each profile keeps its own progress in it.</li></ol>
-  <div class="sbtns"><button class="mb" id="scopy">Copy prompt for Claude</button><button class="mb pri" id="sup">Upload subject file</button><button class="mb" id="spaste" aria-expanded="${smPaste}">Paste JSON instead</button></div>
+  <div class="sadd"><h3>Add a subject</h3><ol><li>Download the instructions file for Claude.</li><li>In a new chat with Claude, attach it together with all the materials for the subject (slides, readings, notes) and send. You don't need to type anything: Claude makes a <b>.json</b> file with concepts and practice tests.</li><li>Upload that file here. Everyone using the app gets the subject, and each profile keeps its own progress in it.</li></ol>
+  <div class="sbtns"><button class="mb" id="sdl">1. Download instructions for Claude</button><button class="mb pri" id="sup">3. Upload subject file</button></div>
+  <div class="sbtns smore"><button class="mb" id="scopy">Copy them as text instead</button><button class="mb" id="spaste" aria-expanded="${smPaste}">Paste JSON instead</button></div>
   <input type="file" id="sfile" accept=".json,.txt,application/json,text/plain" hidden>
   ${smPaste?`<form class="padd" id="spf"><textarea id="stext" placeholder="Paste Claude's JSON here" aria-label="Subject JSON" spellcheck="false"></textarea><button class="mb pri" type="submit">Load subject</button></form>`:""}</div>
   <p class="msg${err?" err":""}" id="smsg" aria-live="polite">${msg?esc(msg):""}</p>
@@ -742,6 +755,11 @@ function removeSubject(b){
   if(!b.dataset.c){b.dataset.c=1;b.textContent=`Click again to remove “${r.name}” for everyone`;return}
   subjects[sub]={id:r.id,name:r.name,json:"",by:r.by||"",at:Date.now(),del:1};sv("cp-subjects",subjects);sync.subject(r.id);
   sync.switchTo(pid,BASE).then(()=>{if(sm)drawSub(`Removed “${r.name}”.`)});
+}
+function downloadPrompt(){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([SUBJECT_PROMPT],{type:"text/markdown;charset=utf-8"}));
+  a.download="Instructions for Claude - study subject.md";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  drawSub("Downloaded “Instructions for Claude - study subject.md”. Attach it in a new chat with Claude together with your materials, and send.");
 }
 function copyPrompt(){
   navigator.clipboard.writeText(SUBJECT_PROMPT).then(()=>drawSub("Prompt copied. Paste it into a chat with Claude and attach your materials."),()=>{
