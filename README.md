@@ -36,5 +36,6 @@ GitHub Pages serves the site, and every push to `main` goes live. Profiles, prog
 Passwords are a casual lock to keep friends out of each other's profiles, not real security.
 
 ## Versions
+- **v1.2:** fixes: uploaded subjects and their progress now sync between devices, the Sync button says why it can't sync, new address after the repo rename
 - **v1.1:** more subjects (made by Claude from your materials), instructions file for Claude, new exam answer-sheet look with light and dark mode
 - **v1.0:** Comparative Politics only
