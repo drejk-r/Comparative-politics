@@ -11,7 +11,7 @@
 
 </head>
 <body>
-<header class="bar"><span class="dot"></span><h1 class="subjh"><button class="subj" id="subj" title="Switch subject or add a new one" aria-label="Switch subject or add a new one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span id="subjn">Comparative Politics</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h1><nav class="tabs" role="tablist"><button role="tab" data-tab="log" id="tablog">Mistakes Log</button><button role="tab" data-tab="tests" id="tabtests">Tests</button><button role="tab" data-tab="stats" id="tabstats">Stats</button></nav><small id="sum"></small><button class="syncb" id="syncb" data-s="off" title="Sync: save and load everything now" aria-label="Sync now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span id="sync" class="sync" aria-live="polite"></span></button><button class="who" id="who" title="Switch profile" aria-label="Switch profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="whon"></span></button></header>
+<header class="bar"><span class="dot"></span><h1 class="subjh"><button class="subj" id="subj" title="Switch subject or add a new one" aria-label="Switch subject or add a new one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span id="subjn">Comparative Politics</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h1><nav class="tabs" role="tablist"><button role="tab" data-tab="log" id="tablog">Mistakes Log</button><button role="tab" data-tab="tests" id="tabtests">Tests</button><button role="tab" data-tab="notes" id="tabnotes">Notes</button><button role="tab" data-tab="stats" id="tabstats">Stats</button></nav><small id="sum"></small><button class="syncb" id="syncb" data-s="off" title="Sync: save and load everything now" aria-label="Sync now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span id="sync" class="sync" aria-live="polite"></span></button><button class="who" id="who" title="Switch profile" aria-label="Switch profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="whon"></span></button></header>
 <div class="tools" id="tools">
 <div class="seg" id="seg"></div>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the log" autocomplete="off"></label>
@@ -25,6 +25,7 @@
 <nav class="list" id="tlist" aria-label="Tests"></nav>
 <main class="detail" id="tdetail"></main>
 </div>
+<main class="sview" id="napp" hidden></main>
 <main class="sview" id="sapp" hidden></main>
 <div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mq" id="modal"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>

@@ -352,3 +352,64 @@ body{font:15px/1.55 var(--sans);background:var(--soft)}
 .padd input,.sadd textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 @media(max-width:760px){.tabs{gap:0;margin-left:4px}.tabs button{flex:none;font-size:14px;padding:0 7px}.bar{gap:8px}.who{max-width:84px}}
 @media(max-width:400px){.tabs{flex:1 1 0;overflow-x:auto;scrollbar-width:none}.tabs button{font-size:13px;padding:0 5px}.syncb{margin-left:0;padding:4px 6px}.who{margin-left:0;padding:4px 8px}.who span{display:none}}
+/* Notes tab: study notes from what you don't know yet (printable) */
+.ntools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ntools .chk{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.ntools .chk input{width:18px;height:18px;accent-color:var(--red)}
+.ntools .chk b{color:var(--mute);font-weight:600}
+.ntools select{padding:0 10px;max-width:100%}
+.ntools .nsp{flex:1}
+.ntools button{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;color:var(--ink);font-weight:600;cursor:pointer}
+.ntools button:hover:not(:disabled){border-color:var(--red);background:var(--card)}
+.ntools button:disabled{opacity:.5;cursor:default}
+#nmsg:empty{display:none}
+.nsheet{padding:clamp(18px,3vw,36px);max-width:880px;width:100%;margin:0 auto}
+.nsheet h2{margin:4px 0 6px}
+.nl{margin-top:22px}
+.nl h3{margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--red);font-size:16px;font-weight:800;color:var(--red)}
+.nc,.nq{padding:12px 0;border-bottom:1px solid var(--line)}
+.nl>:last-child{border-bottom:0}
+.nc h4{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--title)}
+.nc p,.nq p{margin:4px 0}
+.nk{display:inline-block;margin-right:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.nh .nk{color:var(--gold)}
+.nqq{font-weight:600;color:var(--title)}
+.nqq .nk{color:var(--red)}
+.na{color:var(--okc);font-weight:600}
+.na::before{content:"✓ "}
+.nx{color:var(--mute);font-size:14px}
+.nf{margin:6px 0;padding-left:18px}
+.nf li{margin:4px 0}
+.nf s{color:var(--mute)}
+.nf .na{display:block}
+@media(max-width:600px){.ntools .nsp{display:none}.ntools select{flex:1 1 100%}}
+@media print{
+:root{color-scheme:light}
+html,body{height:auto;overflow:visible;display:block;background:#fff}
+.bar,.tools,.ntools,#nmsg,.app,#sapp,.ov{display:none!important}
+#napp{display:block;overflow:visible;padding:0}
+.sw{display:block;max-width:none}
+.nsheet{border:0;padding:0;max-width:none}
+.nc,.nq{break-inside:avoid}
+.nl h3{break-after:avoid}
+}
+/* header with four tabs: the title and sync text give way before anything overlaps */
+@media(min-width:761px){.bar h1.subjh{flex:0 1 auto;min-width:0}.subj{max-width:100%}.tabs{flex:none}.syncb{flex:0 1 auto;min-width:0}.syncb .sync{overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:1240px){.bar small{display:none}.syncb{margin-left:auto}}
+/* big screens: the open card, test and quiz grow into the free space, with larger text */
+@media(min-width:1200px){
+.paper,.note{max-width:1040px}
+.paper{font-size:17px}
+.paper h2{font-size:38px}
+.paper h2.q,.paper .qt{font-size:27px}
+.paper .tag{font-size:14px}
+.sec{padding:20px 0}
+.sec h3{font-size:14px}
+.sec p,.paper .opt,.paper .fb{font-size:18px;line-height:1.6}
+.paper .opt{padding:14px 18px}
+.paper .nav button,.paper .act{font-size:16px}
+.modal{width:min(820px,100%);font-size:17px}
+.modal .qt{font-size:26px}
+.modal .opt{font-size:18px}
+}
+@media(min-width:1600px){.paper,.note{max-width:1200px}.sec p,.paper .opt{font-size:19px}}

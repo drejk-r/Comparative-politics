@@ -4,6 +4,11 @@
 
 A study app for university courses. It works in any browser, on a computer or a phone. It started with Comparative Politics, and you can add any other subject with Claude's help.
 
+## Disclaimer
+I can't program. All of the code in this repository was written by Claude (Anthropic's AI). I was the director: I came up with the ideas and features, decided how it should look and work, and tested it.
+
+*Neviem programovať. Celý kód napísal Claude (AI od Anthropic). Ja som bol „director“: vymýšľal som nápady a funkcie, rozhodoval o vzhľade a fungovaní a testoval som to.*
+
 ## What it does
 - **Study log:** concept cards, each with a definition, an example and a "Remember it" hook. Mark a card as known by passing a short 3-question quiz.
 - **Tests:** multiple-choice and true/false practice tests. Every wrong answer goes to *Missed in tests* with the right answer, and leaves once you get it right.
@@ -36,6 +41,6 @@ GitHub Pages serves the site, and every push to `main` goes live. Profiles, prog
 Passwords are a casual lock to keep friends out of each other's profiles, not real security.
 
 ## Versions
-- **v1.2:** fixes: uploaded subjects and their progress now sync between devices, the Sync button says why it can't sync, new address after the repo rename
+- **v1.2:** new Notes tab (only what you still need to learn, by lecture; print, download or copy), IQRM subject file, wider cards and bigger text on big screens, README disclaimer; fixes: uploaded subjects and their progress now sync between devices, the Sync button says why it can't sync, new address after the repo rename
 - **v1.1:** more subjects (made by Claude from your materials), instructions file for Claude, new exam answer-sheet look with light and dark mode
 - **v1.0:** Comparative Politics only

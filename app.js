@@ -138,7 +138,8 @@ function record(it){
 
 /* ---------- tabs ---------- */
 let tab=ld("cp-tab","log");
-function setTab(t){tab=t;sv("cp-tab",t);$("tablog").setAttribute("aria-selected",t==="log");$("tabtests").setAttribute("aria-selected",t==="tests");$("tools").hidden=t!=="log";$("app").hidden=t!=="log";$("tapp").hidden=t!=="tests";$("sapp").hidden=t!=="stats";$("tabstats").setAttribute("aria-selected",t==="stats");t==="log"?draw():t==="tests"?drawT():drawS()}
+const TABS=["log","tests","notes","stats"];
+function setTab(t){if(!TABS.includes(t))t="log";tab=t;sv("cp-tab",t);TABS.forEach(x=>$("tab"+x).setAttribute("aria-selected",t===x));$("tools").hidden=t!=="log";$("app").hidden=t!=="log";$("tapp").hidden=t!=="tests";$("napp").hidden=t!=="notes";$("sapp").hidden=t!=="stats";t==="log"?draw():t==="tests"?drawT():t==="notes"?drawN():drawS()}
 function sumLine(){$("whon").textContent=pname();const nk=L().filter(e=>known.includes(e[1])).length;$("sum").textContent=`${L().length-nk} to learn · ${nk} known · ${missed.length} missed questions`}
 
 /* ---------- Mistakes Log ---------- */
@@ -328,6 +329,60 @@ function drawS(){
   ${sub!==BASE||imported()||!L().length?"":`<section class="box"><h3>Earlier results</h3><div class="in"><p class="muted">Took the tests before this app existed? Add those scores to your history: Diagnostic 15/30, Weeks 2–5 test 20/24 and round 2 16/24 (6 Dec). Only adds to this browser.</p><div class="nav" style="justify-content:flex-start;margin-top:10px"><button id="simport">Add my earlier scores</button></div></div></section>`}<button class="reset" id="sreset">Reset stats</button></div>`;
 }
 
+/* ---------- Notes: only what you don't know yet ----------
+   Concepts still in "To learn" + questions in "Missed in tests", grouped by lecture. They drop out as you learn them. */
+let nopt=Object.assign({c:true,q:true,w:"all"},ld("cp-notes",{}));
+const txt=h=>new DOMParser().parseFromString(String(h).replace(/<br\s*\/?>/gi," "),"text/html").body.textContent.replace(/\s+/g," ").trim();
+function notesData(){
+  const cs=L().filter(e=>!known.includes(e[1])),qs=missed.map(getQ).filter(Boolean);
+  const ws=[...new Set([...cs.map(e=>e[0]),...qs.map(q=>q.w)])].sort((a,b)=>a-b);
+  const w=nopt.w!=="all"&&ws.includes(+nopt.w)?+nopt.w:null;
+  const gs=ws.filter(x=>w===null||x===w).map(x=>({w:x,cs:nopt.c?cs.filter(e=>e[0]===x):[],qs:nopt.q?qs.filter(q=>q.w===x):[]})).filter(g=>g.cs.length||g.qs.length);
+  return{cs,qs,ws,w,gs,nc:gs.reduce((a,g)=>a+g.cs.length,0),nq:gs.reduce((a,g)=>a+g.qs.length,0)};
+}
+const falseS=q=>q.s.filter(s=>!s[1]);
+function drawN(){
+  sumLine();
+  const D=notesData();
+  const tools=`<div class="ntools"><label class="chk"><input type="checkbox" id="nc" ${nopt.c?"checked":""}> Concepts to learn <b>${D.cs.length}</b></label><label class="chk"><input type="checkbox" id="nq" ${nopt.q?"checked":""}> Missed questions <b>${D.qs.length}</b></label>
+  <select id="nw" aria-label="Lecture"><option value="all">All lectures</option>${D.ws.map(w=>`<option value="${w}" ${D.w===w?"selected":""}>Lecture ${w} · ${WEEKS[w]||""}</option>`).join("")}</select>
+  <span class="nsp"></span><button id="nprint" ${D.gs.length?"":"disabled"}>Print / PDF</button><button id="ndl" ${D.gs.length?"":"disabled"}>Download</button><button id="ncopy" ${D.gs.length?"":"disabled"}>Copy</button></div><p class="tag" id="nmsg" aria-live="polite"></p>`;
+  const con=e=>`<div class="nc"><h4>${e[1]}</h4><p>${e[4]}</p>${e[5]?`<p><span class="nk">Example</span>${e[5]}</p>`:""}${e[6]?`<p class="nh"><span class="nk">Remember it</span>${e[6]}</p>`:""}</div>`;
+  const que=q=>q.k==="mc"?`<div class="nq"><p class="nqq"><span class="nk">Missed question</span>${q.t}</p><p class="na">${q.o[0]}</p>${q.ex?`<p class="nx">${q.ex}</p>`:""}</div>`
+    :`<div class="nq"><p class="nqq"><span class="nk">Missed true/false</span>${q.t}</p><ul class="nf">${falseS(q).map(s=>`<li><s>${s[0]}</s>${s[2]?`<span class="na">${s[2]}</span>`:""}</li>`).join("")}</ul><p class="nx">${falseS(q).length===1?"That one is false; the rest are true.":"Those are false; the rest are true."}</p></div>`;
+  const body=D.gs.map(g=>`<section class="nl"><h3>Lecture ${g.w} · ${WEEKS[g.w]||""}</h3>${g.cs.map(con).join("")}${g.qs.map(que).join("")}</section>`).join("");
+  const empty=!D.cs.length&&!D.qs.length?(L().length?"Nothing left to note: every concept is marked as known and no test question is missed. Well done.":"Nothing to note yet. Take a test: every question you get wrong shows up here as a note with the right answer.")
+    :"Nothing selected. Tick concepts or missed questions above.";
+  $("napp").innerHTML=`<div class="sw">${tools}<article class="paper nsheet"><p class="tag">${esc(subjName())} · ${today()}</p><h2>What I still need to learn</h2>
+  <p class="muted">${D.gs.length?`${D.nc} concept${D.nc===1?"":"s"} · ${D.nq} missed question${D.nq===1?"":"s"}${D.w!==null?` · Lecture ${D.w} only`:""}. `:""}Only what you don't know yet: mark a concept as known or answer a question right and it leaves these notes.</p>
+  ${body||`<p class="empty">${empty}</p>`}</article></div>`;
+}
+function notesText(){
+  const D=notesData(),o=[`# What I still need to learn: ${txt(subjName())}`,`${today()} · ${D.nc} concepts · ${D.nq} missed questions`];
+  D.gs.forEach(g=>{o.push("",`## Lecture ${g.w}: ${txt(WEEKS[g.w]||"")}`);
+    g.cs.forEach(e=>{o.push("",`### ${txt(e[1])}`,txt(e[4]));if(e[5])o.push(`- Example: ${txt(e[5])}`);if(e[6])o.push(`- Remember it: ${txt(e[6])}`)});
+    g.qs.forEach(q=>{o.push("",`**Missed question:** ${txt(q.t)}`);
+      if(q.k==="mc"){o.push(`- Answer: ${txt(q.o[0])}`);if(q.ex)o.push(`- Why: ${txt(q.ex)}`)}
+      else{falseS(q).forEach(s=>o.push(`- False: ${txt(s[0])}${s[2]?` → ${txt(s[2])}`:""}`));o.push("- The other statements are true.")}});
+  });
+  return o.join("\n")+"\n";
+}
+function notesMsg(t){const m=$("nmsg");if(m)m.textContent=t}
+function downloadNotes(){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([notesText()],{type:"text/markdown"}));
+  a.download=`Notes - ${txt(subjName()).replace(/[\\/:*?"<>|]/g,"")} - ${today()}.md`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  notesMsg("Downloaded. Open it in any text editor, Notion or Obsidian.");
+}
+function copyNotes(){
+  const t=notesText();
+  navigator.clipboard.writeText(t).then(()=>notesMsg("Copied."),()=>{notesMsg("Copy was blocked. Select and copy this instead:");const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.textContent=t;$("nmsg").after(pre)});
+}
+document.addEventListener("change",ev=>{
+  const id=ev.target.id;if(!["nc","nq","nw"].includes(id))return;
+  if(id==="nc")nopt.c=ev.target.checked;if(id==="nq")nopt.q=ev.target.checked;if(id==="nw")nopt.w=ev.target.value;
+  sv("cp-notes",nopt);drawN();const el=$(id);el&&el.focus();
+});
+
 /* ---------- events ---------- */
 function pick(it,el,src){
   if(it.chk)return false;
@@ -406,6 +461,9 @@ document.addEventListener("click",ev=>{
     case"simport":Object.entries(PAST).forEach(([id,h])=>{scores[id]=[...h,...(scores[id]||[])]});saveAll();drawS();break;
     case"sreset":if(b.dataset.c){alog.forEach(a=>{if((a.v||dev)===dev)sync.ans(a.d)});alog=[];scores={};resetAt=Date.now();saveAll();drawS()}else{b.dataset.c=1;b.textContent="Click again to erase all stats (log and known marks stay)"}break;
     case"tgolog":view="tests";cur=null;setTab("log");break;
+    case"nprint":window.print();break;
+    case"ndl":downloadNotes();break;
+    case"ncopy":copyNotes();break;
     case"tcopy":{const t=summary(),m=$("tcmsg");navigator.clipboard.writeText(t).then(()=>m.textContent="Copied. Paste it into the chat.",()=>{m.textContent="Copy was blocked. Select and copy this instead:";const pre=document.createElement("pre");pre.style.whiteSpace="pre-wrap";pre.textContent=t;m.after(pre)});break}
   }
 });
@@ -481,7 +539,7 @@ const sync=(()=>{
   // run is stored as a JSON string (Firestore rejects arrays inside arrays, which true/false questions contain)
   const runOf=v=>{if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=null}}return v&&typeof v==="object"&&Array.isArray(v.its)?v:null};
   const sortA=()=>{alog=alog.filter(fresh).map((a,i)=>[a,i]).sort((x,y)=>(x[0].t||0)-(y[0].t||0)||x[1]-y[1]).map(x=>x[0])};
-  function redraw(){if(tab==="log")draw();else if(tab==="tests"){if(!run||run.id!==tsel)tview="intro";drawT()}else drawS()}
+  function redraw(){if(tab==="log")draw();else if(tab==="tests"){if(!run||run.id!==tsel)tview="intro";drawT()}else if(tab==="notes")drawN();else drawS()}
   function adopt(p){
     known=Array.isArray(p.known)?p.known:[];missed=(Array.isArray(p.missed)?p.missed:[]).filter(r=>getQ(r));
     scores=p.scores&&typeof p.scores==="object"?p.scores:{};run=runOf(p.run);resetAt=+p.resetAt||0;at=+p.at||0;

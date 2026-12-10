@@ -1,0 +1,3777 @@
+{
+ "format": "study-subject",
+ "version": 1,
+ "name": "IQRM",
+ "weeks": {
+  "2": "Research design & measurement",
+  "3": "Sampling",
+  "4": "Surveys & questionnaires",
+  "6": "Experiments & causality",
+  "8": "Descriptive statistics",
+  "9": "Content analysis",
+  "10": "Ethics & academic writing",
+  "11": "Hypotheses & p-values",
+  "12": "Open science"
+ },
+ "concepts": [
+  {
+   "week": 2,
+   "title": "Purposes of research",
+   "definition": "Research can be <b>exploratory</b> (first look at a topic), <b>descriptive</b> (\"What's so?\"), <b>explanatory</b> (\"Why?\") or <b>evaluative</b> (did a policy or intervention work?).",
+   "example": "Mapping how many students use AI tools is descriptive; testing why some use them more is explanatory.",
+   "hook": "Four purposes, E-D-E-E: explore, describe, explain, evaluate. \"Perfunctory\" is not one of them.",
+   "quiz": [
+    {
+     "q": "Which of these is NOT a purpose of research?",
+     "options": [
+      "perfunctory",
+      "evaluative",
+      "descriptive",
+      "exploratory",
+      "explanatory"
+     ]
+    },
+    {
+     "q": "Which purpose of research is typically causal and deductive and evaluates the impact of a policy or intervention?",
+     "options": [
+      "evaluative",
+      "exploratory",
+      "descriptive",
+      "idiographic"
+     ]
+    },
+    {
+     "q": "Descriptive studies answer the question ..., while explanatory studies answer the question ...",
+     "options": [
+      "“What's so?” / “Why?”",
+      "“Why?” / “What's so?”",
+      "“What should be?” / “What is?”",
+      "“How many?” / “How much?”"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Explanation and reasoning",
+   "definition": "<b>Idiographic</b> explanation covers one case exhaustively; <b>nomothetic</b> explanation uses a few factors for a whole class of cases. <b>Deduction</b> goes theory → hypothesis, <b>induction</b> observations → theory, <b>abduction</b> is inference to the best explanation.",
+   "example": "Explaining why your friend dropped out is idiographic; explaining dropout rates by income and grades is nomothetic.",
+   "hook": "<i>Idio</i> = one's own (one case). <i>Nomos</i> = law (general).",
+   "quiz": [
+    {
+     "q": "Idiographic explanation ...",
+     "options": [
+      "seeks to exhaust the idiosyncratic causes of a particular condition or event.",
+      "seeks to identify a few causal factors that generally impact a class of conditions or events.",
+      "is based exclusively on numerical data.",
+      "develops general principles from specific observations."
+     ]
+    },
+    {
+     "q": "Deduction is the logical model in which ...",
+     "options": [
+      "specific expectations of hypotheses are developed on the basis of general principles.",
+      "general principles are developed from specific observations.",
+      "probable conclusions are inferred as the best explanation of what is known.",
+      "observations are collected without any theory."
+     ]
+    },
+    {
+     "q": "Abduction refers to ...",
+     "options": [
+      "inference to the best explanation – probable conclusions developed on the basis of what is known.",
+      "developing general principles from a set of specific observations collected beforehand.",
+      "testing hypotheses that were logically derived from an existing theory in advance.",
+      "measuring the same concept twice in order to check the consistency of the results."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Variables and attributes",
+   "definition": "A <b>variable</b> is a logical set of attributes; an <b>attribute</b> is one characteristic. The <b>independent</b> variable affects the <b>dependent</b> one; a <b>mediator</b> is the mechanism between them, a <b>moderator</b> changes the strength or direction of the link.",
+   "example": "Education → income: \"skills\" could mediate it, gender could moderate it.",
+   "hook": "Mediator = the Middle path. Moderator = Modifies the strength.",
+   "quiz": [
+    {
+     "q": "A variable is ...",
+     "options": [
+      "a logical set of attributes.",
+      "a characteristic of a person or a thing.",
+      "a single observation.",
+      "a summary description of a population."
+     ]
+    },
+    {
+     "q": "A mediator variable ...",
+     "options": [
+      "explains the process through which two variables are related.",
+      "affects the strength and direction of a relationship between two variables.",
+      "is always manipulated by the researcher.",
+      "is the same as a dependent variable."
+     ]
+    },
+    {
+     "q": "A moderator variable ...",
+     "options": [
+      "affects the strength and direction of the relationship between two variables.",
+      "explains the process through which two variables are related.",
+      "is a variable presumed to be caused by the independent variable.",
+      "cannot be measured."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Conceptualization and definitions",
+   "definition": "<b>Conceptualization</b> specifies what we mean by a term. A <b>nominal definition</b> is a convention about how a term is used; an <b>operational definition</b> says exactly how it will be measured.",
+   "example": "Social class → nominal: income → operational: the answer to a question on annual pre-tax income.",
+   "hook": "Conceptualize → define → operationalize → measure.",
+   "quiz": [
+    {
+     "q": "Conceptualization is ...",
+     "options": [
+      "the process through which we specify what we mean when we use particular terms in research.",
+      "the process through which we analyze particular terms in research.",
+      "the process through which we generalize particular terms in research.",
+      "the process through which we question particular terms in research.",
+      "the process through which we measure particular terms in research."
+     ]
+    },
+    {
+     "q": "Nominal definition ...",
+     "options": [
+      "represent some consensus, or convention, about how a particular term is to be used.",
+      "is not arbitrary.",
+      "represents real entities.",
+      "refers to real meaning of concepts.",
+      "can be either true or false."
+     ]
+    },
+    {
+     "q": "Operational definition ...",
+     "options": [
+      "specifies precisely how a concept will be measured.",
+      "specifies precisely how a concept will be conceptualized.",
+      "specifies precisely how a concept will be specified.",
+      "specifies precisely how a concept will be defined.",
+      "specifies precisely how a concept will be explained."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Validity",
+   "definition": "A measure is <b>valid</b> if it reflects the concept it is meant to measure. Types: face, content, criterion-related (predictive) and construct validity.",
+   "example": "Church attendance as an indicator of religiosity has face validity; entrance exams predicting grades show predictive validity.",
+   "hook": "Validity = are we measuring the RIGHT thing?",
+   "quiz": [
+    {
+     "q": "Validity ...",
+     "options": [
+      "all of the above",
+      "none of the above",
+      "is a term describing a measure that accurately reflects the concept it is intended to measure.",
+      "means that we are actually measuring what we say we are measuring.",
+      "refers to the extent to which an empirical measure adequately reflects the real meaning of the concept under consideration."
+     ]
+    },
+    {
+     "q": "Face validity is ...",
+     "options": [
+      "that quality of an indicator that makes it seem to be a reasonable (intuitive) measure of some variable.",
+      "the degree to which a measure relates to other variables as expected within a theoretical system.",
+      "the degree to which a measure predicts a future criterion.",
+      "consistency over time."
+     ]
+    },
+    {
+     "q": "Construct validity (Babbie) is ...",
+     "options": [
+      "the degree to which a measure relates to other variables as expected within a system of theoretical relationships.",
+      "the degree to which a measure seems, on its face, to be a reasonable indicator of a concept.",
+      "the ability of a measure to predict some future criterion that it is supposed to be related to.",
+      "the degree to which two or more coders agree with each other when applying the same measure."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Reliability",
+   "definition": "<b>Reliability</b> is consistency: the same measure gives the same result. Types: stability (test–retest), internal reliability (Cronbach's alpha, 3+ items) and intercoder reliability (Krippendorff's alpha).",
+   "example": "A bathroom scale that always shows 2 kg too much is reliable but not valid.",
+   "hook": "Reliable = consistent; valid = accurate.",
+   "quiz": [
+    {
+     "q": "Cronbach's alpha is an estimate of ... of multiple items measure.",
+     "options": [
+      "internal reliability",
+      "internal validity",
+      "external validity",
+      "external reliability"
+     ]
+    },
+    {
+     "q": "Reliability refers to ...",
+     "options": [
+      "the consistency of a measure – the same data would be collected in repeated observations.",
+      "whether a measure really reflects the concept it is intended to measure.",
+      "the degree to which results can be generalized to other people and settings.",
+      "the degree to which a sample represents the population it was drawn from."
+     ]
+    },
+    {
+     "q": "Krippendorff's alpha is used to estimate ...",
+     "options": [
+      "inter-observer (intercoder) reliability",
+      "internal consistency of a multiple-item scale",
+      "external validity",
+      "statistical significance"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Levels of measurement",
+   "definition": "<b>Nominal</b>: categories only. <b>Ordinal</b>: rank order. <b>Interval</b>: equal distances, no true zero. <b>Ratio</b>: equal distances and a true zero.",
+   "example": "Sex is nominal, SES (high/medium/low) ordinal, °C interval, age in years ratio.",
+   "hook": "NOIR: Nominal, Ordinal, Interval, Ratio, each adds one property.",
+   "quiz": [
+    {
+     "q": "Age measured in years is an example of which level of measurement?",
+     "options": [
+      "ratio",
+      "nominal",
+      "ordinal",
+      "interval"
+     ]
+    },
+    {
+     "q": "Socioeconomic status coded as high, medium, low is a(n) ... measure.",
+     "options": [
+      "ordinal",
+      "nominal",
+      "interval",
+      "ratio"
+     ]
+    },
+    {
+     "q": "Temperature measured in degrees Celsius is an example of which level of measurement?",
+     "options": [
+      "interval",
+      "ratio",
+      "ordinal",
+      "nominal"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Time dimension of studies",
+   "definition": "<b>Cross-sectional</b> studies observe one point in time. Longitudinal designs: <b>trend</b> (a population over time), <b>cohort</b> (a subpopulation such as a birth year, samples may differ) and <b>panel</b> (the same people each time).",
+   "example": "Asking the same 1,000 people every year about voting is a panel study.",
+   "hook": "Panel = same People.",
+   "quiz": [
+    {
+     "q": "A study that collects data from the same set of people at several points in time is a ...",
+     "options": [
+      "panel study",
+      "trend study",
+      "cohort study",
+      "cross-sectional study"
+     ]
+    },
+    {
+     "q": "A cohort study ...",
+     "options": [
+      "studies a specific subpopulation (e.g., an age group) over time, possibly with different members at each observation.",
+      "studies exactly the same people at every observation, asking them the same questions each time.",
+      "is based on observations of a sample or cross section of a population at one single point in time.",
+      "requires the random assignment of participants to experimental and control groups before observation."
+     ]
+    },
+    {
+     "q": "A study that examines changes in the same general population over time, using a new sample each time, is a ...",
+     "options": [
+      "trend study",
+      "panel study",
+      "case study",
+      "cross-sectional study"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Units of analysis and fallacies",
+   "definition": "The <b>unit of analysis</b> is what or whom we study (individuals, groups, organizations, interactions, artifacts). The <b>ecological fallacy</b> draws conclusions about individuals from group data; <b>reductionism</b> explains a phenomenon by too narrow a set of concepts.",
+   "example": "Districts with more migrants vote more for a party, so migrants vote for it: ecological fallacy.",
+   "hook": "Groups ≠ individuals.",
+   "quiz": [
+    {
+     "q": "Unit of analysis is ...",
+     "options": [
+      "the what or whom being studied.",
+      "the number of respondents.",
+      "the statistical test used.",
+      "the time period of the study."
+     ]
+    },
+    {
+     "q": "Ecological fallacy means ...",
+     "options": [
+      "erroneously basing conclusions about individuals solely on the observation of groups.",
+      "reducing a complex phenomenon to a narrow set of concepts from one discipline only.",
+      "ignoring the natural and social environment in which the research takes place.",
+      "generalizing from the members of a sample to the whole population they come from."
+     ]
+    },
+    {
+     "q": "Reductionism is ...",
+     "options": [
+      "a strict limitation of the kinds of concepts considered relevant to the phenomenon under study.",
+      "reducing the sample size so that the research becomes faster and cheaper to carry out.",
+      "basing conclusions about individual people solely on data observed at the group level.",
+      "removing outliers and extreme cases from the data before carrying out the analysis."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Probability sampling",
+   "definition": "Every unit has a known, non-zero chance of selection. Types: simple random, <b>systematic</b> (every k-th unit), <b>stratified</b> (random within each stratum) and <b>cluster</b> (random whole groups).",
+   "example": "Picking 20 random schools and surveying all their pupils is cluster sampling.",
+   "hook": "Stratified = some from EVERY group; cluster = ALL from SOME groups.",
+   "quiz": [
+    {
+     "q": "Probability samples have the distinguishing characteristic that ...",
+     "options": [
+      "each unit in the population has a known, nonzero probability of being included.",
+      "the researcher selects the cases that are most typical of the population.",
+      "respondents themselves recruit other respondents from their own networks.",
+      "the sample mirrors population proportions that are set in advance by quotas."
+     ]
+    },
+    {
+     "q": "Each member of the study population is assigned to a group, then a simple random sample is selected from each group. This is ...",
+     "options": [
+      "stratified sampling",
+      "cluster sampling",
+      "quota sampling",
+      "systematic sampling"
+     ]
+    },
+    {
+     "q": "Selecting every kth unit from a list after a random start is ...",
+     "options": [
+      "systematic sampling",
+      "simple random sampling",
+      "quota sampling",
+      "convenience sampling"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Nonprobability sampling",
+   "definition": "Selection is not random: <b>convenience</b> (readily available), <b>snowball</b> (members recruit others), <b>quota</b> (matching population proportions) and purposive sampling.",
+   "example": "Surveying your classmates is a convenience sample.",
+   "hook": "Nonprobability = cheaper, but no known chance of selection.",
+   "quiz": [
+    {
+     "q": "A convenience sample ...",
+     "options": [
+      "is one that is used simply because the elements are readily available to the researcher.",
+      "a sample that reflects a population in terms of the relative proportions of people in different categories (gender, ethnicity, age, socioeconomic status, region of residence, etc.), or in combinations of these categories.",
+      "is a sample selected using a random process such that each unit in the population has a known chance of being selected.",
+      "is a sample that is a microcosm of the population, one that “represents” its essential characteristics."
+     ]
+    },
+    {
+     "q": "Group members identify additional members to be included in the sample. This is ...",
+     "options": [
+      "snowball sampling",
+      "quota sampling",
+      "critical case sampling",
+      "cluster sampling"
+     ]
+    },
+    {
+     "q": "Interviewers select a sample that provides the same proportions as the population on easily identified variables. This is ...",
+     "options": [
+      "quota sampling",
+      "stratified random sampling",
+      "convenience sampling",
+      "PPS sampling"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Sampling frame and sampling error",
+   "definition": "The <b>sampling frame</b> is the list the sample is drawn from. <b>Sampling error</b> is the difference between sample and population; it shrinks as the sample grows and is reported as a margin of error.",
+   "example": "51% ± 3 points at 95% confidence: the true value is probably between 48% and 54%.",
+   "hook": "Bigger sample, smaller sampling error.",
+   "quiz": [
+    {
+     "q": "A sampling frame is ...",
+     "options": [
+      "the list or quasi-list of units composing a population from which a sample is selected.",
+      "the period of time during which the data for a study are collected from the sample.",
+      "the ratio of the sample size to the size of the population that the sample represents.",
+      "the margin of error within which the population value is expected to lie in the sample."
+     ]
+    },
+    {
+     "q": "A poll reports 51% support with a margin of error of ±3 points at a 95% confidence level. This means ...",
+     "options": [
+      "if the survey were repeated with 100 different samples, about 95 of them would show support between 48% and 54%.",
+      "exactly 51% of the population supports the candidate, and the remaining 3% are undecided voters.",
+      "there is a 95% chance that the poll is wrong by exactly three percentage points in either direction.",
+      "about 3% of the respondents gave untrue answers, so the true support lies between 48% and 54%."
+     ]
+    },
+    {
+     "q": "As sample size increases, sampling error generally ...",
+     "options": [
+      "decreases",
+      "increases",
+      "stays the same",
+      "becomes zero"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Target and study population",
+   "definition": "The <b>target population</b> is who we want to know about; the <b>study population</b> is who could actually be sampled. Sample → study population is internal validity; study → target population is external validity.",
+   "example": "Online panels under-represent older and less educated people.",
+   "hook": "Soup analogy: one spoon is enough if the soup is stirred.",
+   "quiz": [
+    {
+     "q": "In Spiegelhalter's stages, going from the sample to the study population depends on the study's ...",
+     "options": [
+      "internal validity",
+      "external validity",
+      "reliability of the coder",
+      "effect size"
+     ]
+    },
+    {
+     "q": "The population that could potentially have been included in a survey (accessible population) is called ...",
+     "options": [
+      "study population",
+      "target population",
+      "sample",
+      "sampling unit"
+     ]
+    },
+    {
+     "q": "Which category of people has the lowest chance to be represented in an online panel?",
+     "options": [
+      "older and less educated",
+      "older and more educated",
+      "younger and more educated",
+      "younger and less educated"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Question wording problems",
+   "definition": "Avoid very general, <b>double-barrelled</b> (two questions in one), <b>leading</b> (pushing one answer) and ambiguous questions.",
+   "example": "\"How satisfied are you with your pay and working conditions?\" is double-barrelled.",
+   "hook": "One question, one issue, no push.",
+   "quiz": [
+    {
+     "q": "What is the PROBLEM with this question? – “Please, indicate to what extent are you satisfied with lectures in Quantitative Research Methods class?”",
+     "options": [
+      "The question is too general.",
+      "It is a leading (loaded) question.",
+      "It is a question about your attitudes.",
+      "It is a double-barrelled question."
+     ]
+    },
+    {
+     "q": "“How satisfied are you with your pay and working conditions?” The problem with this question is that it is ...",
+     "options": [
+      "double-barrelled",
+      "leading",
+      "too short",
+      "a contingency question"
+     ]
+    },
+    {
+     "q": "“Would you agree to cutting taxes, even though welfare payments for the neediest might be reduced?” This is a ...",
+     "options": [
+      "leading (loaded) question",
+      "double-barrelled question",
+      "very general question",
+      "contingency question"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Response biases",
+   "definition": "<b>Acquiescence</b>: agreeing regardless of content. <b>Social desirability</b>: answering to look good. <b>Demand bias</b>: acting on what you think the study wants.",
+   "example": "Overreporting voting because non-voting looks bad is social desirability.",
+   "hook": "Agree-saying, look-good, please-the-researcher.",
+   "quiz": [
+    {
+     "q": "Respondents simply agree with research statements regardless of their own opinion. This is ...",
+     "options": [
+      "acquiescence bias",
+      "dissent bias",
+      "social desirability bias",
+      "recency bias"
+     ]
+    },
+    {
+     "q": "Respondents conceal their true opinion in order to make themselves look good to others. This is ...",
+     "options": [
+      "social desirability bias",
+      "demand bias",
+      "extreme response bias",
+      "nonresponse bias"
+     ]
+    },
+    {
+     "q": "Participants change their behaviour or views because they assume to know the research agenda. This is ...",
+     "options": [
+      "demand bias",
+      "voluntary response bias",
+      "neutral response bias",
+      "acquiescence bias"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Open and closed questions",
+   "definition": "<b>Open questions</b> let respondents answer in their own words: rich, but more effort and harder to code. <b>Closed questions</b> are easier to process and compare and reduce interviewer variability.",
+   "example": "\"Why did you choose this university?\" open vs. a list of reasons to tick.",
+   "hook": "Open = rich but costly; closed = easy but constrained.",
+   "quiz": [
+    {
+     "q": "Which of these is NOT an advantage of using open questions in surveys?",
+     "options": [
+      "Open questions require greater effort from respondents.",
+      "Open questions allow unusual responses to be derived.",
+      "Open questions do not suggest certain kinds of answer to respondents.",
+      "Open questions are useful for exploring new areas or ones in which the researcher has limited knowledge.",
+      "Respondents can answer open questions in their own terms."
+     ]
+    },
+    {
+     "q": "Which is an advantage of closed questions?",
+     "options": [
+      "They are easy to process and make answers comparable; they reduce interviewer variability.",
+      "They allow answers that the researcher had not contemplated beforehand.",
+      "They reveal how salient the issues are for the respondents themselves.",
+      "They require no pretesting, because the answer options are fixed in advance."
+     ]
+    },
+    {
+     "q": "Which response instruction is correct according to the lecture?",
+     "options": [
+      "To what extent do you agree or disagree with the following statement?",
+      "To what extent do you agree with the following statement?",
+      "Do you agree or disagree with the following statement?",
+      "Don't you agree with the following statement?"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Questionnaire design tools",
+   "definition": "<b>Likert scales</b> (5 or 7 points, verbal anchors), <b>contingency questions</b> (only for some respondents) and pretesting with <b>cognitive interviews</b>.",
+   "example": "\"If yes, how often...\" is a contingency question.",
+   "hook": "Pretest before you field.",
+   "quiz": [
+    {
+     "q": "How many points does the lecture recommend for a Likert scale?",
+     "options": [
+      "5 or 7",
+      "3",
+      "10",
+      "as many as possible"
+     ]
+    },
+    {
+     "q": "A survey question intended only for some respondents, depending on their answer to a previous question, is a ...",
+     "options": [
+      "contingency question",
+      "matrix question",
+      "leading question",
+      "probe"
+     ]
+    },
+    {
+     "q": "Testing potential questions by probing how respondents understand or interpret them (thinking aloud, verbal probing) is called ...",
+     "options": [
+      "cognitive interviewing",
+      "back-translation of items",
+      "pilot sampling of respondents",
+      "debriefing of the participants"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Survey modes",
+   "definition": "Self-administered (online, mail) vs. interviewer-administered (face-to-face, phone). Online surveys are cheap but struggle with representativeness; interviews bring <b>interviewer effects</b>.",
+   "example": "The item count technique asks sensitive questions indirectly.",
+   "hook": "No interviewer, no interviewer effect.",
+   "quiz": [
+    {
+     "q": "According to Babbie, the main problem with online surveys is ...",
+     "options": [
+      "representativeness",
+      "cost",
+      "speed",
+      "interviewer effects"
+     ]
+    },
+    {
+     "q": "Which mode of administration is affected by interviewer effects?",
+     "options": [
+      "face-to-face interview",
+      "web survey",
+      "postal questionnaire",
+      "diary"
+     ]
+    },
+    {
+     "q": "The item count technique is used mainly to ...",
+     "options": [
+      "reduce response bias in sensitive questions",
+      "translate questionnaires between two languages",
+      "measure the internal consistency of multi-item scales",
+      "increase the number of items in an attitude scale"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "title": "Causality",
+   "definition": "Social science causality is <b>probabilistic</b>. Babbie's criteria: (1) association, (2) the cause comes first, (3) no third variable explains it.",
+   "example": "Smoking raises the chance of cancer; not every smoker gets it.",
+   "hook": "Correlation, time order, no confounder.",
+   "quiz": [
+    {
+     "q": "In social sciences, the notion of causality involves relationships that ...",
+     "options": [
+      "occur with likelihood",
+      "are deterministic",
+      "occur with certainty",
+      "can be applied to every single case observed"
+     ]
+    },
+    {
+     "q": "According to Babbie, the three criteria for establishing causation in nomothetic analysis are ...",
+     "options": [
+      "correlation, time order, non-spuriousness",
+      "validity, reliability, generalizability",
+      "randomization, blinding, control",
+      "sample size, power, significance"
+     ]
+    },
+    {
+     "q": "Statistical causation (Spiegelhalter) means that ...",
+     "options": [
+      "when we intervene, the chances of different outcomes are systematically changed.",
+      "X always produces Y, in every single case we observe.",
+      "X and Y are correlated with each other in the observed data.",
+      "Y always happens some time after X has happened."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "title": "The classical experiment",
+   "definition": "An experiment tests the effect of an <b>independent</b> variable on a <b>dependent</b> one, using experimental and control groups, <b>pretesting</b> and <b>posttesting</b>.",
+   "example": "Measure attitudes, show a campaign video to one group, measure again.",
+   "hook": "Pre → stimulus → post, treatment vs. control.",
+   "quiz": [
+    {
+     "q": "An experiment examines ...",
+     "options": [
+      "the effect of an independent variable on a dependent variable.",
+      "the effect of a dependent variable on an independent variable.",
+      "the relationship between two dependent variables",
+      "the relationship between two independent variables"
+     ]
+    },
+    {
+     "q": "Posttesting is ...",
+     "options": [
+      "the remeasurement of a dependent variable among subjects after they've been exposed to a stimulus representing an independent variable.",
+      "the measurement of an independent variable among subjects before they are exposed to a stimulus representing a dependent variable.",
+      "the remeasurement of an independent variable among subjects after they've been exposed to a stimulus representing a dependent variable.",
+      "the measurement of a dependent variable among subjects using postal services.",
+      "the measurement of a dependent variable among subjects before they are exposed to a stimulus representing an independent variable."
+     ]
+    },
+    {
+     "q": "The classical experiment involves three major pairs of components:",
+     "options": [
+      "independent and dependent variables; pretesting and posttesting; experimental and control groups",
+      "sample and population; validity and reliability; mean and median",
+      "theory and hypothesis; induction and deduction; nominal and operational definitions",
+      "cases and controls; cohorts and panels; trends and cycles"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "title": "Within- and between-subject designs",
+   "definition": "<b>Between-subject</b>: each participant gets one condition (random assignment). <b>Within-subject</b>: each participant gets all conditions, in random or <b>counterbalanced</b> order to limit carryover.",
+   "example": "Every participant rates both ad versions = within-subject.",
+   "hook": "Within = all conditions within one person.",
+   "quiz": [
+    {
+     "q": "In within-subject experimental design ...",
+     "options": [
+      "participants undertake all control and experimental conditions in a random order.",
+      "experimental treatments are applied only to participants in experimental conditions (groups).",
+      "participants are randomly assigned to control and treatment conditions (groups).",
+      "experimental treatments are applied only to participants in the control condition (group)."
+     ]
+    },
+    {
+     "q": "In a between-subject design ...",
+     "options": [
+      "each participant is in one condition; participants are randomly assigned to conditions.",
+      "each participant takes part in all conditions, presented in a random or counterbalanced order.",
+      "there is no control group, so every participant receives the same treatment at the same time.",
+      "the carryover effect between conditions is the main problem that the researcher must address."
+     ]
+    },
+    {
+     "q": "Counterbalancing means ...",
+     "options": [
+      "presenting conditions in different orders to different participants.",
+      "randomly assigning the participants to different experimental groups.",
+      "measuring the dependent variable twice, before and after the stimulus.",
+      "blinding the experimenter so that they do not know who is in which group."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "title": "Internal and external validity",
+   "definition": "<b>Internal validity</b>: confidence that the result is really caused by the treatment. <b>External validity</b>: whether results generalize to the real world. More control usually means less generalizability.",
+   "example": "A lab experiment on students may not generalize to voters.",
+   "hook": "Internal = inside the study; external = outside world.",
+   "quiz": [
+    {
+     "q": "External validity ...",
+     "options": [
+      "refers to the possibility that conclusions drawn from experimental results may not be generalizable to the “real” world.",
+      "none of the above",
+      "refers to the possibility that the conclusions drawn from experimental results may even loosely reflect what went on in the experiment itself.",
+      "refers to the possibility that conclusions drawn from experimental results may not be validated by external researchers.",
+      "refers to the possibility that the conclusions drawn from experimental results may not accurately reflect what went on in the experiment itself."
+     ]
+    },
+    {
+     "q": "Internal validity refers to ...",
+     "options": [
+      "the degree of confidence that the causal relationship being tested is trustworthy and not influenced by other factors.",
+      "the degree to which the results of a study can be generalized to other groups, times or situations.",
+      "the degree to which a measure gives consistent results when the measurement is repeated over time.",
+      "the degree to which different coders agree when they apply the same codebook to the same material."
+     ]
+    },
+    {
+     "q": "Which of the following is a source of INTERNAL invalidity listed by Campbell and Stanley?",
+     "options": [
+      "maturation",
+      "the Solomon four-group design",
+      "randomization",
+      "double-blinding"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "title": "Spurious relationships and confounding",
+   "definition": "A <b>spurious relationship</b> is caused by a third variable. A <b>confounder</b> can even reverse a relationship (<b>Simpson's paradox</b>).",
+   "example": "More fire trucks → more damage, because both depend on the size of the fire.",
+   "hook": "Look for the hidden third variable.",
+   "quiz": [
+    {
+     "q": "More fire trucks at a fire are associated with more damage, but both are caused by the size of the fire. This relationship is ...",
+     "options": [
+      "spurious",
+      "causal",
+      "reverse causation",
+      "a mediator effect"
+     ]
+    },
+    {
+     "q": "An apparent relationship reverses its sign when a confounding factor is taken into account. This is ...",
+     "options": [
+      "Simpson's paradox",
+      "regression to the mean",
+      "Goodhart's law",
+      "the prosecutor's fallacy"
+     ]
+    },
+    {
+     "q": "Calling Bullshit: delayed gratification (marshmallow test) and later success may both be driven by parental wealth. This is an example of ...",
+     "options": [
+      "a common cause",
+      "reverse causation",
+      "a mediator",
+      "a moderator"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "title": "Central tendency",
+   "definition": "<b>Mean</b> (average, sensitive to outliers), <b>median</b> (middle value, robust) and <b>mode</b> (most frequent value).",
+   "example": "Slovak wages 2024: mean 1,748 €, median 1,434 €, so the distribution is right-skewed.",
+   "hook": "Mode = MOst common.",
+   "quiz": [
+    {
+     "q": "What is the median of these numbers? 1 5 4 3 6 7 9",
+     "options": [
+      "5",
+      "3",
+      "4",
+      "7",
+      "4.5",
+      "6"
+     ]
+    },
+    {
+     "q": "What is the mode of these numbers? 1 1 2 3 4 5 6 7 8 9",
+     "options": [
+      "1",
+      "3",
+      "6",
+      "5",
+      "2",
+      "4"
+     ]
+    },
+    {
+     "q": "Which measure of central tendency is most sensitive to outliers (e.g., when Bill Gates walks into a bar)?",
+     "options": [
+      "mean",
+      "mode",
+      "median",
+      "all equally"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "title": "Dispersion",
+   "definition": "<b>Range</b> = max − min. <b>IQR</b> = Q3 − Q1 (robust). <b>Standard deviation</b> = square root of the variance; in a normal distribution about 68% of cases lie within ±1 SD.",
+   "example": "Q1 = 34, Q3 = 59 → IQR 25; outliers above 96.5.",
+   "hook": "About 68% within ±1 SD, 95% within ±2 SD.",
+   "quiz": [
+    {
+     "q": "Eight people work in a shop. Their hourly rates of pay are: 4, 22, 6, 15, 5, 5, 7, 8, 10 EUR. What is the range of the hourly rates?",
+     "options": [
+      "18",
+      "11",
+      "20",
+      "4",
+      "22"
+     ]
+    },
+    {
+     "q": "The interquartile range (IQR) is ...",
+     "options": [
+      "Q3 − Q1 (the middle 50% of the data)",
+      "max − min",
+      "the mean of squared deviations",
+      "the 50th percentile"
+     ]
+    },
+    {
+     "q": "Standard deviation is ...",
+     "options": [
+      "the square root of the variance – a typical distance from the mean.",
+      "the mean of the squared deviations from the mean.",
+      "the difference between the maximum and the minimum.",
+      "the most frequent deviation from the median value."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "title": "Absolute and relative risk",
+   "definition": "A <b>relative</b> change (\"+20%\") sounds bigger than the <b>absolute</b> change (+1 percentage point). Differences between percentages are in percentage points.",
+   "example": "Bacon: risk 5% → 6% is +20% relative but +1 pp absolute.",
+   "hook": "Always ask: 20% of what?",
+   "quiz": [
+    {
+     "q": "A party's support rose from 11.1% to 12.0%. The correct statement is that it rose by ...",
+     "options": [
+      "0.9 percentage points (about 8.1%)",
+      "about 1 percent (0.9 percentage points)",
+      "0.9 percent (about 8.1 percentage points)",
+      "12 percentage points (about 0.9 percent)"
+     ]
+    },
+    {
+     "q": "Eating bacon daily increases the risk of bowel cancer by 20%. If the baseline (absolute) risk is 5%, the absolute risk with bacon is ...",
+     "options": [
+      "6%",
+      "25%",
+      "20%",
+      "5.2%"
+     ]
+    },
+    {
+     "q": "Relative risks tend to ...",
+     "options": [
+      "convey an exaggerated importance, so absolute risks should be provided.",
+      "understate the importance of an effect, so they should be reported as absolute risks.",
+      "be identical to absolute risks, so it does not matter which of the two is reported.",
+      "be used only for nominal data, so absolute risks are needed for interval variables."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "title": "Misleading numbers",
+   "definition": "Calling Bullshit: <b>Goodhart's law</b>, <b>zombie statistics</b>, <b>mathiness</b>, and the <b>principle of proportional ink</b> (bar charts must start at zero).",
+   "example": "A bar chart starting at 50 makes a 2-point gap look huge.",
+   "hook": "If it looks too neat, check the axis.",
+   "quiz": [
+    {
+     "q": "“When a measure becomes a target, it ceases to be a good measure.” This is ...",
+     "options": [
+      "Goodhart's law",
+      "Brandolini's principle",
+      "the principle of proportional ink",
+      "Simpson's paradox"
+     ]
+    },
+    {
+     "q": "Numbers that are cited out of context, outdated or made up, but are quoted so often that they won't die, are called ...",
+     "options": [
+      "zombie statistics",
+      "mathiness",
+      "glass slippers",
+      "ducks"
+     ]
+    },
+    {
+     "q": "According to Calling Bullshit, which statement about chart axes is correct?",
+     "options": [
+      "Bars in a bar chart should extend to zero; a line graph need not include zero.",
+      "Line graphs must always extend to zero; bars in a bar chart need not include zero.",
+      "Neither bars in a bar chart nor lines in a line graph ever need to include zero.",
+      "Both bar charts and line graphs should use logarithmic axes that start at one."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "title": "Quantitative content analysis",
+   "definition": "The <b>systematic and replicable</b> examination of symbols of communication. <b>Manifest</b> content is on the surface; <b>latent</b> content needs interpretation. Categories must be <b>exhaustive and mutually exclusive</b>.",
+   "example": "Counting how often politicians mention migration is manifest coding.",
+   "hook": "Systematic + replicable.",
+   "quiz": [
+    {
+     "q": "Quantitative content analysis is the ... examination of symbols of communication which have been assigned numeric values according to valid measurement rules.",
+     "options": [
+      "systematic and replicable",
+      "intuitive and interpretive",
+      "qualitative and inductive",
+      "random and unstructured"
+     ]
+    },
+    {
+     "q": "Manifest content is ...",
+     "options": [
+      "the concrete, visible (surface) terms contained in a communication.",
+      "the underlying, hidden meaning of a communication.",
+      "the audience's interpretation of a communication.",
+      "the latent structure found by topic modelling."
+     ]
+    },
+    {
+     "q": "Categories in a content analysis classification system must be ...",
+     "options": [
+      "mutually exclusive and exhaustive",
+      "overlapping and flexible enough",
+      "as few in number as possible",
+      "chosen only after the coding"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "title": "Intercoder reliability",
+   "definition": "At least two coders code the same material; agreement is measured with coefficients that correct for chance (Scott's pi, Cohen's kappa, <b>Krippendorff's alpha</b>), not simple percent agreement.",
+   "example": "Two coders agree on 90% of tweets, but much of that could be chance.",
+   "hook": "Percent agreement ignores luck.",
+   "quiz": [
+    {
+     "q": "Why is simple percentage of agreement NOT an adequate reliability coefficient?",
+     "options": [
+      "It overstates reliability because it does not take chance agreement into account.",
+      "It is too hard to compute when there are many categories and many coded units.",
+      "It can only be used when there are at least three independent coders in the study.",
+      "It measures the validity of the coding scheme rather than its reliability."
+     ]
+    },
+    {
+     "q": "According to the lecture, to calculate intercoder reliability you need a minimum of ...",
+     "options": [
+      "two coders",
+      "one coder",
+      "five coders",
+      "an algorithm"
+     ]
+    },
+    {
+     "q": "Which coefficient is used to estimate intercoder reliability while correcting for chance agreement?",
+     "options": [
+      "Krippendorff's alpha",
+      "Cronbach's alpha",
+      "Pearson's r",
+      "percent agreement"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "title": "Automated content analysis",
+   "definition": "<b>Dictionary/rule-based</b> (deductive word lists), <b>supervised</b> machine learning (human-labelled training set) and <b>unsupervised</b> methods like topic modelling (inductive). Results are validated against a gold standard.",
+   "example": "Training a classifier on 2,000 hand-coded posts is supervised learning.",
+   "hook": "Supervised = a human teacher.",
+   "quiz": [
+    {
+     "q": "Topic modelling, where algorithms find patterns in texts without a priori annotations, is an example of ...",
+     "options": [
+      "unsupervised machine learning",
+      "supervised machine learning",
+      "dictionary approach",
+      "manual coding"
+     ]
+    },
+    {
+     "q": "In supervised machine learning ...",
+     "options": [
+      "the algorithm learns from a training set of samples labelled by humans and then classifies new texts.",
+      "no human annotation is used at all; the algorithm discovers the topics by itself from the texts.",
+      "only predefined dictionaries of words are applied to the texts to assign them to categories.",
+      "the coders classify the texts without any codebook and the algorithm averages their decisions."
+     ]
+    },
+    {
+     "q": "Assigning known categories to text using lists of words is called ...",
+     "options": [
+      "the dictionary (rule-based) approach – deductive",
+      "topic modelling – an inductive approach",
+      "unsupervised learning – an inductive approach",
+      "grounded theory – a qualitative approach"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "title": "Research ethics",
+   "definition": "<b>Informed consent</b>: voluntary participation with full understanding of risks. <b>Anonymity</b>: nobody can link data to a person. <b>Confidentiality</b>: the researcher can but won't reveal it. After deception comes <b>debriefing</b>.",
+   "example": "A survey that asks for your name but promises not to publish it is confidential, not anonymous.",
+   "hook": "Anonymous = even I don't know.",
+   "quiz": [
+    {
+     "q": "Anonymity is guaranteed when ...",
+     "options": [
+      "neither the researchers nor the readers can link a given response with a given respondent.",
+      "the researcher can identify a respondent but promises not to do so publicly.",
+      "data are encrypted.",
+      "the respondent uses a pseudonym chosen by the researcher."
+     ]
+    },
+    {
+     "q": "Confidentiality means that ...",
+     "options": [
+      "the researcher can identify a person's responses but promises not to do so publicly.",
+      "nobody, including the researcher, can link responses to individuals.",
+      "the study is secret.",
+      "participants do not know the purpose of the study."
+     ]
+    },
+    {
+     "q": "Informed consent is ...",
+     "options": [
+      "a norm in which subjects base their voluntary participation on a full understanding of the possible risks involved.",
+      "the approval of a research project by the ethics committee of the researcher's university before data collection.",
+      "the researcher's promise that the identity of the subjects will never be revealed to anyone, including the researcher.",
+      "a debriefing interview in which subjects learn the real purpose of a study that used deception after it has ended."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "title": "Data ethics and integrity",
+   "definition": "Data ethics covers privacy, ownership and informed consent for wider data use. <b>Plagiarism</b> is presenting others' work as your own.",
+   "example": "Reusing social media data for research raises consent questions.",
+   "hook": "People at the centre of data.",
+   "quiz": [
+    {
+     "q": "Data ethics is concerned with ...",
+     "options": [
+      "both answers are correct",
+      "none of answers is correct",
+      "privacy and ownership of data",
+      "informed consent for its wider use"
+     ]
+    },
+    {
+     "q": "Which is one of the data ethics principles mentioned in the lecture (dataethics.eu)?",
+     "options": [
+      "the human being at the centre",
+      "the maximum possible data collection",
+      "the organization's profit comes first",
+      "anonymity of data subjects is optional"
+     ]
+    },
+    {
+     "q": "Presenting someone else's words or thoughts as though they were your own is ...",
+     "options": [
+      "plagiarism",
+      "paraphrasing",
+      "HARKing",
+      "salami slicing"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "title": "IMRaD and the abstract",
+   "definition": "Papers follow <b>Introduction, Methods, Results and Discussion</b>. The abstract is read first but written last and has no references. Limitations go in the Discussion.",
+   "example": "Interpreting results against the literature belongs in the Discussion, not the Results.",
+   "hook": "Intro broad → narrow; Discussion narrow → broad.",
+   "quiz": [
+    {
+     "q": "In the IMRaD format, the abstract ...",
+     "options": [
+      "is read first in a literature review but written last.",
+      "is written first, before any of the data are collected.",
+      "contains the full list of references used in the paper.",
+      "is part of the Methods section and describes the sample."
+     ]
+    },
+    {
+     "q": "Which of these should an abstract NOT contain?",
+     "options": [
+      "references",
+      "the research question or objective",
+      "the main findings",
+      "key words from the title"
+     ]
+    },
+    {
+     "q": "In the IMRaD format, LIMITATIONS of the study belong to the ...",
+     "options": [
+      "Discussion",
+      "Introduction",
+      "Methods",
+      "Results"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "title": "Hypotheses",
+   "definition": "<b>H0</b> states no difference or relationship; <b>H1</b> is what we expect. A good hypothesis has a direction and a comparison. Hypotheses are supported, never proven.",
+   "example": "\"Women vote more than men\" is directional and comparative.",
+   "hook": "Direction + comparison.",
+   "quiz": [
+    {
+     "q": "Null hypothesis states that ...",
+     "options": [
+      "there is no difference between groups or no relationship between variables.",
+      "there is a relationship between the variables that we expect to find.",
+      "the effect of the independent variable on the outcome is positive.",
+      "the researcher's expectation about the groups is correct."
+     ]
+    },
+    {
+     "q": "A directional hypothesis ...",
+     "options": [
+      "makes a prediction about the specific (positive or negative) effect of a variable.",
+      "predicts an effect without specifying whether it will be positive or negative.",
+      "is the same as the null hypothesis.",
+      "cannot be tested."
+     ]
+    },
+    {
+     "q": "Which is the BEST hypothesis according to the lecture?",
+     "options": [
+      "As age increases, people are more likely to vote.",
+      "Age is related to whether someone turns out to vote.",
+      "An individual's income is related to their view on welfare programmes.",
+      "Countries with big militaries engage in more conflicts."
+     ]
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "title": "P-values and significance",
+   "definition": "A <b>p-value</b> is the probability of data at least this extreme if H0 were true. It does not measure effect size or importance, and statistical significance is not practical significance.",
+   "example": "p = 0.03 does not mean a 3% chance that H0 is true.",
+   "hook": "p is about the data, not the theory.",
+   "quiz": [
+    {
+     "q": "A p-value is ...",
+     "options": [
+      "the probability of getting a result at least as extreme as observed, if the null hypothesis were true.",
+      "the probability that the null hypothesis is true, given the result that was observed.",
+      "the size of the effect of the independent variable on the dependent variable in the sample.",
+      "the probability that the alternative hypothesis is true, given the result that was observed."
+     ]
+    },
+    {
+     "q": "Which statement about p-values is correct?",
+     "options": [
+      "A p-value does not measure the size of an effect or the importance of a result.",
+      "A non-significant result proves that the null hypothesis is true in the population.",
+      "A p-value measures how important and how large the result is in practical terms.",
+      "A result with p < 0.05 proves that the relationship between the variables is causal."
+     ]
+    },
+    {
+     "q": "Bryman warns researchers not to confuse statistical significance with ...",
+     "options": [
+      "practical importance",
+      "measurement validity",
+      "measurement reliability",
+      "sample size"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "title": "Type I and Type II errors",
+   "definition": "<b>Type I</b>: false positive (rejecting a true H0). <b>Type II</b>: false negative (missing a real effect). With many tests, the <b>Bonferroni</b> correction divides α by the number of tests.",
+   "example": "10 tests at α = 0.05 → each at 0.005.",
+   "hook": "Type I = crying wolf; Type II = missing the wolf.",
+   "quiz": [
+    {
+     "q": "A Type I error is a ...",
+     "options": [
+      "false positive",
+      "false negative",
+      "correct rejection",
+      "sampling frame error"
+     ]
+    },
+    {
+     "q": "A Type II error is a ...",
+     "options": [
+      "false negative",
+      "false positive",
+      "coding error",
+      "ecological fallacy"
+     ]
+    },
+    {
+     "q": "Using the Bonferroni correction with an overall α = 0.05 and 10 tests, each test is evaluated at ...",
+     "options": [
+      "0.005",
+      "0.05",
+      "0.5",
+      "0.01"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "title": "Base rates and false positives",
+   "definition": "When a condition is rare, even an accurate test produces more false positives than true positives. Ignoring this is the <b>base rate fallacy</b>.",
+   "example": "2% prevalence, 3% false positive rate: about 29 false vs. 16 true positives.",
+   "hook": "Rare condition → most positives are false.",
+   "quiz": [
+    {
+     "q": "A Lyme disease test has a 5% false positive rate; only 1 in 1,000 people has the disease. A patient tests positive. The chance he has the disease is about ...",
+     "options": [
+      "less than 2%",
+      "about 95%",
+      "about 50%",
+      "exactly 5%"
+     ]
+    },
+    {
+     "q": "1,000 people are tested; prevalence is 2% (20 infected). Sensitivity is 80% (false negatives 20%), false positive rate is 3%. Roughly how many false positives do we expect?",
+     "options": [
+      "about 29",
+      "about 4",
+      "about 20",
+      "about 300"
+     ]
+    },
+    {
+     "q": "When a condition is very rare, most positive test results will be ...",
+     "options": [
+      "false positives",
+      "true positives",
+      "false negatives",
+      "true negatives"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "title": "Questionable research practices",
+   "definition": "<b>P-hacking</b> (reporting only significant analyses), <b>HARKing</b> (hypothesizing after results are known) and <b>salami slicing</b> (splitting one study into many papers).",
+   "example": "Running 20 tests and reporting the one with p < 0.05 is p-hacking.",
+   "hook": "QRPs bend the rules without fabricating data.",
+   "quiz": [
+    {
+     "q": "In order to create statistically significant results, multiple tests are carried out but only the most significant ones are reported. This practice is referred to as ...",
+     "options": [
+      "P-hacking",
+      "P-reporting",
+      "NHST-reporting",
+      "NHST-hacking"
+     ]
+    },
+    {
+     "q": "HARKing means ...",
+     "options": [
+      "Hypothesising After the Results are Known – presenting exploratory analyses as confirmatory.",
+      "Harmonizing Analyses and Results across Kindred studies – pooling them into one meta-analysis.",
+      "Hiding All Raw data and Keeping it private – refusing to share data with other researchers.",
+      "Hypothesis-Aligned Random Keying – a sampling technique used in preregistered experiments."
+     ]
+    },
+    {
+     "q": "Manipulating data from a single study to generate multiple publications is ...",
+     "options": [
+      "salami slicing",
+      "p-hacking",
+      "HARKing",
+      "data sharing"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "title": "Open science",
+   "definition": "<b>Preregistration</b> of plans, open data and research <b>transparency</b> (data, analytic and process transparency).",
+   "example": "Registering hypotheses on OSF before collecting data.",
+   "hook": "Say what you'll do, then do what you said.",
+   "quiz": [
+    {
+     "q": "Specifying your research plan in advance of the study and submitting it to a registry is called ...",
+     "options": [
+      "preregistration",
+      "preprint",
+      "peer review",
+      "meta-analysis"
+     ]
+    },
+    {
+     "q": "Which of the following is NOT an open science practice?",
+     "options": [
+      "salami slicing",
+      "open data",
+      "pre-registration",
+      "open materials and code"
+     ]
+    },
+    {
+     "q": "The three dimensions of research transparency in political science are ...",
+     "options": [
+      "data, analytic and process transparency",
+      "open access, open data and open code",
+      "preregistration, preprints and replication",
+      "validity, reliability and generalizability"
+     ]
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "title": "Reproducibility and publication bias",
+   "definition": "The <b>reproducibility crisis</b>: many published findings rest on low-quality work and cannot be reproduced. <b>Publication bias</b>: non-significant results go unpublished. Exploratory studies may tweak; confirmatory ones follow a protocol.",
+   "example": "Journals publishing only significant results distort the literature.",
+   "hook": "The file drawer hides the nulls.",
+   "quiz": [
+    {
+     "q": "Reproducibility crisis refers to the claim that ...",
+     "options": [
+      "many published scientific findings are based on work of insufficient quality, so that the results fail to be reproduced by other researchers",
+      "journals are not interested in publishing replications of the published scientific findings",
+      "scientists are not interested in replicating the published scientific findings",
+      "many published scientific findings are based on work of such unattainable quality, so that the results fail to be reproduced by other researchers"
+     ]
+    },
+    {
+     "q": "Non-publication of negative (non-significant) results leading to an incomplete scientific literature is ...",
+     "options": [
+      "publication bias (selective reporting)",
+      "sampling error (random variation)",
+      "regression to the mean (extreme cases)",
+      "the Hawthorne effect (being observed)"
+     ]
+    },
+    {
+     "q": "According to Spiegelhalter, any amount of tweaking is fine in ... studies, but ... studies should follow a pre-specified protocol.",
+     "options": [
+      "exploratory / confirmatory",
+      "confirmatory / exploratory",
+      "experimental / observational",
+      "qualitative / quantitative"
+     ]
+    }
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "id": "diag",
+   "title": "Diagnostic",
+   "sub": "28 questions, about 3 per lecture",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Deduction is the logical model in which ...",
+     "options": [
+      "specific expectations of hypotheses are developed on the basis of general principles.",
+      "general principles are developed from specific observations.",
+      "probable conclusions are inferred as the best explanation of what is known.",
+      "observations are collected without any theory."
+     ],
+     "explain": "Deduction goes from the general (theory) to the specific (hypothesis). Induction goes the other way. Abduction = inference to the best explanation."
+    },
+    {
+     "week": 2,
+     "q": "A mediator variable ...",
+     "options": [
+      "explains the process through which two variables are related.",
+      "affects the strength and direction of a relationship between two variables.",
+      "is always manipulated by the researcher.",
+      "is the same as a dependent variable."
+     ],
+     "explain": "A mediator is the mechanism: the path through which X affects Y. A moderator changes the strength or direction of the relationship."
+    },
+    {
+     "week": 2,
+     "q": "Reliability refers to ...",
+     "options": [
+      "the consistency of a measure – the same data would be collected in repeated observations.",
+      "whether a measure really reflects the concept it is intended to measure.",
+      "the degree to which results can be generalized to other people and settings.",
+      "the degree to which a sample represents the population it was drawn from."
+     ],
+     "explain": "Reliability = consistency. Validity = whether we measure what we intend to measure."
+    },
+    {
+     "week": 2,
+     "q": "Age measured in years is an example of which level of measurement?",
+     "options": [
+      "ratio",
+      "nominal",
+      "ordinal",
+      "interval"
+     ],
+     "explain": "Ratio has a true zero (age). Interval: equal distances without a true zero (°F). Ordinal: rank order (SES high/medium/low). Nominal: only difference (sex)."
+    },
+    {
+     "week": 3,
+     "q": "Each member of the study population is assigned to a group, then a simple random sample is selected from each group. This is ...",
+     "options": [
+      "stratified sampling",
+      "cluster sampling",
+      "quota sampling",
+      "systematic sampling"
+     ],
+     "explain": "Stratified = a random sample from EACH stratum. Cluster = whole clusters are picked at random."
+    },
+    {
+     "week": 3,
+     "q": "A poll reports 51% support with a margin of error of ±3 points at a 95% confidence level. This means ...",
+     "options": [
+      "if the survey were repeated with 100 different samples, about 95 of them would show support between 48% and 54%.",
+      "exactly 51% of the population supports the candidate, and the remaining 3% are undecided voters.",
+      "there is a 95% chance that the poll is wrong by exactly three percentage points in either direction.",
+      "about 3% of the respondents gave untrue answers, so the true support lies between 48% and 54%."
+     ],
+     "explain": "Exactly the example from lecture 3. Sampling error is not a \"mistake\"; it measures how precise the estimate is."
+    },
+    {
+     "week": 3,
+     "q": "In Spiegelhalter's stages, going from the sample to the study population depends on the study's ...",
+     "options": [
+      "internal validity",
+      "external validity",
+      "reliability of the coder",
+      "effect size"
+     ],
+     "explain": "Sample → study population = internal validity (random sampling). Study → target population = external validity."
+    },
+    {
+     "week": 4,
+     "q": "“How satisfied are you with your pay and working conditions?” The problem with this question is that it is ...",
+     "options": [
+      "double-barrelled",
+      "leading",
+      "too short",
+      "a contingency question"
+     ],
+     "explain": "It asks about two things at once (pay AND conditions)."
+    },
+    {
+     "week": 4,
+     "q": "Respondents simply agree with research statements regardless of their own opinion. This is ...",
+     "options": [
+      "acquiescence bias",
+      "dissent bias",
+      "social desirability bias",
+      "recency bias"
+     ],
+     "explain": "Acquiescence = agreeing. Dissent is the opposite (disagreeing)."
+    },
+    {
+     "week": 4,
+     "q": "Which is an advantage of closed questions?",
+     "options": [
+      "They are easy to process and make answers comparable; they reduce interviewer variability.",
+      "They allow answers that the researcher had not contemplated beforehand.",
+      "They reveal how salient the issues are for the respondents themselves.",
+      "They require no pretesting, because the answer options are fixed in advance."
+     ],
+     "explain": "Bryman: closed questions are easier to process and compare, and reduce intra- and inter-interviewer variability."
+    },
+    {
+     "week": 6,
+     "q": "In a between-subject design ...",
+     "options": [
+      "each participant is in one condition; participants are randomly assigned to conditions.",
+      "each participant takes part in all conditions, presented in a random or counterbalanced order.",
+      "there is no control group, so every participant receives the same treatment at the same time.",
+      "the carryover effect between conditions is the main problem that the researcher must address."
+     ],
+     "explain": "Between-subject: one condition per participant, more participants, random assignment."
+    },
+    {
+     "week": 6,
+     "q": "According to Babbie, the three criteria for establishing causation in nomothetic analysis are ...",
+     "options": [
+      "correlation, time order, non-spuriousness",
+      "validity, reliability, generalizability",
+      "randomization, blinding, control",
+      "sample size, power, significance"
+     ],
+     "explain": "(1) empirical association, (2) the cause precedes the effect, (3) the relationship is not explained by a third variable."
+    },
+    {
+     "week": 6,
+     "q": "More fire trucks at a fire are associated with more damage, but both are caused by the size of the fire. This relationship is ...",
+     "options": [
+      "spurious",
+      "causal",
+      "reverse causation",
+      "a mediator effect"
+     ],
+     "explain": "Spurious relationship: a third variable (size of the fire) causes both."
+    },
+    {
+     "week": 8,
+     "q": "Which measure of central tendency is most sensitive to outliers (e.g., when Bill Gates walks into a bar)?",
+     "options": [
+      "mean",
+      "mode",
+      "median",
+      "all equally"
+     ],
+     "explain": "The mean moves enormously while the median stays at 1,000 €."
+    },
+    {
+     "week": 8,
+     "q": "A party's support rose from 11.1% to 12.0%. The correct statement is that it rose by ...",
+     "options": [
+      "0.9 percentage points (about 8.1%)",
+      "about 1 percent (0.9 percentage points)",
+      "0.9 percent (about 8.1 percentage points)",
+      "12 percentage points (about 0.9 percent)"
+     ],
+     "explain": "A difference in percentages is in percentage points (0.9 pp); in relative terms it is a rise of about 8.1%."
+    },
+    {
+     "week": 8,
+     "q": "According to Calling Bullshit, which statement about chart axes is correct?",
+     "options": [
+      "Bars in a bar chart should extend to zero; a line graph need not include zero.",
+      "Line graphs must always extend to zero; bars in a bar chart need not include zero.",
+      "Neither bars in a bar chart nor lines in a line graph ever need to include zero.",
+      "Both bar charts and line graphs should use logarithmic axes that start at one."
+     ],
+     "explain": "A bar represents its value by area (principle of proportional ink), so it must start at zero."
+    },
+    {
+     "week": 9,
+     "q": "Manifest content is ...",
+     "options": [
+      "the concrete, visible (surface) terms contained in a communication.",
+      "the underlying, hidden meaning of a communication.",
+      "the audience's interpretation of a communication.",
+      "the latent structure found by topic modelling."
+     ],
+     "explain": "Manifest = the visible surface; latent = hidden meaning (needs the coder's judgment)."
+    },
+    {
+     "week": 9,
+     "q": "Topic modelling, where algorithms find patterns in texts without a priori annotations, is an example of ...",
+     "options": [
+      "unsupervised machine learning",
+      "supervised machine learning",
+      "dictionary approach",
+      "manual coding"
+     ],
+     "explain": "Unsupervised = inductive. Supervised = deductive, with a human-labelled training set."
+    },
+    {
+     "week": 9,
+     "q": "Why is simple percentage of agreement NOT an adequate reliability coefficient?",
+     "options": [
+      "It overstates reliability because it does not take chance agreement into account.",
+      "It is too hard to compute when there are many categories and many coded units.",
+      "It can only be used when there are at least three independent coders in the study.",
+      "It measures the validity of the coding scheme rather than its reliability."
+     ],
+     "explain": "Scott's pi, Cohen's kappa and Krippendorff's alpha correct for chance agreement."
+    },
+    {
+     "week": 10,
+     "q": "Anonymity is guaranteed when ...",
+     "options": [
+      "neither the researchers nor the readers can link a given response with a given respondent.",
+      "the researcher can identify a respondent but promises not to do so publicly.",
+      "data are encrypted.",
+      "the respondent uses a pseudonym chosen by the researcher."
+     ],
+     "explain": "Anonymity: nobody, the researcher included, can link the data to a person. Confidentiality: the researcher can, but won't reveal it."
+    },
+    {
+     "week": 10,
+     "q": "Informed consent is ...",
+     "options": [
+      "a norm in which subjects base their voluntary participation on a full understanding of the possible risks involved.",
+      "the approval of a research project by the ethics committee of the researcher's university before data collection.",
+      "the researcher's promise that the identity of the subjects will never be revealed to anyone, including the researcher.",
+      "a debriefing interview in which subjects learn the real purpose of a study that used deception after it has ended."
+     ],
+     "explain": "Babbie glossary: participation is voluntary and based on full understanding of the possible risks."
+    },
+    {
+     "week": 10,
+     "q": "In the IMRaD format, LIMITATIONS of the study belong to the ...",
+     "options": [
+      "Discussion",
+      "Introduction",
+      "Methods",
+      "Results"
+     ],
+     "explain": "Discussion + limitations."
+    },
+    {
+     "week": 11,
+     "q": "A p-value is ...",
+     "options": [
+      "the probability of getting a result at least as extreme as observed, if the null hypothesis were true.",
+      "the probability that the null hypothesis is true, given the result that was observed.",
+      "the size of the effect of the independent variable on the dependent variable in the sample.",
+      "the probability that the alternative hypothesis is true, given the result that was observed."
+     ],
+     "explain": "A p-value is a probability of the DATA (given H0), not of the theory, and it does not measure effect size."
+    },
+    {
+     "week": 11,
+     "q": "A Type I error is a ...",
+     "options": [
+      "false positive",
+      "false negative",
+      "correct rejection",
+      "sampling frame error"
+     ],
+     "explain": "Type I = false positive (rejecting a true H0). Type II = false negative."
+    },
+    {
+     "week": 11,
+     "q": "Using the Bonferroni correction with an overall α = 0.05 and 10 tests, each test is evaluated at ...",
+     "options": [
+      "0.005",
+      "0.05",
+      "0.5",
+      "0.01"
+     ],
+     "explain": "0.05 / n = 0.05 / 10 = 0.005."
+    },
+    {
+     "week": 12,
+     "q": "HARKing means ...",
+     "options": [
+      "Hypothesising After the Results are Known – presenting exploratory analyses as confirmatory.",
+      "Harmonizing Analyses and Results across Kindred studies – pooling them into one meta-analysis.",
+      "Hiding All Raw data and Keeping it private – refusing to share data with other researchers.",
+      "Hypothesis-Aligned Random Keying – a sampling technique used in preregistered experiments."
+     ],
+     "explain": "A QRP; it can be fine in exploratory studies, not in confirmatory ones."
+    },
+    {
+     "week": 12,
+     "q": "Non-publication of negative (non-significant) results leading to an incomplete scientific literature is ...",
+     "options": [
+      "publication bias (selective reporting)",
+      "sampling error (random variation)",
+      "regression to the mean (extreme cases)",
+      "the Hawthorne effect (being observed)"
+     ],
+     "explain": "Publication bias."
+    },
+    {
+     "week": 12,
+     "q": "The three dimensions of research transparency in political science are ...",
+     "options": [
+      "data, analytic and process transparency",
+      "open access, open data and open code",
+      "preregistration, preprints and replication",
+      "validity, reliability and generalizability"
+     ],
+     "explain": "Data (access to data), analytic (link between data and conclusions), process (how data were collected or selected)."
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "title": "Past test questions",
+   "sub": "The 22 questions from earlier quizzes",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Validity ...",
+     "options": [
+      "all of the above",
+      "none of the above",
+      "is a term describing a measure that accurately reflects the concept it is intended to measure.",
+      "means that we are actually measuring what we say we are measuring.",
+      "refers to the extent to which an empirical measure adequately reflects the real meaning of the concept under consideration."
+     ],
+     "explain": "All three definitions are correct: one is Babbie's glossary wording, the other two come from Babbie ch. 5. When several options are true, \"all of the above\" is the answer."
+    },
+    {
+     "week": 2,
+     "q": "Which of these is NOT a purpose of research?",
+     "options": [
+      "perfunctory",
+      "evaluative",
+      "descriptive",
+      "exploratory",
+      "explanatory"
+     ],
+     "explain": "The purposes of research are exploratory, descriptive, explanatory and evaluative. \"Perfunctory\" means superficial or done as a formality, so it is not a purpose."
+    },
+    {
+     "week": 2,
+     "q": "Operational definition ...",
+     "options": [
+      "specifies precisely how a concept will be measured.",
+      "specifies precisely how a concept will be conceptualized.",
+      "specifies precisely how a concept will be specified.",
+      "specifies precisely how a concept will be defined.",
+      "specifies precisely how a concept will be explained."
+     ],
+     "explain": "An operational definition says exactly how a concept will be MEASURED, e.g. income = the answer to a question on annual pre-tax income."
+    },
+    {
+     "week": 2,
+     "q": "Nominal definition ...",
+     "options": [
+      "represent some consensus, or convention, about how a particular term is to be used.",
+      "is not arbitrary.",
+      "represents real entities.",
+      "refers to real meaning of concepts.",
+      "can be either true or false."
+     ],
+     "explain": "A nominal definition is arbitrary and rests on consensus or convention. It is not a \"real\" definition, so it cannot be true or false."
+    },
+    {
+     "week": 2,
+     "q": "Conceptualization is ...",
+     "options": [
+      "the process through which we specify what we mean when we use particular terms in research.",
+      "the process through which we analyze particular terms in research.",
+      "the process through which we generalize particular terms in research.",
+      "the process through which we question particular terms in research.",
+      "the process through which we measure particular terms in research."
+     ],
+     "explain": "Conceptualization specifies what we mean by a term (its meanings and dimensions). Measurement only comes later, with operationalization."
+    },
+    {
+     "week": 4,
+     "q": "What is the PROBLEM with this question? – “Please, indicate to what extent are you satisfied with lectures in Quantitative Research Methods class?”",
+     "options": [
+      "The question is too general.",
+      "It is a leading (loaded) question.",
+      "It is a question about your attitudes.",
+      "It is a double-barrelled question."
+     ],
+     "explain": "Bryman: \"Avoid very general questions\" (his example: \"How satisfied are you with your job?\"). It is unclear whether it is about content, the lecturer or the pace. It asks about one thing, so it is not double-barrelled, and it is not leading."
+    },
+    {
+     "week": 4,
+     "q": "Which of these is NOT an advantage of using open questions in surveys?",
+     "options": [
+      "Open questions require greater effort from respondents.",
+      "Open questions allow unusual responses to be derived.",
+      "Open questions do not suggest certain kinds of answer to respondents.",
+      "Open questions are useful for exploring new areas or ones in which the researcher has limited knowledge.",
+      "Respondents can answer open questions in their own terms."
+     ],
+     "explain": "Greater effort for the respondent is a DISADVANTAGE of open questions (Bryman: having to formulate an answer puts respondents off). The other options are advantages."
+    },
+    {
+     "week": 2,
+     "q": "Cronbach's alpha is an estimate of ... of multiple items measure.",
+     "options": [
+      "internal reliability",
+      "internal validity",
+      "external validity",
+      "external reliability"
+     ],
+     "explain": "Cronbach's alpha measures internal consistency, i.e. internal reliability (3+ items). For only 2 items use Spearman-Brown."
+    },
+    {
+     "week": 8,
+     "q": "What is the median of these numbers? 1 5 4 3 6 7 9",
+     "options": [
+      "5",
+      "3",
+      "4",
+      "7",
+      "4.5",
+      "6"
+     ],
+     "explain": "Sorted: 1 3 4 5 6 7 9. With 7 values the middle (4th) one is 5."
+    },
+    {
+     "week": 3,
+     "q": "Which category of people has the lowest chance to be represented in an online panel?",
+     "options": [
+      "older and less educated",
+      "older and more educated",
+      "younger and more educated",
+      "younger and less educated"
+     ],
+     "explain": "Online panels under-represent people with less internet access or skill: older and less educated people (digital divide). Representativeness is the main problem of online surveys."
+    },
+    {
+     "week": 8,
+     "q": "What is the mode of these numbers? 1 1 2 3 4 5 6 7 8 9",
+     "options": [
+      "1",
+      "3",
+      "6",
+      "5",
+      "2",
+      "4"
+     ],
+     "explain": "The mode is the most frequent value. 1 appears twice."
+    },
+    {
+     "week": 6,
+     "q": "In social sciences, the notion of causality involves relationships that ...",
+     "options": [
+      "occur with likelihood",
+      "are deterministic",
+      "occur with certainty",
+      "can be applied to every single case observed"
+     ],
+     "explain": "Social sciences work with probabilistic causality: relationships hold with a certain likelihood, not for every case."
+    },
+    {
+     "week": 3,
+     "q": "A convenience sample ...",
+     "options": [
+      "is one that is used simply because the elements are readily available to the researcher.",
+      "a sample that reflects a population in terms of the relative proportions of people in different categories (gender, ethnicity, age, socioeconomic status, region of residence, etc.), or in combinations of these categories.",
+      "is a sample selected using a random process such that each unit in the population has a known chance of being selected.",
+      "is a sample that is a microcosm of the population, one that “represents” its essential characteristics."
+     ],
+     "explain": "Convenience = availability. The other options describe a quota, a probability and a representative sample."
+    },
+    {
+     "week": 8,
+     "q": "Eight people work in a shop. Their hourly rates of pay are: 4, 22, 6, 15, 5, 5, 7, 8, 10 EUR. What is the range of the hourly rates?",
+     "options": [
+      "18",
+      "11",
+      "20",
+      "4",
+      "22"
+     ],
+     "explain": "Range = max − min = 22 − 4 = 18. (The list has 9 values although it says \"eight people\"; the result is the same.)"
+    },
+    {
+     "week": 6,
+     "q": "An experiment examines ...",
+     "options": [
+      "the effect of an independent variable on a dependent variable.",
+      "the effect of a dependent variable on an independent variable.",
+      "the relationship between two dependent variables",
+      "the relationship between two independent variables"
+     ],
+     "explain": "An experiment tests the effect of an independent variable (stimulus/treatment) on a dependent variable (outcome)."
+    },
+    {
+     "week": 6,
+     "q": "In within-subject experimental design ...",
+     "options": [
+      "participants undertake all control and experimental conditions in a random order.",
+      "experimental treatments are applied only to participants in experimental conditions (groups).",
+      "participants are randomly assigned to control and treatment conditions (groups).",
+      "experimental treatments are applied only to participants in the control condition (group)."
+     ],
+     "explain": "Within-subject: every participant goes through ALL conditions, in random or counterbalanced order. Random assignment to groups is between-subject."
+    },
+    {
+     "week": 6,
+     "q": "External validity ...",
+     "options": [
+      "refers to the possibility that conclusions drawn from experimental results may not be generalizable to the “real” world.",
+      "none of the above",
+      "refers to the possibility that the conclusions drawn from experimental results may even loosely reflect what went on in the experiment itself.",
+      "refers to the possibility that conclusions drawn from experimental results may not be validated by external researchers.",
+      "refers to the possibility that the conclusions drawn from experimental results may not accurately reflect what went on in the experiment itself."
+     ],
+     "explain": "Babbie (external invalidity): conclusions may not be generalizable to the \"real\" world. The option about the experiment itself is internal invalidity."
+    },
+    {
+     "week": 6,
+     "q": "Posttesting is ...",
+     "options": [
+      "the remeasurement of a dependent variable among subjects after they've been exposed to a stimulus representing an independent variable.",
+      "the measurement of an independent variable among subjects before they are exposed to a stimulus representing a dependent variable.",
+      "the remeasurement of an independent variable among subjects after they've been exposed to a stimulus representing a dependent variable.",
+      "the measurement of a dependent variable among subjects using postal services.",
+      "the measurement of a dependent variable among subjects before they are exposed to a stimulus representing an independent variable."
+     ],
+     "explain": "Posttesting = REmeasuring the DEPENDENT variable AFTER exposure to the stimulus (which represents the independent variable). Measuring before is pretesting."
+    },
+    {
+     "week": 8,
+     "q": "You want to find the most common answer (value) in a particular question in your survey. Which descriptive statistic will you use?",
+     "options": [
+      "Mode",
+      "Wisdom of crowd",
+      "Average",
+      "Median"
+     ],
+     "explain": "The most common value is the mode."
+    },
+    {
+     "week": 10,
+     "q": "Data ethics is concerned with ...",
+     "options": [
+      "both answers are correct",
+      "none of answers is correct",
+      "privacy and ownership of data",
+      "informed consent for its wider use"
+     ],
+     "explain": "Spiegelhalter (ch. 13, data ethics) names both: \"privacy and ownership of data, informed consent for its wider use\"."
+    },
+    {
+     "week": 12,
+     "q": "Reproducibility crisis refers to the claim that ...",
+     "options": [
+      "many published scientific findings are based on work of insufficient quality, so that the results fail to be reproduced by other researchers",
+      "journals are not interested in publishing replications of the published scientific findings",
+      "scientists are not interested in replicating the published scientific findings",
+      "many published scientific findings are based on work of such unattainable quality, so that the results fail to be reproduced by other researchers"
+     ],
+     "explain": "Spiegelhalter's glossary: many published findings rest on work of insufficient quality, so they cannot be reproduced."
+    },
+    {
+     "week": 12,
+     "q": "In order to create statistically significant results, multiple tests are carried out but only the most significant ones are reported. This practice is referred to as ...",
+     "options": [
+      "P-hacking",
+      "P-reporting",
+      "NHST-reporting",
+      "NHST-hacking"
+     ],
+     "explain": "P-hacking = running many analyses and reporting only the \"significant\" ones."
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "title": "Practice test 1",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Idiographic explanation ...",
+     "options": [
+      "seeks to exhaust the idiosyncratic causes of a particular condition or event.",
+      "seeks to identify a few causal factors that generally impact a class of conditions or events.",
+      "is based exclusively on numerical data.",
+      "develops general principles from specific observations."
+     ],
+     "explain": "Idiographic = an exhaustive explanation of ONE case. Nomothetic = a few factors explaining a whole class of cases."
+    },
+    {
+     "week": 2,
+     "q": "A variable is ...",
+     "options": [
+      "a logical set of attributes.",
+      "a characteristic of a person or a thing.",
+      "a single observation.",
+      "a summary description of a population."
+     ],
+     "explain": "A variable = a logical set of attributes (sex: male/female). An attribute is a single characteristic."
+    },
+    {
+     "week": 2,
+     "q": "Null hypothesis states that ...",
+     "options": [
+      "there is no difference between groups or no relationship between variables.",
+      "there is a relationship between the variables that we expect to find.",
+      "the effect of the independent variable on the outcome is positive.",
+      "the researcher's expectation about the groups is correct."
+     ],
+     "explain": "H0 = no difference or relationship (status quo). H1 (alternative) = what we expect."
+    },
+    {
+     "week": 2,
+     "q": "Face validity is ...",
+     "options": [
+      "that quality of an indicator that makes it seem to be a reasonable (intuitive) measure of some variable.",
+      "the degree to which a measure relates to other variables as expected within a theoretical system.",
+      "the degree to which a measure predicts a future criterion.",
+      "consistency over time."
+     ],
+     "explain": "Face validity = it makes sense \"on its face\" (church attendance as an indicator of religiosity)."
+    },
+    {
+     "week": 2,
+     "q": "For estimating reliability of a measure with only TWO items, the lecture recommends ...",
+     "options": [
+      "Spearman-Brown coefficient (or Pearson correlation)",
+      "Cronbach's alpha (or item–total correlation)",
+      "Krippendorff's alpha (or Cohen's kappa)",
+      "Bonferroni correction (or Holm's method)"
+     ],
+     "explain": "Cronbach's alpha needs 3+ items. For 2 items use Spearman-Brown or a Pearson correlation."
+    },
+    {
+     "week": 3,
+     "q": "Clusters are selected at random and all members of a selected cluster are included in the sample. This is ...",
+     "options": [
+      "cluster sampling",
+      "stratified sampling",
+      "snowball sampling",
+      "multistage sampling"
+     ],
+     "explain": "Cluster sampling. In multistage sampling, members are then also sampled at random from the selected clusters."
+    },
+    {
+     "week": 3,
+     "q": "The population that could potentially have been included in a survey (accessible population) is called ...",
+     "options": [
+      "study population",
+      "target population",
+      "sample",
+      "sampling unit"
+     ],
+     "explain": "Study (accessible) population. The target population is the one we want to say something about (e.g. people in Slovakia)."
+    },
+    {
+     "week": 4,
+     "q": "Respondents conceal their true opinion in order to make themselves look good to others. This is ...",
+     "options": [
+      "social desirability bias",
+      "demand bias",
+      "extreme response bias",
+      "nonresponse bias"
+     ],
+     "explain": "Social desirability bias: answering in the way that looks good to others."
+    },
+    {
+     "week": 4,
+     "q": "According to Babbie, the main problem with online surveys is ...",
+     "options": [
+      "representativeness",
+      "cost",
+      "speed",
+      "interviewer effects"
+     ],
+     "explain": "Online surveys are cheap and get response rates similar to mail surveys; the main problem is representativeness."
+    },
+    {
+     "week": 6,
+     "q": "People change their behaviour because they know they are being observed. This is the ...",
+     "options": [
+      "Hawthorne effect",
+      "Pygmalion effect",
+      "placebo effect",
+      "ecological fallacy"
+     ],
+     "explain": "Hawthorne effect (observer bias): behaviour changes because people know they are observed. Related to reactivity."
+    },
+    {
+     "week": 6,
+     "q": "Which is one of the Bradford Hill guidelines for inferring causation from observational data?",
+     "options": [
+      "dose responsiveness – the effect increases as the exposure increases",
+      "statistical significance – the effect is significant at the level p < 0.05",
+      "sample size – the study is based on a sample larger than 1,000 people",
+      "publication – the result has appeared in a highly ranked academic journal"
+     ],
+     "explain": "Direct evidence: large effect, closeness in time/space, dose response; a mechanism; agreement with existing knowledge and replication."
+    },
+    {
+     "week": 8,
+     "q": "Q1 = 34 and Q3 = 59. Using the 1.5 × IQR rule, values above which number are upper outliers?",
+     "options": [
+      "96.5",
+      "71.5",
+      "84.0",
+      "93.5"
+     ],
+     "explain": "IQR = 25; 59 + 1.5×25 = 96.5. The lower fence is 34 − 37.5 = −3.5."
+    },
+    {
+     "week": 8,
+     "q": "Which is a DISADVANTAGE of using pre-existing (secondary) data?",
+     "options": [
+      "lack of researcher control over design and measurement",
+      "lower cost of obtaining the data for analysis",
+      "time savings compared with collecting new data",
+      "wide coverage of countries, years and topics"
+     ],
+     "explain": "Disadvantages: no control over collection, documentation issues, \"data vintages\" and reproducibility."
+    },
+    {
+     "week": 8,
+     "q": "Selection bias arises when ...",
+     "options": [
+      "the individuals sampled differ systematically from the population of individuals eligible for the study.",
+      "the sample is so large that even trivial differences between groups become significant.",
+      "the coders who classify the material disagree about how to apply the categories.",
+      "the researcher draws a simple random sample from a complete list of the population."
+     ],
+     "explain": "Calling Bullshit ch. 6: the people sampled differ systematically from the population the study is about."
+    },
+    {
+     "week": 9,
+     "q": "Validation of automated content analysis typically compares results with a manually coded “gold standard” using ...",
+     "options": [
+      "precision and recall",
+      "Cronbach's alpha",
+      "margin of error",
+      "p-values"
+     ],
+     "explain": "Lecture 9: data validation against a gold standard, with precision and recall."
+    },
+    {
+     "week": 10,
+     "q": "Confidentiality means that ...",
+     "options": [
+      "the researcher can identify a person's responses but promises not to do so publicly.",
+      "nobody, including the researcher, can link responses to individuals.",
+      "the study is secret.",
+      "participants do not know the purpose of the study."
+     ],
+     "explain": "Babbie glossary: the researcher can link responses to a person but promises not to reveal it. Under anonymity even the researcher cannot."
+    },
+    {
+     "week": 11,
+     "q": "Which statement about p-values is correct?",
+     "options": [
+      "A p-value does not measure the size of an effect or the importance of a result.",
+      "A non-significant result proves that the null hypothesis is true in the population.",
+      "A p-value measures how important and how large the result is in practical terms.",
+      "A result with p < 0.05 proves that the relationship between the variables is causal."
+     ],
+     "explain": "Spiegelhalter + lecture 11: a p-value says nothing about how big or important an effect is."
+    },
+    {
+     "week": 11,
+     "q": "A 95% confidence interval means that ...",
+     "options": [
+      "it is the result of a procedure that, in 95% of cases in which its assumptions are correct, will contain the true parameter value.",
+      "there is a 95% probability that this specific interval, once calculated, contains the true parameter value.",
+      "95% of all the individual observations in the data lie within the lower and upper limits of the interval.",
+      "the result is statistically significant at the 5% level whenever the interval does not include the mean."
+     ],
+     "explain": "Spiegelhalter ch. 9: you cannot say a specific interval has a 95% probability of containing the true value."
+    },
+    {
+     "week": 12,
+     "q": "Statistical analysis of the data from independent primary studies focused on the same question is ...",
+     "options": [
+      "a meta-analysis",
+      "a systematic review",
+      "a literature review",
+      "a replication"
+     ],
+     "explain": "A systematic review summarizes literature by explicit criteria; a meta-analysis combines it statistically."
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "title": "Practice test 2",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Nomothetic explanation ...",
+     "options": [
+      "aims at a general (not necessarily complete) understanding of a class of phenomena using a few causal factors.",
+      "aims at a complete understanding of one single case using all of its many unique causes.",
+      "is typical only for the humanities and rejects any attempt at generalizing beyond one case.",
+      "describes a single phenomenon in great detail without referring to any causal factors at all."
+     ],
+     "explain": "Nomothetic = generalization: few factors, a whole class of cases (natural and partly social sciences)."
+    },
+    {
+     "week": 2,
+     "q": "Theory is ...",
+     "options": [
+      "a systematic explanation for the observations that relate to a particular aspect of life.",
+      "an educated guess about the outcome of one particular case or event.",
+      "a testable statement about the relationship between two specific variables.",
+      "a list of research questions that a study sets out to answer in order."
+     ],
+     "explain": "Babbie: theory = a systematic explanation for the observations that relate to a particular aspect of life. An \"educated guess\" is a hypothesis."
+    },
+    {
+     "week": 2,
+     "q": "A directional hypothesis ...",
+     "options": [
+      "makes a prediction about the specific (positive or negative) effect of a variable.",
+      "predicts an effect without specifying whether it will be positive or negative.",
+      "is the same as the null hypothesis.",
+      "cannot be tested."
+     ],
+     "explain": "A directional hypothesis states the direction (more/less, positive/negative). A non-directional one only says an effect exists."
+    },
+    {
+     "week": 2,
+     "q": "Content validity is ...",
+     "options": [
+      "the degree to which a measure covers the range of meanings included within a concept.",
+      "the degree to which a measure relates to some external criterion it should predict.",
+      "the degree to which two independent coders agree when they code the same content.",
+      "the degree to which a measure gives the same result when repeated at a later time."
+     ],
+     "explain": "Content validity = covering the full range of meanings of the concept."
+    },
+    {
+     "week": 2,
+     "q": "Age measured in years is an example of which level of measurement?",
+     "options": [
+      "ratio",
+      "nominal",
+      "ordinal",
+      "interval"
+     ],
+     "explain": "Ratio has a true zero (age). Interval: equal distances without a true zero (°F). Ordinal: rank order (SES high/medium/low). Nominal: only difference (sex)."
+    },
+    {
+     "week": 3,
+     "q": "Selecting every kth unit from a list after a random start is ...",
+     "options": [
+      "systematic sampling",
+      "simple random sampling",
+      "quota sampling",
+      "convenience sampling"
+     ],
+     "explain": "Systematic sampling; k = the sampling interval (population size / sample size)."
+    },
+    {
+     "week": 3,
+     "q": "In W.E.I.R.D. populations, the letter “I” stands for ...",
+     "options": [
+      "industrialized",
+      "intelligent",
+      "individualistic",
+      "international"
+     ],
+     "explain": "Western, Educated, Industrialized, Rich, Democratic (Henrich et al., 2010)."
+    },
+    {
+     "week": 4,
+     "q": "Participants change their behaviour or views because they assume to know the research agenda. This is ...",
+     "options": [
+      "demand bias",
+      "voluntary response bias",
+      "neutral response bias",
+      "acquiescence bias"
+     ],
+     "explain": "Demand bias (demand characteristics): participants act on what they think the study wants."
+    },
+    {
+     "week": 4,
+     "q": "The item count technique is used mainly to ...",
+     "options": [
+      "reduce response bias in sensitive questions",
+      "translate questionnaires between two languages",
+      "measure the internal consistency of multi-item scales",
+      "increase the number of items in an attitude scale"
+     ],
+     "explain": "An indirect technique for sensitive questions (minimizes response bias)."
+    },
+    {
+     "week": 6,
+     "q": "In a double-blind experiment ...",
+     "options": [
+      "neither the subjects nor the experimenters know which is the experimental and which is the control group.",
+      "only the subjects, but not the experimenters, know which is the experimental and which the control group.",
+      "two separate control groups are used, one with a placebo and one with no treatment of any kind at all.",
+      "the dependent variable is measured twice, once before and once after the stimulus is administered."
+     ],
+     "explain": "It protects against experimenter bias."
+    },
+    {
+     "week": 6,
+     "q": "Statistical causation (Spiegelhalter) means that ...",
+     "options": [
+      "when we intervene, the chances of different outcomes are systematically changed.",
+      "X always produces Y, in every single case we observe.",
+      "X and Y are correlated with each other in the observed data.",
+      "Y always happens some time after X has happened."
+     ],
+     "explain": "Spiegelhalter: causation is probabilistic. Intervening shifts the chances of outcomes; it does not guarantee an outcome in every case."
+    },
+    {
+     "week": 8,
+     "q": "Standard deviation is ...",
+     "options": [
+      "the square root of the variance – a typical distance from the mean.",
+      "the mean of the squared deviations from the mean.",
+      "the difference between the maximum and the minimum.",
+      "the most frequent deviation from the median value."
+     ],
+     "explain": "Variance = the mean of squared deviations (hard to interpret); SD is its square root."
+    },
+    {
+     "week": 8,
+     "q": "The European Social Survey, Eurobarometer and the World Values Survey are examples of ...",
+     "options": [
+      "public opinion surveys",
+      "aggregate statistics",
+      "conflict datasets",
+      "political institutions indices"
+     ],
+     "explain": "Public opinion surveys. ACLED/UCDP = conflict data, V-Dem/Freedom House = political institutions."
+    },
+    {
+     "week": 8,
+     "q": "A Lyme disease test has a 5% false positive rate; only 1 in 1,000 people has the disease. A patient tests positive. The chance he has the disease is about ...",
+     "options": [
+      "less than 2%",
+      "about 95%",
+      "about 50%",
+      "exactly 5%"
+     ],
+     "explain": "Out of 10,000 people: about 10 true positives vs. about 500 false positives → under 2%. Base rate fallacy (prosecutor's fallacy)."
+    },
+    {
+     "week": 9,
+     "q": "A “constructed week” in sampling newspapers is created by ...",
+     "options": [
+      "randomly selecting one issue for each day of the week (Monday, Tuesday, …) from the period.",
+      "selecting seven consecutive days from one randomly chosen week of the period.",
+      "selecting only the weekend issues, since those have the largest readership.",
+      "choosing the one week of the period in which the most news was published."
+     ],
+     "explain": "Stratified sampling by day of the week (media content varies systematically by day)."
+    },
+    {
+     "week": 10,
+     "q": "Informed consent is ...",
+     "options": [
+      "a norm in which subjects base their voluntary participation on a full understanding of the possible risks involved.",
+      "the approval of a research project by the ethics committee of the researcher's university before data collection.",
+      "the researcher's promise that the identity of the subjects will never be revealed to anyone, including the researcher.",
+      "a debriefing interview in which subjects learn the real purpose of a study that used deception after it has ended."
+     ],
+     "explain": "Babbie glossary: participation is voluntary and based on full understanding of the possible risks."
+    },
+    {
+     "week": 11,
+     "q": "A Type I error is a ...",
+     "options": [
+      "false positive",
+      "false negative",
+      "correct rejection",
+      "sampling frame error"
+     ],
+     "explain": "Type I = false positive (rejecting a true H0). Type II = false negative."
+    },
+    {
+     "week": 11,
+     "q": "Bryman warns researchers not to confuse statistical significance with ...",
+     "options": [
+      "practical importance",
+      "measurement validity",
+      "measurement reliability",
+      "sample size"
+     ],
+     "explain": "Statistical significance ≠ importance or practical significance."
+    },
+    {
+     "week": 12,
+     "q": "The Discussion section presents information ...",
+     "options": [
+      "from narrow to broad",
+      "from broad to narrow",
+      "only as tables",
+      "without limitations"
+     ],
+     "explain": "Introduction: broad → narrow. Discussion: narrow → broad."
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "title": "Practice test 3",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Deduction is the logical model in which ...",
+     "options": [
+      "specific expectations of hypotheses are developed on the basis of general principles.",
+      "general principles are developed from specific observations.",
+      "probable conclusions are inferred as the best explanation of what is known.",
+      "observations are collected without any theory."
+     ],
+     "explain": "Deduction goes from the general (theory) to the specific (hypothesis). Induction goes the other way. Abduction = inference to the best explanation."
+    },
+    {
+     "week": 2,
+     "q": "According to the lecture, collecting data actually means ...",
+     "options": [
+      "constructing data from observations shaped by our judgments.",
+      "finding data that are waiting to be collected, like mushrooms.",
+      "copying data from existing databases.",
+      "avoiding any measurement error."
+     ],
+     "explain": "Data are not mushrooms: experience → observations (constructed by our judgments) → data."
+    },
+    {
+     "week": 2,
+     "q": "A study that collects data from the same set of people at several points in time is a ...",
+     "options": [
+      "panel study",
+      "trend study",
+      "cohort study",
+      "cross-sectional study"
+     ],
+     "explain": "Panel = the same people. Cohort = the same age group (possibly different people). Trend = a population over time."
+    },
+    {
+     "week": 2,
+     "q": "Construct validity (Babbie) is ...",
+     "options": [
+      "the degree to which a measure relates to other variables as expected within a system of theoretical relationships.",
+      "the degree to which a measure seems, on its face, to be a reasonable indicator of a concept.",
+      "the ability of a measure to predict some future criterion that it is supposed to be related to.",
+      "the degree to which two or more coders agree with each other when applying the same measure."
+     ],
+     "explain": "Construct validity: the measure relates to other variables the way theory predicts."
+    },
+    {
+     "week": 2,
+     "q": "Socioeconomic status coded as high, medium, low is a(n) ... measure.",
+     "options": [
+      "ordinal",
+      "nominal",
+      "interval",
+      "ratio"
+     ],
+     "explain": "It can be ranked, but the distances are not equal, so it is ordinal."
+    },
+    {
+     "week": 3,
+     "q": "Group members identify additional members to be included in the sample. This is ...",
+     "options": [
+      "snowball sampling",
+      "quota sampling",
+      "critical case sampling",
+      "cluster sampling"
+     ],
+     "explain": "Snowball sampling: a nonprobability method typical for hard-to-reach populations."
+    },
+    {
+     "week": 3,
+     "q": "Gallup's soup analogy illustrates that ...",
+     "options": [
+      "a small sample can tell us about the whole population provided it is well “stirred” (randomly selected).",
+      "large samples are always better than small ones, however they were selected from the population.",
+      "you must taste the whole pan, i.e. survey everyone, to say anything reliable about the population.",
+      "quota samples are superior to random samples because they mirror the population's proportions."
+     ],
+     "explain": "One spoonful is enough if the soup is well stirred = random sampling. Lots of data does not guarantee a good sample."
+    },
+    {
+     "week": 4,
+     "q": "Which response instruction is correct according to the lecture?",
+     "options": [
+      "To what extent do you agree or disagree with the following statement?",
+      "To what extent do you agree with the following statement?",
+      "Do you agree or disagree with the following statement?",
+      "Don't you agree with the following statement?"
+     ],
+     "explain": "It must be balanced (agree OR disagree) and ask about the degree."
+    },
+    {
+     "week": 4,
+     "q": "Which mode of administration is affected by interviewer effects?",
+     "options": [
+      "face-to-face interview",
+      "web survey",
+      "postal questionnaire",
+      "diary"
+     ],
+     "explain": "Interviewer effects occur in interviews (face-to-face, telephone), not in self-administered surveys."
+    },
+    {
+     "week": 6,
+     "q": "The classical experiment involves three major pairs of components:",
+     "options": [
+      "independent and dependent variables; pretesting and posttesting; experimental and control groups",
+      "sample and population; validity and reliability; mean and median",
+      "theory and hypothesis; induction and deduction; nominal and operational definitions",
+      "cases and controls; cohorts and panels; trends and cycles"
+     ],
+     "explain": "Babbie ch. 8: independent and dependent variables, pretesting and posttesting, experimental and control groups."
+    },
+    {
+     "week": 6,
+     "q": "Being female is a ... cause of pregnancy.",
+     "options": [
+      "necessary",
+      "sufficient",
+      "spurious",
+      "sufficient and necessary"
+     ],
+     "explain": "A necessary condition (impossible without it), but not a sufficient one."
+    },
+    {
+     "week": 8,
+     "q": "In a normal distribution, approximately what percentage of cases lie within ±2 standard deviations of the mean?",
+     "options": [
+      "95%",
+      "50%",
+      "68%",
+      "99.9%"
+     ],
+     "explain": "68% within ±1 SD, 95% within ±2 SD, 99.9% within ±3 SD (Babbie glossary)."
+    },
+    {
+     "week": 8,
+     "q": "Frequency table: Strongly disagree 30%, Disagree 16%, Rather disagree 16%, Neither 22%, Rather agree 9%, Agree 4%, Strongly agree 4%. What percentage supported the strike (any agreement)?",
+     "options": [
+      "about 16–17%",
+      "about 4–5%",
+      "about 13–14%",
+      "about 22–23%"
+     ],
+     "explain": "Rather agree + agree + strongly agree ≈ 16–17% (from the counts 211/1309 = 16%; cumulative 100% − 84% = 16%)."
+    },
+    {
+     "week": 8,
+     "q": "Brandolini's principle states that ...",
+     "options": [
+      "the amount of energy needed to refute bullshit is an order of magnitude bigger than that needed to produce it.",
+      "correlation between two variables does not by itself imply that one causes the other.",
+      "most published research findings are false, especially in small and underpowered studies.",
+      "when a measure becomes a target, it ceases to be a good measure of what it once captured."
+     ],
+     "explain": "Calling Bullshit ch. 1: refuting bullshit takes an order of magnitude more energy than producing it."
+    },
+    {
+     "week": 9,
+     "q": "Why is simple percentage of agreement NOT an adequate reliability coefficient?",
+     "options": [
+      "It overstates reliability because it does not take chance agreement into account.",
+      "It is too hard to compute when there are many categories and many coded units.",
+      "It can only be used when there are at least three independent coders in the study.",
+      "It measures the validity of the coding scheme rather than its reliability."
+     ],
+     "explain": "Scott's pi, Cohen's kappa and Krippendorff's alpha correct for chance agreement."
+    },
+    {
+     "week": 10,
+     "q": "When deception was used in a study, participants should afterwards go through ...",
+     "options": [
+      "debriefing",
+      "pretesting",
+      "counterbalancing",
+      "post-stratification"
+     ],
+     "explain": "Debriefing: explain the real purpose and check for any harm."
+    },
+    {
+     "week": 11,
+     "q": "A Type II error is a ...",
+     "options": [
+      "false negative",
+      "false positive",
+      "coding error",
+      "ecological fallacy"
+     ],
+     "explain": "Missing an effect that really exists."
+    },
+    {
+     "week": 11,
+     "q": "The Results section ...",
+     "options": [
+      "presents the data obtained by the methods (tables, figures) and states what the data show.",
+      "interprets the results in light of the previous literature and the theory.",
+      "describes the research problem, the research question and the hypotheses.",
+      "lists the limitations of the study and suggests directions for future research."
+     ],
+     "explain": "Interpretation and comparison with the literature belong in the Discussion."
+    },
+    {
+     "week": 12,
+     "q": "According to Spiegelhalter, any amount of tweaking is fine in ... studies, but ... studies should follow a pre-specified protocol.",
+     "options": [
+      "exploratory / confirmatory",
+      "confirmatory / exploratory",
+      "experimental / observational",
+      "qualitative / quantitative"
+     ],
+     "explain": "Exploratory = flexible; confirmatory = follows a protocol set in advance (ideally public)."
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "title": "Practice test 4",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Abduction refers to ...",
+     "options": [
+      "inference to the best explanation – probable conclusions developed on the basis of what is known.",
+      "developing general principles from a set of specific observations collected beforehand.",
+      "testing hypotheses that were logically derived from an existing theory in advance.",
+      "measuring the same concept twice in order to check the consistency of the results."
+     ],
+     "explain": "Abduction = the most likely conclusion from what we know (used in science and everyday reasoning)."
+    },
+    {
+     "week": 2,
+     "q": "The PPDAC cycle stands for ...",
+     "options": [
+      "Problem – Plan – Data – Analysis – Conclusion",
+      "Population – Pretest – Data – Analysis – Coding",
+      "Plan – Problem – Design – Assessment – Conclusion",
+      "Problem – Population – Design – Answer – Communication"
+     ],
+     "explain": "Spiegelhalter: Problem, Plan, Data, Analysis, Conclusion (and communication), a problem-driven approach."
+    },
+    {
+     "week": 2,
+     "q": "A cohort study ...",
+     "options": [
+      "studies a specific subpopulation (e.g., an age group) over time, possibly with different members at each observation.",
+      "studies exactly the same people at every observation, asking them the same questions each time.",
+      "is based on observations of a sample or cross section of a population at one single point in time.",
+      "requires the random assignment of participants to experimental and control groups before observation."
+     ],
+     "explain": "A cohort is a specific subpopulation (e.g. a birth year) followed over time. The samples can differ."
+    },
+    {
+     "week": 2,
+     "q": "The validity of college entrance exams shown in their ability to predict students' later college success is an example of ...",
+     "options": [
+      "criterion-related (predictive) validity",
+      "face (surface-level) validity",
+      "content (range of meaning) validity",
+      "internal (multiple-item) reliability"
+     ],
+     "explain": "Criterion-related validity = relation to an external criterion; predictive validity = a future criterion."
+    },
+    {
+     "week": 2,
+     "q": "A dimension of a concept is ...",
+     "options": [
+      "a specifiable aspect of a concept.",
+      "the number of respondents needed to measure a concept.",
+      "the same thing as a single indicator of a concept.",
+      "a type of validity that a concept can have."
+     ],
+     "explain": "E.g. religiosity: belief, ritual, devotional and knowledge dimensions."
+    },
+    {
+     "week": 3,
+     "q": "Interviewers select a sample that provides the same proportions as the population on easily identified variables. This is ...",
+     "options": [
+      "quota sampling",
+      "stratified random sampling",
+      "convenience sampling",
+      "PPS sampling"
+     ],
+     "explain": "Quota sampling: nonprobability (the interviewer picks), common in commercial and election polls."
+    },
+    {
+     "week": 3,
+     "q": "When cases were selected with unequal probabilities, each case should be given a weight equal to ...",
+     "options": [
+      "the inverse of its probability of selection",
+      "its own probability of selection",
+      "the overall size of the sample",
+      "one, the same for all of the cases"
+     ],
+     "explain": "Babbie: the weight is the inverse of the probability of selection."
+    },
+    {
+     "week": 4,
+     "q": "In the TRAPD method of survey translation, the letter “A” stands for ...",
+     "options": [
+      "Adjudication",
+      "Analysis",
+      "Adaptation",
+      "Anonymization"
+     ],
+     "explain": "Translation, Review, Adjudication, Pretest, Documentation."
+    },
+    {
+     "week": 6,
+     "q": "The fundamental problem of causal inference is that ...",
+     "options": [
+      "we cannot observe the counterfactual outcomes.",
+      "all observed correlations are spurious.",
+      "experiments on people are always unethical.",
+      "samples in social science are too small."
+     ],
+     "explain": "We cannot see what would have happened to the same person without the treatment."
+    },
+    {
+     "week": 6,
+     "q": "Which of the following is a source of INTERNAL invalidity listed by Campbell and Stanley?",
+     "options": [
+      "maturation",
+      "the Solomon four-group design",
+      "randomization",
+      "double-blinding"
+     ],
+     "explain": "Sources of internal invalidity: history, maturation, testing, instrumentation, statistical regression, selection biases, experimental mortality, demoralization."
+    },
+    {
+     "week": 6,
+     "q": "Short, carefully constructed descriptions of a person, object or situation used in experimental research are called ...",
+     "options": [
+      "vignettes",
+      "probes",
+      "indicators",
+      "items"
+     ],
+     "explain": "Vignettes (e.g. in survey experiments)."
+    },
+    {
+     "week": 8,
+     "q": "A party's support rose from 11.1% to 12.0%. The correct statement is that it rose by ...",
+     "options": [
+      "0.9 percentage points (about 8.1%)",
+      "about 1 percent (0.9 percentage points)",
+      "0.9 percent (about 8.1 percentage points)",
+      "12 percentage points (about 0.9 percent)"
+     ],
+     "explain": "A difference in percentages is in percentage points (0.9 pp); in relative terms it is a rise of about 8.1%."
+    },
+    {
+     "week": 8,
+     "q": "“When a measure becomes a target, it ceases to be a good measure.” This is ...",
+     "options": [
+      "Goodhart's law",
+      "Brandolini's principle",
+      "the principle of proportional ink",
+      "Simpson's paradox"
+     ],
+     "explain": "Goodhart's law: once people are judged by a measure, they optimize the measure instead of the goal (similar to Campbell's law)."
+    },
+    {
+     "week": 9,
+     "q": "Quantitative content analysis is the ... examination of symbols of communication which have been assigned numeric values according to valid measurement rules.",
+     "options": [
+      "systematic and replicable",
+      "intuitive and interpretive",
+      "qualitative and inductive",
+      "random and unstructured"
+     ],
+     "explain": "Riffe et al.: the systematic and replicable examination of symbols of communication."
+    },
+    {
+     "week": 9,
+     "q": "Categories in a content analysis classification system must be ...",
+     "options": [
+      "mutually exclusive and exhaustive",
+      "overlapping and flexible enough",
+      "as few in number as possible",
+      "chosen only after the coding"
+     ],
+     "explain": "Each unit fits exactly one category, and there is a category for every unit."
+    },
+    {
+     "week": 10,
+     "q": "Presenting someone else's words or thoughts as though they were your own is ...",
+     "options": [
+      "plagiarism",
+      "paraphrasing",
+      "HARKing",
+      "salami slicing"
+     ],
+     "explain": "Intellectual property: plagiarism."
+    },
+    {
+     "week": 11,
+     "q": "Using the Bonferroni correction with an overall α = 0.05 and 10 tests, each test is evaluated at ...",
+     "options": [
+      "0.005",
+      "0.05",
+      "0.5",
+      "0.01"
+     ],
+     "explain": "0.05 / n = 0.05 / 10 = 0.005."
+    },
+    {
+     "week": 12,
+     "q": "Specifying your research plan in advance of the study and submitting it to a registry is called ...",
+     "options": [
+      "preregistration",
+      "preprint",
+      "peer review",
+      "meta-analysis"
+     ],
+     "explain": "Preregistration (OSF, AsPredicted)."
+    },
+    {
+     "week": 12,
+     "q": "Research transparency is best described as ...",
+     "options": [
+      "a norm that obliges scholars to “show their work”.",
+      "identical to reproducibility.",
+      "publishing only in open access journals.",
+      "anonymizing all respondents."
+     ],
+     "explain": "It is related to replicability and reproducibility but not the same thing."
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "title": "Practice test 5",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Which purpose of research is typically causal and deductive and evaluates the impact of a policy or intervention?",
+     "options": [
+      "evaluative",
+      "exploratory",
+      "descriptive",
+      "idiographic"
+     ],
+     "explain": "Evaluative research is causal and deductive and assesses the impact of a policy or intervention. Explanatory research is also causal but tests a theory of \"why\"."
+    },
+    {
+     "week": 2,
+     "q": "Data-dredging refers to ...",
+     "options": [
+      "selective reporting of results.",
+      "deleting outliers.",
+      "collecting data from many countries.",
+      "replicating a study."
+     ],
+     "explain": "Lecture 2a: data-dredging = selective reporting (of many analyses, only the ones that \"worked\" are reported)."
+    },
+    {
+     "week": 2,
+     "q": "A quasi-experiment lacks ...",
+     "options": [
+      "random assignment.",
+      "a dependent variable.",
+      "any manipulation.",
+      "measurement."
+     ],
+     "explain": "A quasi-experiment has no random assignment. A natural experiment has no control over the manipulation."
+    },
+    {
+     "week": 2,
+     "q": "Reliability refers to ...",
+     "options": [
+      "the consistency of a measure – the same data would be collected in repeated observations.",
+      "whether a measure really reflects the concept it is intended to measure.",
+      "the degree to which results can be generalized to other people and settings.",
+      "the degree to which a sample represents the population it was drawn from."
+     ],
+     "explain": "Reliability = consistency. Validity = whether we measure what we intend to measure."
+    },
+    {
+     "week": 2,
+     "q": "GIGO means that ...",
+     "options": [
+      "flawed or poor quality input produces output of similar poor quality.",
+      "good quality input always guarantees output of good quality.",
+      "large samples can fix poor measurement and bad data quality.",
+      "data are always objective regardless of how they were collected."
+     ],
+     "explain": "Garbage in, garbage out."
+    },
+    {
+     "week": 3,
+     "q": "A sampling frame is ...",
+     "options": [
+      "the list or quasi-list of units composing a population from which a sample is selected.",
+      "the period of time during which the data for a study are collected from the sample.",
+      "the ratio of the sample size to the size of the population that the sample represents.",
+      "the margin of error within which the population value is expected to lie in the sample."
+     ],
+     "explain": "Representativeness depends on whether the frame contains (nearly) all members of the population."
+    },
+    {
+     "week": 3,
+     "q": "Which statement about probability vs. nonprobability sampling is correct?",
+     "options": [
+      "Probability sampling, carefully carried out, has greater validity and credibility, but is often more costly and slower.",
+      "Nonprobability sampling, carefully carried out, has greater validity and credibility, and is also cheaper and faster.",
+      "Probability sampling, carefully carried out, contains no sampling error, so its results need no confidence intervals.",
+      "Quota sampling, carefully carried out, allows the researcher to estimate sampling error just like random sampling."
+     ],
+     "explain": "Lecture 3: the choice trades validity/credibility against time and cost."
+    },
+    {
+     "week": 4,
+     "q": "How many points does the lecture recommend for a Likert scale?",
+     "options": [
+      "5 or 7",
+      "3",
+      "10",
+      "as many as possible"
+     ],
+     "explain": "5 or 7 points, ideally a verbal anchor for each point, from negative to positive."
+    },
+    {
+     "week": 6,
+     "q": "Internal validity refers to ...",
+     "options": [
+      "the degree of confidence that the causal relationship being tested is trustworthy and not influenced by other factors.",
+      "the degree to which the results of a study can be generalized to other groups, times or situations.",
+      "the degree to which a measure gives consistent results when the measurement is repeated over time.",
+      "the degree to which different coders agree when they apply the same codebook to the same material."
+     ],
+     "explain": "Internal = confidence in the causal relationship. External = generalizability. There is a trade-off between control and generalizability."
+    },
+    {
+     "week": 6,
+     "q": "According to Babbie, the three criteria for establishing causation in nomothetic analysis are ...",
+     "options": [
+      "correlation, time order, non-spuriousness",
+      "validity, reliability, generalizability",
+      "randomization, blinding, control",
+      "sample size, power, significance"
+     ],
+     "explain": "(1) empirical association, (2) the cause precedes the effect, (3) the relationship is not explained by a third variable."
+    },
+    {
+     "week": 6,
+     "q": "Calling Bullshit: delayed gratification (marshmallow test) and later success may both be driven by parental wealth. This is an example of ...",
+     "options": [
+      "a common cause",
+      "reverse causation",
+      "a mediator",
+      "a moderator"
+     ],
+     "explain": "A common cause creates a correlation without direct causation."
+    },
+    {
+     "week": 8,
+     "q": "Eating bacon daily increases the risk of bowel cancer by 20%. If the baseline (absolute) risk is 5%, the absolute risk with bacon is ...",
+     "options": [
+      "6%",
+      "25%",
+      "20%",
+      "5.2%"
+     ],
+     "explain": "5% × 1.2 = 6%. A 20% relative risk sounds scary, but in absolute terms it is +1 percentage point."
+    },
+    {
+     "week": 8,
+     "q": "Numbers that are cited out of context, outdated or made up, but are quoted so often that they won't die, are called ...",
+     "options": [
+      "zombie statistics",
+      "mathiness",
+      "glass slippers",
+      "ducks"
+     ],
+     "explain": "Zombie statistics."
+    },
+    {
+     "week": 9,
+     "q": "Manifest content is ...",
+     "options": [
+      "the concrete, visible (surface) terms contained in a communication.",
+      "the underlying, hidden meaning of a communication.",
+      "the audience's interpretation of a communication.",
+      "the latent structure found by topic modelling."
+     ],
+     "explain": "Manifest = the visible surface; latent = hidden meaning (needs the coder's judgment)."
+    },
+    {
+     "week": 9,
+     "q": "According to the lecture, to calculate intercoder reliability you need a minimum of ...",
+     "options": [
+      "two coders",
+      "one coder",
+      "five coders",
+      "an algorithm"
+     ],
+     "explain": "At least two coders."
+    },
+    {
+     "week": 10,
+     "q": "Which of these should an abstract NOT contain?",
+     "options": [
+      "references",
+      "the research question or objective",
+      "the main findings",
+      "key words from the title"
+     ],
+     "explain": "An abstract contains no references, no pointers to tables or figures and no unsupported conclusions."
+    },
+    {
+     "week": 11,
+     "q": "Which is the BEST hypothesis according to the lecture?",
+     "options": [
+      "As age increases, people are more likely to vote.",
+      "Age is related to whether someone turns out to vote.",
+      "An individual's income is related to their view on welfare programmes.",
+      "Countries with big militaries engage in more conflicts."
+     ],
+     "explain": "A good hypothesis has a direction and a comparison. The others lack one or both."
+    },
+    {
+     "week": 12,
+     "q": "HARKing means ...",
+     "options": [
+      "Hypothesising After the Results are Known – presenting exploratory analyses as confirmatory.",
+      "Harmonizing Analyses and Results across Kindred studies – pooling them into one meta-analysis.",
+      "Hiding All Raw data and Keeping it private – refusing to share data with other researchers.",
+      "Hypothesis-Aligned Random Keying – a sampling technique used in preregistered experiments."
+     ],
+     "explain": "A QRP; it can be fine in exploratory studies, not in confirmatory ones."
+    },
+    {
+     "week": 12,
+     "q": "Spiegelhalter: to demonstrate trustworthiness, information should be ...",
+     "options": [
+      "accessible, intelligible, assessable and useable",
+      "short, simple, shareable and significant",
+      "peer-reviewed, cited, indexed and archived",
+      "random, representative, reliable and valid"
+     ],
+     "explain": "Spiegelhalter ch. 13: accessible, intelligible, assessable and useable."
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "title": "Practice test 6",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "Descriptive studies answer the question ..., while explanatory studies answer the question ...",
+     "options": [
+      "“What's so?” / “Why?”",
+      "“Why?” / “What's so?”",
+      "“What should be?” / “What is?”",
+      "“How many?” / “How much?”"
+     ],
+     "explain": "Babbie: descriptive studies ask \"What's so?\", explanatory studies ask \"Why?\". Descriptive research is not prescriptive."
+    },
+    {
+     "week": 2,
+     "q": "According to Spiegelhalter, the two limitations of data are ...",
+     "options": [
+      "imperfect measurement and variability",
+      "the cost and time of collecting them",
+      "their validity and their reliability",
+      "the sampling and the coding of cases"
+     ],
+     "explain": "The two limitations of data: imperfect measurement and variability."
+    },
+    {
+     "week": 2,
+     "q": "Ecological fallacy means ...",
+     "options": [
+      "erroneously basing conclusions about individuals solely on the observation of groups.",
+      "reducing a complex phenomenon to a narrow set of concepts from one discipline only.",
+      "ignoring the natural and social environment in which the research takes place.",
+      "generalizing from the members of a sample to the whole population they come from."
+     ],
+     "explain": "Ecological fallacy: drawing conclusions about individuals from data on groups (districts, countries)."
+    },
+    {
+     "week": 2,
+     "q": "Stability (test–retest) is a type of ...",
+     "options": [
+      "reliability – consistency over time",
+      "reliability – consistency among items",
+      "validity – fit with theory (construct)",
+      "validity – generalizability (external)"
+     ],
+     "explain": "Stability = consistency over time, tested by test–retest."
+    },
+    {
+     "week": 2,
+     "q": "Which order of steps is correct?",
+     "options": [
+      "conceptualization → nominal definition → operational definition → measurement in the real world",
+      "measurement in the real world → operational definition → nominal definition → conceptualization",
+      "operational definition → conceptualization → nominal definition → measurement in the real world",
+      "nominal definition → measurement in the real world → conceptualization → operational definition"
+     ],
+     "explain": "Example \"social class\": conceptualization → nominal definition (income) → operational definition (question on annual income) → measurement."
+    },
+    {
+     "week": 3,
+     "q": "A poll reports 51% support with a margin of error of ±3 points at a 95% confidence level. This means ...",
+     "options": [
+      "if the survey were repeated with 100 different samples, about 95 of them would show support between 48% and 54%.",
+      "exactly 51% of the population supports the candidate, and the remaining 3% are undecided voters.",
+      "there is a 95% chance that the poll is wrong by exactly three percentage points in either direction.",
+      "about 3% of the respondents gave untrue answers, so the true support lies between 48% and 54%."
+     ],
+     "explain": "Exactly the example from lecture 3. Sampling error is not a \"mistake\"; it measures how precise the estimate is."
+    },
+    {
+     "week": 4,
+     "q": "“How satisfied are you with your pay and working conditions?” The problem with this question is that it is ...",
+     "options": [
+      "double-barrelled",
+      "leading",
+      "too short",
+      "a contingency question"
+     ],
+     "explain": "It asks about two things at once (pay AND conditions)."
+    },
+    {
+     "week": 4,
+     "q": "A survey question intended only for some respondents, depending on their answer to a previous question, is a ...",
+     "options": [
+      "contingency question",
+      "matrix question",
+      "leading question",
+      "probe"
+     ],
+     "explain": "A contingency (filter) question."
+    },
+    {
+     "week": 6,
+     "q": "In a between-subject design ...",
+     "options": [
+      "each participant is in one condition; participants are randomly assigned to conditions.",
+      "each participant takes part in all conditions, presented in a random or counterbalanced order.",
+      "there is no control group, so every participant receives the same treatment at the same time.",
+      "the carryover effect between conditions is the main problem that the researcher must address."
+     ],
+     "explain": "Between-subject: one condition per participant, more participants, random assignment."
+    },
+    {
+     "week": 6,
+     "q": "More fire trucks at a fire are associated with more damage, but both are caused by the size of the fire. This relationship is ...",
+     "options": [
+      "spurious",
+      "causal",
+      "reverse causation",
+      "a mediator effect"
+     ],
+     "explain": "Spurious relationship: a third variable (size of the fire) causes both."
+    },
+    {
+     "week": 8,
+     "q": "Which measure of central tendency is most sensitive to outliers (e.g., when Bill Gates walks into a bar)?",
+     "options": [
+      "mean",
+      "mode",
+      "median",
+      "all equally"
+     ],
+     "explain": "The mean moves enormously while the median stays at 1,000 €."
+    },
+    {
+     "week": 8,
+     "q": "Relative risks tend to ...",
+     "options": [
+      "convey an exaggerated importance, so absolute risks should be provided.",
+      "understate the importance of an effect, so they should be reported as absolute risks.",
+      "be identical to absolute risks, so it does not matter which of the two is reported.",
+      "be used only for nominal data, so absolute risks are needed for interval variables."
+     ],
+     "explain": "Spiegelhalter ch. 1: relative risks sound bigger than they are, so report absolute risks as well."
+    },
+    {
+     "week": 8,
+     "q": "Formulas that look like math but disregard logical coherence and rigor are called ...",
+     "options": [
+      "mathiness",
+      "p-hacking",
+      "overfitting",
+      "GIGO"
+     ],
+     "explain": "Mathiness (by analogy with \"truthiness\")."
+    },
+    {
+     "week": 9,
+     "q": "Topic modelling, where algorithms find patterns in texts without a priori annotations, is an example of ...",
+     "options": [
+      "unsupervised machine learning",
+      "supervised machine learning",
+      "dictionary approach",
+      "manual coding"
+     ],
+     "explain": "Unsupervised = inductive. Supervised = deductive, with a human-labelled training set."
+    },
+    {
+     "week": 9,
+     "q": "Which is an advantage of content analysis according to Babbie?",
+     "options": [
+      "It is unobtrusive and allows studying processes over long time.",
+      "It is not limited to recorded communications.",
+      "It never suffers from reliability problems.",
+      "It always requires participants' informed consent."
+     ],
+     "explain": "Advantages: economy, safety, long time periods, unobtrusive. Disadvantage: limited to recorded communication."
+    },
+    {
+     "week": 10,
+     "q": "Which is one of the data ethics principles mentioned in the lecture (dataethics.eu)?",
+     "options": [
+      "the human being at the centre",
+      "the maximum possible data collection",
+      "the organization's profit comes first",
+      "anonymity of data subjects is optional"
+     ],
+     "explain": "Human being at the centre, individual data control, transparency, accountability, equality."
+    },
+    {
+     "week": 11,
+     "q": "An alternative rival hypothesis ...",
+     "options": [
+      "predicts the same relationship as the main hypothesis but explains it by a different causal process.",
+      "predicts that there is no relationship at all between the independent and dependent variables.",
+      "is simply the null hypothesis restated in a positive form, so that it can be tested directly.",
+      "is a hypothesis that is formulated only after the researcher has already seen the results."
+     ],
+     "explain": "It helps prevent false discoveries (spurious correlation, confounders)."
+    },
+    {
+     "week": 12,
+     "q": "Manipulating data from a single study to generate multiple publications is ...",
+     "options": [
+      "salami slicing",
+      "p-hacking",
+      "HARKing",
+      "data sharing"
+     ],
+     "explain": "Salami slicing."
+    },
+    {
+     "week": 12,
+     "q": "Which of the following is NOT an open science practice?",
+     "options": [
+      "salami slicing",
+      "open data",
+      "pre-registration",
+      "open materials and code"
+     ],
+     "explain": "Salami slicing is a questionable research practice."
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "title": "Practice test 7",
+   "sub": "19 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "A mediator variable ...",
+     "options": [
+      "explains the process through which two variables are related.",
+      "affects the strength and direction of a relationship between two variables.",
+      "is always manipulated by the researcher.",
+      "is the same as a dependent variable."
+     ],
+     "explain": "A mediator is the mechanism: the path through which X affects Y. A moderator changes the strength or direction of the relationship."
+    },
+    {
+     "week": 2,
+     "q": "In the IMRaD format, the abstract ...",
+     "options": [
+      "is read first in a literature review but written last.",
+      "is written first, before any of the data are collected.",
+      "contains the full list of references used in the paper.",
+      "is part of the Methods section and describes the sample."
+     ],
+     "explain": "You read the abstract first but write it last. It contains no references and no pointers to tables."
+    },
+    {
+     "week": 2,
+     "q": "Reductionism is ...",
+     "options": [
+      "a strict limitation of the kinds of concepts considered relevant to the phenomenon under study.",
+      "reducing the sample size so that the research becomes faster and cheaper to carry out.",
+      "basing conclusions about individual people solely on data observed at the group level.",
+      "removing outliers and extreme cases from the data before carrying out the analysis."
+     ],
+     "explain": "E.g. explaining the American Revolution by economics alone."
+    },
+    {
+     "week": 2,
+     "q": "Krippendorff's alpha is used to estimate ...",
+     "options": [
+      "inter-observer (intercoder) reliability",
+      "internal consistency of a multiple-item scale",
+      "external validity",
+      "statistical significance"
+     ],
+     "explain": "Krippendorff's alpha = agreement between coders (intercoder). Cronbach's alpha = internal consistency."
+    },
+    {
+     "week": 3,
+     "q": "Probability samples have the distinguishing characteristic that ...",
+     "options": [
+      "each unit in the population has a known, nonzero probability of being included.",
+      "the researcher selects the cases that are most typical of the population.",
+      "respondents themselves recruit other respondents from their own networks.",
+      "the sample mirrors population proportions that are set in advance by quotas."
+     ],
+     "explain": "Probability sampling: every unit has a known, non-zero chance of selection."
+    },
+    {
+     "week": 3,
+     "q": "As sample size increases, sampling error generally ...",
+     "options": [
+      "decreases",
+      "increases",
+      "stays the same",
+      "becomes zero"
+     ],
+     "explain": "Bryman key points: sampling error generally decreases as sample size increases."
+    },
+    {
+     "week": 4,
+     "q": "“Would you agree to cutting taxes, even though welfare payments for the neediest might be reduced?” This is a ...",
+     "options": [
+      "leading (loaded) question",
+      "double-barrelled question",
+      "very general question",
+      "contingency question"
+     ],
+     "explain": "It pushes the respondent in one direction."
+    },
+    {
+     "week": 4,
+     "q": "Testing potential questions by probing how respondents understand or interpret them (thinking aloud, verbal probing) is called ...",
+     "options": [
+      "cognitive interviewing",
+      "back-translation of items",
+      "pilot sampling of respondents",
+      "debriefing of the participants"
+     ],
+     "explain": "Cognitive interviews."
+    },
+    {
+     "week": 6,
+     "q": "The carryover effect (practice, fatigue, context) is a typical problem of ...",
+     "options": [
+      "within-subject designs",
+      "between-subject designs",
+      "cross-sectional surveys",
+      "content analysis"
+     ],
+     "explain": "It is handled with counterbalancing (varying the order of conditions)."
+    },
+    {
+     "week": 6,
+     "q": "An apparent relationship reverses its sign when a confounding factor is taken into account. This is ...",
+     "options": [
+      "Simpson's paradox",
+      "regression to the mean",
+      "Goodhart's law",
+      "the prosecutor's fallacy"
+     ],
+     "explain": "Simpson's paradox (the Cambridge admissions example)."
+    },
+    {
+     "week": 8,
+     "q": "Measures not unduly affected by odd observations, such as the median and the inter-quartile range, are called ...",
+     "options": [
+      "robust measures",
+      "parametric measures",
+      "biased measures",
+      "nominal measures"
+     ],
+     "explain": "Spiegelhalter: robust measures."
+    },
+    {
+     "week": 8,
+     "q": "In Slovakia (2024) the mean wage was 1,748 € and the median 1,434 €. This indicates that the wage distribution is ...",
+     "options": [
+      "skewed to the right (long tail of high earners)",
+      "symmetric (mean and median are equal)",
+      "skewed to the left (long tail of low earners)",
+      "uniform (all wages are equally common)"
+     ],
+     "explain": "Mean > median → right-skewed; only about 1/3 of people earn at least the mean."
+    },
+    {
+     "week": 8,
+     "q": "According to Calling Bullshit, which statement about chart axes is correct?",
+     "options": [
+      "Bars in a bar chart should extend to zero; a line graph need not include zero.",
+      "Line graphs must always extend to zero; bars in a bar chart need not include zero.",
+      "Neither bars in a bar chart nor lines in a line graph ever need to include zero.",
+      "Both bar charts and line graphs should use logarithmic axes that start at one."
+     ],
+     "explain": "A bar represents its value by area (principle of proportional ink), so it must start at zero."
+    },
+    {
+     "week": 9,
+     "q": "In supervised machine learning ...",
+     "options": [
+      "the algorithm learns from a training set of samples labelled by humans and then classifies new texts.",
+      "no human annotation is used at all; the algorithm discovers the topics by itself from the texts.",
+      "only predefined dictionaries of words are applied to the texts to assign them to categories.",
+      "the coders classify the texts without any codebook and the algorithm averages their decisions."
+     ],
+     "explain": "Supervised: a human-labelled training set → a predictive model."
+    },
+    {
+     "week": 9,
+     "q": "Assigning known categories to text using lists of words is called ...",
+     "options": [
+      "the dictionary (rule-based) approach – deductive",
+      "topic modelling – an inductive approach",
+      "unsupervised learning – an inductive approach",
+      "grounded theory – a qualitative approach"
+     ],
+     "explain": "Dictionary/rule-based = deductive."
+    },
+    {
+     "week": 10,
+     "q": "In the IMRaD format, LIMITATIONS of the study belong to the ...",
+     "options": [
+      "Discussion",
+      "Introduction",
+      "Methods",
+      "Results"
+     ],
+     "explain": "Discussion + limitations."
+    },
+    {
+     "week": 11,
+     "q": "According to the lecture, hypotheses are ...",
+     "options": [
+      "supported or unsupported by the data and evidence.",
+      "proven or disproven by the data and evidence.",
+      "always right if the p-value is below 0.05.",
+      "never actually tested against the data."
+     ],
+     "explain": "Hypotheses are not \"proven\"; they are supported or not supported."
+    },
+    {
+     "week": 12,
+     "q": "Non-publication of negative (non-significant) results leading to an incomplete scientific literature is ...",
+     "options": [
+      "publication bias (selective reporting)",
+      "sampling error (random variation)",
+      "regression to the mean (extreme cases)",
+      "the Hawthorne effect (being observed)"
+     ],
+     "explain": "Publication bias."
+    },
+    {
+     "week": 12,
+     "q": "In a 2012 survey of US psychologists, which was the LEAST admitted practice?",
+     "options": [
+      "falsifying data",
+      "failing to report all of a study's responses",
+      "collecting more data after checking significance",
+      "reporting an unexpected finding as predicted"
+     ],
+     "explain": "Only 2% admitted falsifying data, but 94% admitted at least one QRP."
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "title": "Practice test 8",
+   "sub": "18 questions, all lectures",
+   "type": "mc",
+   "questions": [
+    {
+     "week": 2,
+     "q": "A moderator variable ...",
+     "options": [
+      "affects the strength and direction of the relationship between two variables.",
+      "explains the process through which two variables are related.",
+      "is a variable presumed to be caused by the independent variable.",
+      "cannot be measured."
+     ],
+     "explain": "A moderator affects the strength and direction of a relationship (e.g. the relationship holds only for men)."
+    },
+    {
+     "week": 2,
+     "q": "A dependent variable is ...",
+     "options": [
+      "a variable whose values are presumed to depend on or be caused by the independent variable.",
+      "a variable whose values are presumed to cause the values of the independent variable.",
+      "a variable that is always measured on a nominal scale and never on an interval one.",
+      "a variable that is held constant across all groups so that it cannot affect results."
+     ],
+     "explain": "The dependent variable (response/outcome) is affected by the independent one (predictor/treatment)."
+    },
+    {
+     "week": 2,
+     "q": "Unit of analysis is ...",
+     "options": [
+      "the what or whom being studied.",
+      "the number of respondents.",
+      "the statistical test used.",
+      "the time period of the study."
+     ],
+     "explain": "Units of analysis: individuals, groups, organizations, social interactions, social artifacts."
+    },
+    {
+     "week": 2,
+     "q": "A multiple-item measure has Cronbach's α = 0.75. Its internal consistency is ...",
+     "options": [
+      "acceptable",
+      "excellent",
+      "good",
+      "unacceptable"
+     ],
+     "explain": "Scale: ≥0.9 excellent, 0.8–0.9 good, 0.7–0.8 acceptable, 0.6–0.7 questionable, 0.5–0.6 poor, <0.5 unacceptable."
+    },
+    {
+     "week": 3,
+     "q": "Each member of the study population is assigned to a group, then a simple random sample is selected from each group. This is ...",
+     "options": [
+      "stratified sampling",
+      "cluster sampling",
+      "quota sampling",
+      "systematic sampling"
+     ],
+     "explain": "Stratified = a random sample from EACH stratum. Cluster = whole clusters are picked at random."
+    },
+    {
+     "week": 3,
+     "q": "In Spiegelhalter's stages, going from the sample to the study population depends on the study's ...",
+     "options": [
+      "internal validity",
+      "external validity",
+      "reliability of the coder",
+      "effect size"
+     ],
+     "explain": "Sample → study population = internal validity (random sampling). Study → target population = external validity."
+    },
+    {
+     "week": 4,
+     "q": "Respondents simply agree with research statements regardless of their own opinion. This is ...",
+     "options": [
+      "acquiescence bias",
+      "dissent bias",
+      "social desirability bias",
+      "recency bias"
+     ],
+     "explain": "Acquiescence = agreeing. Dissent is the opposite (disagreeing)."
+    },
+    {
+     "week": 4,
+     "q": "Which is an advantage of closed questions?",
+     "options": [
+      "They are easy to process and make answers comparable; they reduce interviewer variability.",
+      "They allow answers that the researcher had not contemplated beforehand.",
+      "They reveal how salient the issues are for the respondents themselves.",
+      "They require no pretesting, because the answer options are fixed in advance."
+     ],
+     "explain": "Bryman: closed questions are easier to process and compare, and reduce intra- and inter-interviewer variability."
+    },
+    {
+     "week": 6,
+     "q": "Counterbalancing means ...",
+     "options": [
+      "presenting conditions in different orders to different participants.",
+      "randomly assigning the participants to different experimental groups.",
+      "measuring the dependent variable twice, before and after the stimulus.",
+      "blinding the experimenter so that they do not know who is in which group."
+     ],
+     "explain": "It counters the carryover effect in within-subject designs."
+    },
+    {
+     "week": 6,
+     "q": "The principle of analysing participants in randomized trials according to the group they were allocated to, regardless of whether they received the treatment, is ...",
+     "options": [
+      "intention to treat",
+      "as-treated analysis",
+      "per protocol blinding",
+      "counterbalancing"
+     ],
+     "explain": "Intention to treat: analyse people in the group they were assigned to, even if they did not take the treatment."
+    },
+    {
+     "week": 8,
+     "q": "The interquartile range (IQR) is ...",
+     "options": [
+      "Q3 − Q1 (the middle 50% of the data)",
+      "max − min",
+      "the mean of squared deviations",
+      "the 50th percentile"
+     ],
+     "explain": "IQR = Q3 − Q1."
+    },
+    {
+     "week": 8,
+     "q": "Which graph is appropriate for nominal data?",
+     "options": [
+      "bar/column chart",
+      "histogram (of frequencies)",
+      "box plot (of quartiles)",
+      "line graph (over time)"
+     ],
+     "explain": "Nominal → bar chart; interval/ratio → histogram."
+    },
+    {
+     "week": 8,
+     "q": "Principle of proportional ink states that ...",
+     "options": [
+      "the area of a shaded region representing a value should be directly proportional to that value.",
+      "a chart should use as little ink as possible, so that the data stand out clearly.",
+      "the colours in a chart should be proportional to the importance of each category.",
+      "all axes of every chart, including line graphs, should begin at the value zero."
+     ],
+     "explain": "Calling Bullshit ch. 7: the shaded area representing a value must be proportional to that value."
+    },
+    {
+     "week": 9,
+     "q": "“I am happy that Trump lost the election” has ...",
+     "options": [
+      "positive sentiment but negative stance towards Trump",
+      "positive sentiment and positive stance towards Trump",
+      "negative sentiment and negative stance",
+      "no sentiment"
+     ],
+     "explain": "Sentiment = emotional valence, stance = position towards a target. They are different dimensions."
+    },
+    {
+     "week": 10,
+     "q": "Anonymity is guaranteed when ...",
+     "options": [
+      "neither the researchers nor the readers can link a given response with a given respondent.",
+      "the researcher can identify a respondent but promises not to do so publicly.",
+      "data are encrypted.",
+      "the respondent uses a pseudonym chosen by the researcher."
+     ],
+     "explain": "Anonymity: nobody, the researcher included, can link the data to a person. Confidentiality: the researcher can, but won't reveal it."
+    },
+    {
+     "week": 11,
+     "q": "A p-value is ...",
+     "options": [
+      "the probability of getting a result at least as extreme as observed, if the null hypothesis were true.",
+      "the probability that the null hypothesis is true, given the result that was observed.",
+      "the size of the effect of the independent variable on the dependent variable in the sample.",
+      "the probability that the alternative hypothesis is true, given the result that was observed."
+     ],
+     "explain": "A p-value is a probability of the DATA (given H0), not of the theory, and it does not measure effect size."
+    },
+    {
+     "week": 11,
+     "q": "1,000 people are tested; prevalence is 2% (20 infected). Sensitivity is 80% (false negatives 20%), false positive rate is 3%. Roughly how many false positives do we expect?",
+     "options": [
+      "about 29",
+      "about 4",
+      "about 20",
+      "about 300"
+     ],
+     "explain": "980 healthy × 3% ≈ 29 false positives (and 20 × 20% = 4 false negatives). There are more false positives than true positives (16)!"
+    },
+    {
+     "week": 12,
+     "q": "The three dimensions of research transparency in political science are ...",
+     "options": [
+      "data, analytic and process transparency",
+      "open access, open data and open code",
+      "preregistration, preprints and replication",
+      "validity, reliability and generalizability"
+     ],
+     "explain": "Data (access to data), analytic (link between data and conclusions), process (how data were collected or selected)."
+    }
+   ]
+  }
+ ]
+}
